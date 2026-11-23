@@ -76,3 +76,4 @@ Location: `C:\Users\shree\OneDrive\Desktop\New folder (2)\seatsathi github uploa
   - 200 held-out empirical verification questions proving >40% improvement over base frontier models.
 - **Front-facing Demo**:
   - Connect trained weights to the existing SeatSathi React/LiveKit voice frontend.
+
