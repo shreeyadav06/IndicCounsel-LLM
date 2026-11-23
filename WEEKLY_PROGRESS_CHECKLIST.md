@@ -1,0 +1,117 @@
+# 🏆 Adaptive Intelligence Challenge: Weekly Victory Checklist & Progress Tracker
+
+> **Mission**: Win 1st prize in all 3 Weekly Challenges AND take 1st place in the Grand Final Submission on December 17, 2026.  
+> **Repository**: [github.com/shreeyadav06/Adaptive-Intelligence-Challenge](https://github.com/shreeyadav06/Adaptive-Intelligence-Challenge.git)  
+> **Total Credits Budget**: 1,000 Adaption Credits  
+> **Projected Token Volume**: ~4.73 Billion Tokens  
+
+---
+
+## 📊 Live Progress Dashboard
+
+| Milestone | Window | Credit Budget | Token Target | LinkedIn Post Status | Weekly Prize Status | Grand Hackathon Status |
+|---|---|---|---|---|---|---|
+| **Week 1** | Nov 23 - Nov 28 | 250 credits | ~1.78B tokens | ⏳ Drafted (Ready for Nov 27) | 🟡 In Progress | — |
+| **Week 2** | Nov 29 - Dec 05 | 350 credits | ~1.35B tokens | ⏳ Drafted (Ready for Dec 04) | ⚪ Upcoming | — |
+| **Week 3** | Dec 06 - Dec 12 | 350 credits | ~1.35B tokens | ⏳ Drafted (Ready for Dec 11) | ⚪ Upcoming | — |
+| **Final Release** | Dec 13 - Dec 17 | 50 credits | ~250M tokens | ⏳ Drafted | — | ⚪ Target: 1st Prize |
+
+---
+
+## 🗓️ Week 1: Data Ingestion & Multilingual Scaling (Nov 23 – Nov 28)
+**Weekly Goal**: Maximize token throughput via PDF extraction & synthetic multilingual dialogue generation to **WIN WEEK 1 GOODIES**.
+
+### Checklist:
+- [x] **Kickoff & Architecture**: Finalize `IndicCounsel-LLM` system design (Multimodal + Agentic + Multilingual).
+- [x] **Git Repository Setup**: Push `README.md`, `AI_Brain/`, and `docs/IMPLEMENTATION_PLAN.md` to GitHub.
+- [ ] **SeatSathi PDF Ingestion**:
+  - [ ] Feed KCET Engineering cutoffs (2021–2024 Rounds 1–3) into **Adaptive Data: Forge**.
+  - [ ] Feed COMEDK cutoffs (2024–2026 Rounds 1–4) into **Adaptive Data: Forge**.
+  - [ ] Verify extracted JSON matches canonical `CutoffRecord` schema.
+- [ ] **Blueprint Policy Deployment**:
+  - [ ] Upload `BP_ZERO_HALLUCINATION_CUTOFF` rule to Adaption Blueprint.
+  - [ ] Upload `BP_CATEGORY_PRECISION` (30+ categories: GM, 1G, 2AG/K/R, 371J HKR, SNQ).
+  - [ ] Upload `BP_KEA_CHOICE_EXPLANATION` (Choice 1 to Choice 4 rules).
+- [ ] **Expand Multilingual Synthesis**:
+  - [ ] Run **Adaptive Data: Expand** using `DeepSeek V4 Flash` (0.14 credits/1M tokens).
+  - [ ] Synthesize 10,000+ multi-turn dialogues across 8 languages (Kannada, Hindi, Tamil, Telugu, Marathi, Malayalam, Bengali, English).
+  - [ ] Burn targeted ~250 credits to clock ~1.78 Billion tokens on Adaption leaderboard.
+- [ ] **LinkedIn Post #1 (Friday, Nov 27)**:
+  - [ ] Take screenshots of Forge PDF parsing & Expand language coverage.
+  - [ ] Publish pre-drafted Post #1 tagging `@Adaption Labs` and `@HackCulture`.
+  - [ ] Submit LinkedIn URL to hackathon organizers.
+
+---
+
+## 🗓️ Week 2: AutoScientist Co-Optimization & Visualize Audit (Nov 29 – Dec 05)
+**Weekly Goal**: Run closed-loop AutoScientist hyperparameter and data mixture training to **WIN WEEK 2 GOODIES**.
+
+### Checklist:
+- [ ] **Visualize Cluster Audit**:
+  - [ ] Open **Visualize** on Adaption dashboard to inspect synthetic dataset clusters.
+  - [ ] Verify balanced coverage across KCET vs COMEDK and regional reservation quotas.
+  - [ ] Remove semantic outliers and low-resource language distortion artifacts.
+- [ ] **AutoScientist Training Run**:
+  - [ ] Select base model: **`Gemma 4 26B A4B Instruct`** (Multimodal, 0.26 credits/1M tokens).
+  - [ ] Set optimization objective: *Cutoff Exact Match + Tool Calling Precision*.
+  - [ ] Run automated LoRA rank/alpha and learning rate search loop.
+  - [ ] Burn targeted ~350 credits to clock ~1.35 Billion tokens on Adaption leaderboard.
+- [ ] **Intermediate Checkpoint Verification**:
+  - [ ] Download intermediate adapter weights to free Kaggle T4 notebook.
+  - [ ] Run test queries for basic hallucination checks in Kannada and English.
+- [ ] **LinkedIn Post #2 (Friday, Dec 04)**:
+  - [ ] Export training loss curves and Visualize cluster graphs.
+  - [ ] Publish pre-drafted Post #2 detailing automated optimization with AutoScientist.
+  - [ ] Submit LinkedIn URL to organizers.
+
+---
+
+## 🗓️ Week 3: Benchmarking & Open Weights Packaging (Dec 06 – Dec 12)
+**Weekly Goal**: Complete held-out benchmark and open-source release on HF & Kaggle to **WIN WEEK 3 GOODIES**.
+
+### Checklist:
+- [ ] **IndicCounsel-Bench Construction**:
+  - [ ] Compile 250 ground-truth questions:
+    - 100 Exact Cutoff Lookups across multiple years/rounds.
+    - 50 Scorecard OCR test images (Application No, Rank, Category).
+    - 50 KEA Choice 1-4 decision logic scenarios.
+    - 50 Multilingual voice transcripts (Kannada, Hindi, Tamil, Telugu).
+- [ ] **Empirical Benchmark Run**:
+  - [ ] Run `python tests/evaluate_benchmark.py` on Kaggle T4 GPU.
+  - [ ] Verify delta: `IndicCounsel-LLM` (>90% accuracy) vs Base Model (<35% accuracy).
+  - [ ] Confirm hallucination rate drops below 3%.
+- [ ] **Open Weights Release**:
+  - [ ] Upload final model weights to **Hugging Face** (`shreeyadav06/indic-counsel-llm`).
+  - [ ] Upload dataset to **Hugging Face** (`shreeyadav06/indic-counsel-data`).
+  - [ ] Create public **Kaggle Model & Demo Notebook**.
+  - [ ] Write publication-grade Model Card with evaluation tables and ethical considerations.
+- [ ] **LinkedIn Post #3 (Friday, Dec 11)**:
+  - [ ] Publish pre-drafted Post #3 announcing open weights release and benchmark metrics.
+  - [ ] Submit LinkedIn URL to organizers.
+
+---
+
+## 🏁 Final Sprint: UI Assembly & Grand Submission (Dec 13 – Dec 17)
+**Goal**: Lock in the **1ST PRIZE GRAND CHAMPIONSHIP** before December 17 deadline.
+
+### Checklist:
+- [ ] **Frontend Integration**:
+  - [ ] Hook `IndicCounsel-LLM` API endpoint into SeatSathi React frontend.
+  - [ ] Verify **Voice Mode**: Sub-500ms voice turnaround with audio waveform.
+  - [ ] Verify **Silent Library Mode**: Instant keyboard chat with clickable college cards.
+  - [ ] Verify **Scorecard Upload**: Drag-and-drop rank card image OCR.
+  - [ ] Verify **Live Search Tool**: Real-time KEA portal circular updates.
+- [ ] **Video Demonstration**:
+  - [ ] Record high-production 2-minute walkthrough showing:
+    1. Scorecard upload and auto-detection.
+    2. Real-time voice counseling in Kannada.
+    3. Silent chat in library mode with dynamic cutoff charts.
+    4. One-click option-entry PDF download.
+  - [ ] Upload to YouTube / Loom.
+- [ ] **Final HackCulture Submission Dossier**:
+  - [ ] Brief project description & problem statement.
+  - [ ] Hugging Face Model & Dataset links.
+  - [ ] Kaggle Model & Notebook links.
+  - [ ] GitHub repository link.
+  - [ ] Video demo link.
+  - [ ] Links to all 3 weekly LinkedIn showcase posts.
