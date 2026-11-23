@@ -78,3 +78,4 @@ Kannada (state primary), Hindi (national primary), Tamil, Telugu, Marathi, Malay
 - **Visualize**: Audit semantic clusters, language balance, and category representations.
 - **Release**: Model weights & dataset openly released on Hugging Face and Kaggle.
 - **Benchmark**: `IndicCounsel-Bench` (250 questions covering text, vision, tools, and voice transcripts).
+

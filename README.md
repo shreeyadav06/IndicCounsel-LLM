@@ -27,3 +27,4 @@ Built end-to-end on **Adaption**:
 
 ## 🧠 Brain & Research Logs
 See [`AI_Brain/`](AI_Brain/MOC.md) for persistent research notes, platform cost analysis, and architectural decisions.
+
