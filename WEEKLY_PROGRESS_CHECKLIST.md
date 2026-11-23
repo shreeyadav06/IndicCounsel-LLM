@@ -5,6 +5,12 @@
 > **Total Credits Budget**: 1,000 Adaption Credits  
 > **Projected Token Volume**: ~4.73 Billion Tokens  
 
+## 🤖 Automated User-Approval Protocol
+Every item on this checklist is automatically updated by the AI agent upon your approval:
+1. When a task is completed, the agent requests your review.
+2. Upon your approval ("Approved", "Proceed", "Looks good", etc.), the agent automatically flips `[ ]` to `[x]`, updates the dashboard stats, and pushes the commit directly to GitHub (`origin main`).
+3. No manual markdown editing needed.
+
 ---
 
 ## 📊 Live Progress Dashboard
@@ -115,3 +121,4 @@
   - [ ] GitHub repository link.
   - [ ] Video demo link.
   - [ ] Links to all 3 weekly LinkedIn showcase posts.
+
