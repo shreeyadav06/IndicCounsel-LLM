@@ -13,3 +13,4 @@ Refer to the complete technical plan:
 - **Multilingual**: Kannada, Hindi, Tamil, Telugu, Marathi, Malayalam, Bengali, English.
 - **Adaption Stack**: `Gemma 4 26B A4B Instruct` (Multimodal) + `DeepSeek V4 Flash`, `Forge`, `Blueprint`, `Expand`, `AutoScientist`, `Visualize`.
 - **Target**: Open weights on Hugging Face & Kaggle + `IndicCounsel-Bench` verification (>90% accuracy vs <35% baseline).
+
