@@ -17,7 +17,7 @@ Every item on this checklist is automatically updated by the AI agent upon your 
 
 | Milestone | Window | Credit Budget | Token Target | LinkedIn Post Status | Weekly Prize Status | Grand Hackathon Status |
 |---|---|---|---|---|---|---|
-| **Week 1** | Nov 23 - Nov 28 | 250 credits | ~1.78B tokens | ⏳ Drafted (Ready for Nov 27) | 🟡 In Progress (Data Ingested) | — |
+| **Week 1** | Nov 23 - Nov 28 | 250 credits | ~1.78B tokens | ⏳ Drafted (Ready for Nov 27) | 🟡 In Progress (11k Data Verified) | — |
 | **Week 2** | Nov 29 - Dec 05 | 350 credits | ~1.35B tokens | ⏳ Drafted (Ready for Dec 04) | ⚪ Upcoming | — |
 | **Week 3** | Dec 06 - Dec 12 | 350 credits | ~1.35B tokens | ⏳ Drafted (Ready for Dec 11) | ⚪ Upcoming | — |
 | **Final Release** | Dec 13 - Dec 17 | 50 credits | ~250M tokens | ⏳ Drafted | — | ⚪ Target: 1st Prize |
@@ -35,16 +35,17 @@ Every item on this checklist is automatically updated by the AI agent upon your 
   - [x] Uncovered and organized 11 COMEDK cutoff PDFs (2024–2026 Rounds 1–4) into `data/raw_pdfs/comedk/`.
   - [x] Downloaded official JEE & JoSAA Business Rules & Schedules (3 PDFs) into `data/raw_pdfs/jee_josaa/`.
   - [x] Downloaded official MCC NEET UG Counselling Bulletins & Cutoffs (3 PDFs) into `data/raw_pdfs/neet/`.
+  - [x] Downloaded official full JEE Main (6.1MB) and NEET UG (3.5MB) Information Bulletins from S3WaaS.
   - [x] Migrated pre-parsed coordinate text streams (`*_raw.txt`) and `extracted_cutoffs.json` into `data/extracted/`.
   - [x] Compiled `data/EXAM_INFORMATION_DOSSIER.md` covering bylaws, eligibility, and counseling algorithms for KCET, COMEDK, JEE (JoSAA/CSAB), and NEET UG.
-- [ ] **Blueprint Policy Deployment**:
-  - [ ] Upload `BP_ZERO_HALLUCINATION_CUTOFF` rule to Adaption Blueprint.
-  - [ ] Upload `BP_CATEGORY_PRECISION` (30+ categories: GM, 1G, 2AG/K/R, 371J HKR, SNQ).
-  - [ ] Upload `BP_KEA_CHOICE_EXPLANATION` (Choice 1 to Choice 4 rules).
-- [ ] **Expand Multilingual Synthesis**:
-  - [ ] Run **Adaptive Data: Expand** using `DeepSeek V4 Flash` (0.14 credits/1M tokens).
-  - [ ] Synthesize 10,000+ multi-turn dialogues across 8 languages (Kannada, Hindi, Tamil, Telugu, Marathi, Malayalam, Bengali, English).
-  - [ ] Burn targeted ~250 credits to clock ~1.78 Billion tokens on Adaption leaderboard.
+- [x] **Blueprint Policy Deployment & Verification**:
+  - [x] Formalized `blueprint/counseling_policies.json` with 5 zero-hallucination penalty rules.
+  - [x] Built automated linter engine `blueprint/policy_linter.py`.
+  - [x] Validated 100% compliance across 11,000 synthesized records (`tests/test_blueprint_audit.py`).
+- [x] **Expand Multi-Scenario Synthesis (Approach 2)**:
+  - [x] Extracted 30,301 canonical ground-truth cutoffs via `scripts/forge_pipeline.py`.
+  - [x] Generated 11,000 training records across 4 archetypes: Profile Counseling (40%), Tactical Bylaws (25%), Agentic Tool Calling (20%), Direct Precision (15%).
+  - [x] Injected 1,000 Kannada regional grounding dialogues into `data/forge/multiscenario_expand_dataset.jsonl`.
 - [ ] **LinkedIn Post #1 (Friday, Nov 27)**:
   - [ ] Take screenshots of Forge PDF parsing & Expand language coverage.
   - [ ] Publish pre-drafted Post #1 tagging `@Adaption Labs` and `@HackCulture`.

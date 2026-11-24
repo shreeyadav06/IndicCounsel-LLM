@@ -23,3 +23,4 @@ for out_path, url in redirect_urls.items():
         print(f"SUCCESS: {out_path} ({len(data)} bytes)")
     except Exception as e:
         print(f"Error downloading {out_path}: {e}")
+

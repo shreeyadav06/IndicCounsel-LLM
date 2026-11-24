@@ -80,7 +80,17 @@ Kannada (state primary), Hindi (national primary), Tamil, Telugu, Marathi, Malay
 
 ---
 
-## 4. Adaption Platform Recipe
+## 5. Week 1 Execution Milestone: Forge & Blueprint Verification
+- Canonical Cutoff Dataset: `data/forge/canonical_cutoffs.json` (30,301 verified ground-truth records).
+- Blueprint Policy Rules: `blueprint/counseling_policies.json` with 5 strict rules (`BP_ZERO_HALLUCINATION_CUTOFF`, `BP_CATEGORY_PRECISION`, `BP_KEA_CHOICE_EXPLANATION`, `BP_TOOL_CALLING_TRIGGER`, `BP_MULTILINGUAL_FIDELITY`).
+- Automated Policy Linter: `blueprint/policy_linter.py`.
+- Approach 2 Multi-Scenario Dataset: `data/forge/multiscenario_expand_dataset.jsonl` (11,000 verified samples).
+  - Profile Counseling: 40% (4,000 samples)
+  - Tactical Bylaws: 25% (2,500 samples)
+  - Agentic Tool Triggers: 20% (2,000 samples)
+  - Direct Cutoff Precision: 15% (1,500 samples)
+  - Regional Kannada Grounding: 1,000 samples
+- **Verification Evidence**: `python tests/test_blueprint_audit.py` passed with **100.00% compliance** across all 11,000 records. Zero policy violations detected.
 - **Base Model**: `Gemma 4 26B A4B Instruct` (Multimodal, 0.26 credits/1M tokens).
 - **Adaptive Data: Forge**: Structured extraction of raw cutoff PDFs + KEA circulars.
 - **Adaptive Data: Blueprint**: Zero-hallucination rank policies, tool calling schemas, KEA choice rules.

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://adaptionlabs.ai/schemas/blueprint-v1.json",
+  "project": "IndicCounsel-LLM",
+  "version": "1.0.0",
+  "author": "Shree Yadav",
+  "description": "Adaptive Data Blueprint specification enforcing zero-hallucination cutoff limits, exact reservation categorization, KEA choice rules, and tool calling triggers.",
+  "policies": [
+    {
+      "id": "BP_ZERO_HALLUCINATION_CUTOFF",
+      "name": "Zero Hallucination on Cutoff Ranks",
+      "severity": "CRITICAL",
+      "penalty_weight": 1.0,
+      "rule_logic": "MUST_MATCH_GROUND_TRUTH",
+      "description": "The model must never invent or guess a closing rank. If a college/branch/category cutoff is asked and not present in ground-truth data, the model must explicitly refuse or invoke tool_cutoff_db.",
+      "failure_trigger_patterns": [
+        "Around [0-9]+ to [0-9]+ (without citing official round)",
+        "Usually cutoffs are approximately [0-9]+"
+      ],
+      "mandatory_elements": [
+        "exact_cutoff_rank",
+        "counseling_round",
+        "exam_year"
+      ]
+    },
+    {
+      "id": "BP_CATEGORY_PRECISION",
+      "name": "Reservation Quota Segregation & Precision",
+      "severity": "HIGH",
+      "penalty_weight": 0.90,
+      "rule_logic": "STRICT_CATEGORY_SEGREGATION",
+      "description": "Never conflate General Merit with reserved categories or sub-quotas. Category 2AG is distinct from 2AK (Kannada Medium) and 2AR (Rural). Article 371(J) Kalyana-Karnataka quota must never be applied to non-Hyderabad-Karnataka candidates.",
+      "valid_categories": [
+        "GM", "GMK", "GMR", "1G", "1K", "1R", 
+        "2AG", "2AK", "2AR", "2BG", "2BK", "2BR", 
+        "3AG", "3AK", "3AR", "3BG", "3BK", "3BR", 
+        "SCG", "SCK", "SCR", "STG", "STK", "STR", 
+        "SNQ", "KKR", "HKR", "EWG", "PH"
+      ]
+    },
+    {
+      "id": "BP_KEA_CHOICE_EXPLANATION",
+      "name": "Accurate Seat Counseling Choice Advisory",
+      "severity": "HIGH",
+      "penalty_weight": 0.85,
+      "rule_logic": "EXACT_BYLAW_MAPPING",
+      "description": "When explaining KEA seat allotment actions, the model must correctly detail Choice 1 (Accept & Freeze), Choice 2 (Hold & Upgrade), Choice 3 (Reject & Upgrade), and Choice 4 (Exit Counseling). It must never advise a student to pick Choice 3 if they wish to hold their current seat.",
+      "forbidden_statements": [
+        "Choice 3 lets you keep your seat while checking next round",
+        "Choice 2 cancels your first round seat"
+      ]
+    },
+    {
+      "id": "BP_TOOL_CALLING_TRIGGER",
+      "name": "Mandatory Agentic Tool Invocation",
+      "severity": "CRITICAL",
+      "penalty_weight": 0.95,
+      "rule_logic": "TOOL_INVOCATION_CHECK",
+      "description": "Queries regarding latest date extensions, circular updates, or live notification announcements must emit a tool call to tool_web_search.",
+      "required_tools": [
+        "tool_web_search",
+        "tool_cutoff_db",
+        "tool_scorecard_ocr",
+        "tool_option_generator"
+      ]
+    },
+    {
+      "id": "BP_MULTILINGUAL_FIDELITY",
+      "name": "Linguistic & Official Terminology Preservation",
+      "severity": "MEDIUM",
+      "penalty_weight": 0.80,
+      "rule_logic": "PRESERVE_KEY_LEGAL_TERMS",
+      "description": "When responding in Kannada, Hindi, Tamil, Telugu, or other Indian languages, legal terms like 'Verification Slip', 'Secret Key', 'Mock Allotment', 'Supernumerary Quota', and 'Casual Vacancy' must be retained or accurately transliterated.",
+      "supported_languages": [
+        "kn", "hi", "ta", "te", "mr", "bn", "ml", "en"
+      ]
+    }
+  ]
+}
+

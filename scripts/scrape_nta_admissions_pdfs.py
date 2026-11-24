@@ -72,3 +72,4 @@ if __name__ == "__main__":
                 download_file(link, out)
             except Exception as e:
                 print(f"Failed {link}: {e}")
+
