@@ -27,14 +27,25 @@ Last Updated: 2026-11-23T22:41:00+05:30
 
 ## 2. SeatSathi Codebase & Ground-Truth Cutoff Assets
 Location: `C:\Users\shree\OneDrive\Desktop\New folder (2)\seatsathi github upload`
+Local Repository Ingestion: `data/raw_pdfs/` and `data/extracted/`
 
-### A. Raw Official Cutoff PDFs
-- **KCET (KEA)**: 2021, 2022, 2023, 2024 Rounds 1, 2, and 3 engineering cutoffs.
-- **COMEDK**: 2024, 2025, 2026 Rounds 1, 2 (Phases 1 & 2), 3, and 4 cutoffs.
-- **Pre-parsed Data**: `scripts/extracted_cutoffs.json` (783 KB) and `scripts/*_raw.txt`.
-- **Parsing Engines**:
-  - `extract2026CutoffsCoordinate.mjs`: Coordinate boundary detection (`pdfjs-dist`).
-  - `parse-comedk-pdfs.py`: Table extractor (`pdfplumber`).
+### A. Raw Official Cutoff PDFs Ingested (29 PDFs Total)
+- **KCET (KEA) - 18 Cutoff PDFs in `data/raw_pdfs/kcet/`**:
+  - `KCET Engineering 2021 r1/r2/r3 cutoff.pdf`
+  - `KCET Engineering 2022 r1/r2/r3 cutoff.pdf`
+  - `KCET Engineering 2023 r1/r2/r3 cutoff.pdf`
+  - `KCET 2024 r1/r2/r3 cutoff.pdf`
+  - `KCET 2025 r1/r2/r3 cutoff.pdf`
+  - `KCET 2026 r1/r2/r3 cutoff.pdf`
+- **COMEDK - 11 Cutoff PDFs in `data/raw_pdfs/comedk/`**:
+  - `ComedK 2024 round1, round2 phase1, round2 phase2, round3.pdf`
+  - `ComedK 2025 round1, round2, round3.pdf`
+  - `ComedK 2026 round1, round2, round3, round4.pdf`
+- **Extracted Coordinate Datasets in `data/extracted/`**:
+  - `extracted_cutoffs.json` (783 KB structured college cutoff records)
+  - 9 raw text coordinate files: `2024_R1-R3_raw.txt`, `2025_R1-R3_raw.txt`, `2026_R1-R3_raw.txt`
+- **Master Knowledge Dossier**:
+  - `data/EXAM_INFORMATION_DOSSIER.md` documenting detailed counseling bylaws, choice rules, and eligibility for KCET, COMEDK, JEE, and NEET UG.
 
 ### B. Exam Counseling Bylaws & Rules
 1. **KCET**: Mock Allotment -> Round 1 -> Round 2 -> Second Extended Round. KEA 4-Choice rules (Choice 1 Freeze, Choice 2 Hold & Upgrade, Choice 3 Reject & Upgrade, Choice 4 Quit). 30+ category codes (`GM`, `1G/K/R`, `2AG/K/R`, `2BG/K/R`, `3AG/K/R`, `3BG/K/R`, `SCG/K/R`, `STG/K/R`, `S1G-S4G`, `EWG/K/R`, `SNQ`, `371J HKR`).
