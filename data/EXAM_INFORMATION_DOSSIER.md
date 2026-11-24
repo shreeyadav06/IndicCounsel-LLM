@@ -153,3 +153,4 @@ Total reservation in Karnataka exceeds 50% across 3 distinct dimensions:
   "bylaw_notes": "Adheres to KEA Choice 1-4 progression rules"
 }
 ```
+
