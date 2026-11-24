@@ -33,6 +33,8 @@ Every item on this checklist is automatically updated by the AI agent upon your 
 - [x] **Exam Data & PDF Ingestion**:
   - [x] Uncovered and organized 18 KCET Engineering cutoff PDFs (2021–2024 Rounds 1–3) into `data/raw_pdfs/kcet/`.
   - [x] Uncovered and organized 11 COMEDK cutoff PDFs (2024–2026 Rounds 1–4) into `data/raw_pdfs/comedk/`.
+  - [x] Downloaded official JEE & JoSAA Business Rules & Schedules (3 PDFs) into `data/raw_pdfs/jee_josaa/`.
+  - [x] Downloaded official MCC NEET UG Counselling Bulletins & Cutoffs (3 PDFs) into `data/raw_pdfs/neet/`.
   - [x] Migrated pre-parsed coordinate text streams (`*_raw.txt`) and `extracted_cutoffs.json` into `data/extracted/`.
   - [x] Compiled `data/EXAM_INFORMATION_DOSSIER.md` covering bylaws, eligibility, and counseling algorithms for KCET, COMEDK, JEE (JoSAA/CSAB), and NEET UG.
 - [ ] **Blueprint Policy Deployment**:
