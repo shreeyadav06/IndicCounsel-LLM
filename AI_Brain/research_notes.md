@@ -80,6 +80,23 @@ Kannada (state primary), Hindi (national primary), Tamil, Telugu, Marathi, Malay
 
 ---
 
+## 6. Week 1 Adaption Platform Execution (2026-11-26 / 2026-11-27)
+- **Starting Balance**: 1,250 Credits.
+- **Job 1 (`indic_counsel_seed`)**:
+  - Dataset ID: `16570efe-e699-4e7c-81f6-680f63f5a018`
+  - Seed: `data/forge/adaption_seed_500.jsonl` (500 flat-schema rows; initial Eval Grade B 7/10).
+  - Recipes: Prompt Deduplication, House Special, Reasoning Traces, Hallucination Mitigation, Checklist Verification.
+  - Blueprint: 5 rules pasted & generated.
+  - Expand + Localize: 8,000 similar + 5,000 domain + 2,000 general + India (English, Hindi, Kannada, Tamil, Telugu, Marathi) → **15,500 rows**.
+  - Cost: **161 Credits**.
+- **Job 2 (`indic_counseling_knowledge_base`)**:
+  - Dataset ID: `5c74a652-d547-418e-86f2-c6a77b192448`
+  - Seed: `data/forge/exam_bylaws_all_4_exams.txt` (KCET, COMEDK, JEE JoSAA/CSAB, NEET UG MCC bylaws; Eval **Grade A 10/10**).
+  - Blueprint: `# Identity` + Length `Detailed` + Hallucination Mitigation ON.
+  - Expand + Localize: **9,001 rows** across India (Hindi, Kannada, Tamil, Telugu).
+  - Cost: **91 Credits**.
+- **Week 1 Totals**: **252 Credits spent**, **24,501 total rows**, **998 Credits remaining** for Weeks 2–3 + AutoScientist.
+
 ## 5. Week 1 Execution Milestone: Forge & Blueprint Verification
 - Canonical Cutoff Dataset: `data/forge/canonical_cutoffs.json` (30,301 verified ground-truth records).
 - Blueprint Policy Rules: `blueprint/counseling_policies.json` with 5 strict rules (`BP_ZERO_HALLUCINATION_CUTOFF`, `BP_CATEGORY_PRECISION`, `BP_KEA_CHOICE_EXPLANATION`, `BP_TOOL_CALLING_TRIGGER`, `BP_MULTILINGUAL_FIDELITY`).

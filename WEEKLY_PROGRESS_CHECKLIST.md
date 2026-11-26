@@ -17,7 +17,7 @@ Every item on this checklist is automatically updated by the AI agent upon your 
 
 | Milestone | Window | Credit Budget | Token Target | LinkedIn Post Status | Weekly Prize Status | Grand Hackathon Status |
 |---|---|---|---|---|---|---|
-| **Week 1** | Nov 23 - Nov 28 | 250 credits | ~1.78B tokens | ⏳ Drafted (Ready for Nov 27) | 🟡 In Progress (11k Data Verified) | — |
+| **Week 1** | Nov 23 - Nov 28 | 252 / 250 credits | 24,501 rows (Expanding) | ⏳ Ready to Post (Nov 27) | 🟡 Awaiting LinkedIn Post | — |
 | **Week 2** | Nov 29 - Dec 05 | 350 credits | ~1.35B tokens | ⏳ Drafted (Ready for Dec 04) | ⚪ Upcoming | — |
 | **Week 3** | Dec 06 - Dec 12 | 350 credits | ~1.35B tokens | ⏳ Drafted (Ready for Dec 11) | ⚪ Upcoming | — |
 | **Final Release** | Dec 13 - Dec 17 | 50 credits | ~250M tokens | ⏳ Drafted | — | ⚪ Target: 1st Prize |
