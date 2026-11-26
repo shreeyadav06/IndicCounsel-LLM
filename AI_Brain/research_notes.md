@@ -1,6 +1,6 @@
 # Unified AI Brain: Research Notes, Logs & Architecture Dossier
 Project: IndicCounsel-LLM (Adaptive Intelligence Challenge)
-Repo: https://github.com/shreeyadav06/Adaptive-Intelligence-Challenge.git
+Repo: https://github.com/shreeyadav06/IndicCounsel-LLM.git
 Maintained for: Shree Yadav
 Last Updated: 2026-11-23T22:41:00+05:30
 
