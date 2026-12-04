@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 04, 2026 — 22:28 IST)
+## Live Wallet Snapshot (As of Dec 04, 2026 — 22:29 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~9,617** | **`9,117` exact** + `~500` est. launched across Batches 1–6 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$5,672.00** | Last observed at `20:40 IST` (`Payment details`; pending new settlement) |
-| **Current Available Balance** | **2,705** | `3,605 - 900` after `v2_kcet_master_500.jsonl` AutoScientist (`8x H100`) launch |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$5,752.00** | Observed at **`22:29 IST (10:29 PM 04-Dec-26)`** (`Payment details`) |
+| **Current Available Balance** | **2,705** | Exact match at **`22:29 IST`** (`3,605 - 900`, `media_1796403560597_f45d13b5.png`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -62,7 +62,7 @@
 | Dec 04, 22:25 | `AutoScientist` (`Gemma 4 31B`) on `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows; `400+500+0` GPU) | — | **900** | **3,605** | `media_1796403333996_337beb6c.jpg` |
 | Dec 04, 22:28 | `AutoScientist` (`8x H100`) on `v2_kcet_master_500.jsonl` (`53,405` rows; `400+500+0` GPU) | — | **900** | **2,705** | `media_1796403511445_87950b9c.jpg` |
 
-> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~9,617 CREDITS` LAUNCHED** (`$5,672.00` LAST SETTLED METER) | BALANCE: **`2,705 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~9,617 CREDITS` LAUNCHED** (`$5,752.00` SETTLED ON METER @ `22:29 IST`) | BALANCE: **`2,705 CREDITS`**
 
 *(Final Week 2 grand total locks Saturday Dec 05, 6:00 PM IST after the remaining 2 `v2` AutoScientist runs launch at 5 AM. Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
