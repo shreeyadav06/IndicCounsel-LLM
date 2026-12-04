@@ -27,7 +27,6 @@ Submission for the **Adaptive Intelligence Challenge** (Adaption Labs & HackCult
 ## Repository Structure
 ```text
 .
-├── AI_Brain/               # Persistent research notes and session logs
 ├── blueprint/              # Policy JSON rules and automated compliance linter
 ├── data/
 │   ├── extracted/          # Pre-parsed coordinate text dumps and JSON cutoffs
