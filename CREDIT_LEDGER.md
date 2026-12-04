@@ -9,13 +9,13 @@
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
-| **Current Available Balance** | **4,505** | `4,001 + 500` (2 referrals) `+ 4` residual job adjustment (`media_1796397112964_ac870243.png`) |
-| **Official Adaption Billing Meter (`Dec 1–31`)** | **$5,672.00** | Official settled spend shown on `Payment details` (`20:40 IST`) |
+| **Week 2 Cumulative Usage (Main Metric)** | **~7,817** | **`7,317` exact** + `~500` est. launched across Batches 1–4 |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$5,672.00** | Currently settled on `Payment details` (`20:40 IST`; excl. active/adjusted jobs) |
+| **Current Available Balance** | **4,505** | `4,001 + 500` (2 referrals) `+ 4` adjustment (`media_1796397112964_ac870243.png`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
 | **Batch 4 — Dec 04 Afternoon (15:18 IST)** | **900** | `AutoScientist` on `india_college_admission_qa` (`400 Domain + 500 Diversity + 0 GPU`) |
-| **Gross Launched Week 2 Sum** | **~7,817** | **`7,317` exact** + `~500` est. *(diff vs `$5,672` meter = partial timeout refunds / running jobs settling)* |
 | **Planned Remaining Week 2 Allocation** | **2,400–2,800** | 4x `AutoScientist` (`600–700` each) on `v2` datasets -> reserves **1,705–2,105** for Week 3 |
 
 ---
@@ -58,7 +58,7 @@
 | Dec 04, 15:18 | `AutoScientist` on `india_college_admission_qa` (`400 Domain + 500 Diversity + 0 GPU`) | — | **900** | **4,001** | `media_1796377690955_dab97e9c.png` + `media_1796377690955_d31e1bda.png` |
 | Dec 04, 20:40 | +2 friend referrals (`+500`) + `+4` residual job credit adjustment (`$5,672.00` billing meter) | **+504** | — | **4,505** | `media_1796397112964_ac870243.png` (`Payment details`) |
 
-> # TOTAL CREDITS USED SO FAR — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`$5,672.00` OFFICIAL METER (`~7,817` LAUNCHED)** | REMAINING BALANCE: **`4,505 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~7,817 CREDITS` LAUNCHED** (`$5,672.00` SETTLED ON METER) | BALANCE: **`4,505 CREDITS`**
 
 *(Final Week 2 grand total locks Saturday Dec 05, 6:00 PM IST after the 4 `v2` AutoScientist runs launch. Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
