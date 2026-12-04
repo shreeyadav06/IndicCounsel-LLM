@@ -26,6 +26,10 @@
 |---|---|---:|---:|---:|---|
 | Nov 26–27 | Initial Adaption setup & baseline runs | +1,000+ | — | 1,587 | `2026-11-27 15:42Z` note (`1,587`) |
 
+> # TOTAL CREDITS USED — WEEK 1 (ENDED SATURDAY NOV 28, 6:00 PM IST): VERIFY IN `Payment details -> See breakdown` (Ending Balance Observed: `1,587 Credits`)
+
+---
+
 ### Week 2 — Batch 1 (Dec 03 Evening) — **Exact Total: `2,477`**
 | Date / Time (IST) | Event / Dataset | Added (+) | Used (-) | Balance After | Evidence |
 |---|---|---:|---:|---:|---|
@@ -52,6 +56,12 @@
 | Dec 04, 14:45–15:02 | 4x `v2` SeatSathi `Expand` (`44.5k` rows each; #1 = `440`, #2–4 = `1,905`) | — | **2,345** | **4,901** | `media_1796375747324_2dbc08f0.jpg` + `media_1796376725610_b124dc4e.png` |
 | Dec 04, 15:18 | `AutoScientist` on `india_college_admission_qa` (`400 Domain + 500 Diversity + 0 GPU`) | — | **900** | **4,001** | `media_1796377690955_dab97e9c.png` + `media_1796377690955_d31e1bda.png` |
 
+> # TOTAL CREDITS USED SO FAR — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): `~7,817 CREDITS` (`7,317` EXACT + `~500` EST.) | REMAINING BALANCE: `4,001 CREDITS`
+
+*(Final Week 2 grand total will be locked at Saturday, Dec 05, 6:00 PM IST after the 4 `v2` AutoScientist runs launch.)*
+
+---
+
 ---
 
 ## Upcoming Planned Queue (Wait For 4 `v2` Green `Success` Pills — `2,400` Target)
@@ -63,3 +73,12 @@
 | 3 | `[ ]` Wait for `v2` | `AutoScientist` (`Gemma 4 31B Instruct`) | `seatsathi_counseling_logs` | 600 | SeatSathi `toolService.ts` + OCR |
 | 4 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.6 27B`) | `joosaa_counseling_qa` | 600 | JoSAA / CSAB reasoning |
 | 5 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.5 4B`) | `india_engineering_medical_counseling_qa` | 600 | Low-latency Hinglish/Kannada voice (`-> 1,601` left for Week 3) |
+
+---
+
+## Week 3 Ledger (Dec 06 – Dec 12, 2026 | Ends Saturday Dec 12, 6:00 PM IST)
+| Date / Time (IST) | Event / Dataset | Added (+) | Used (-) | Balance After | Evidence |
+|---|---|---:|---:|---:|---|
+| — | Reserved opening budget for `IndicCounsel-Bench` & final runs | — | — | **~1,601** (est.) | Pending Week 2 close |
+
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): `0 CREDITS` (PENDING WEEK 3 START)
