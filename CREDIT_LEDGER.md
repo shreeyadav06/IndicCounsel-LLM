@@ -5,17 +5,18 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 04, 2026 — 15:18 IST)
+## Live Wallet Snapshot (As of Dec 04, 2026 — 20:40 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
-| **Current Available Balance** | **4,001** | `4,901 - 900` after `india_college_admission_qa` AutoScientist launch |
+| **Current Available Balance** | **4,505** | `4,001 + 500` (2 referrals) `+ 4` residual job adjustment (`media_1796397112964_ac870243.png`) |
+| **Official Adaption Billing Meter (`Dec 1–31`)** | **$5,672.00** | Official settled spend shown on `Payment details` (`20:40 IST`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
 | **Batch 4 — Dec 04 Afternoon (15:18 IST)** | **900** | `AutoScientist` on `india_college_admission_qa` (`400 Domain + 500 Diversity + 0 GPU`) |
-| **Cumulative Week 2 Usage So Far** | **~7,817** | **`7,317` exact** (`2,477 + 1,595 + 2,345 + 900`) + **`~500`** user-reported overnight run |
-| **Planned Remaining Week 2 Allocation** | **2,400** | 4x `AutoScientist` (`600` each) on pending `v2` datasets -> reserves **1,601** for Week 3 |
+| **Gross Launched Week 2 Sum** | **~7,817** | **`7,317` exact** + `~500` est. *(diff vs `$5,672` meter = partial timeout refunds / running jobs settling)* |
+| **Planned Remaining Week 2 Allocation** | **2,400–2,800** | 4x `AutoScientist` (`600–700` each) on `v2` datasets -> reserves **1,705–2,105** for Week 3 |
 
 ---
 
@@ -55,30 +56,29 @@
 | Dec 04, overnight–14:16 | Additional friend referrals before afternoon build | **~+4,846** | — | **7,246** | `media_1796373997672_90a00b61.png` (`2:16 PM`) |
 | Dec 04, 14:45–15:02 | 4x `v2` SeatSathi `Expand` (`44.5k` rows each; #1 = `440`, #2–4 = `1,905`) | — | **2,345** | **4,901** | `media_1796375747324_2dbc08f0.jpg` + `media_1796376725610_b124dc4e.png` |
 | Dec 04, 15:18 | `AutoScientist` on `india_college_admission_qa` (`400 Domain + 500 Diversity + 0 GPU`) | — | **900** | **4,001** | `media_1796377690955_dab97e9c.png` + `media_1796377690955_d31e1bda.png` |
+| Dec 04, 20:40 | +2 friend referrals (`+500`) + `+4` residual job credit adjustment (`$5,672.00` billing meter) | **+504** | — | **4,505** | `media_1796397112964_ac870243.png` (`Payment details`) |
 
-> # TOTAL CREDITS USED SO FAR — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): `~7,817 CREDITS` (`7,317` EXACT + `~500` EST.) | REMAINING BALANCE: `4,001 CREDITS`
+> # TOTAL CREDITS USED SO FAR — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`$5,672.00` OFFICIAL METER (`~7,817` LAUNCHED)** | REMAINING BALANCE: **`4,505 CREDITS`**
 
-*(Final Week 2 grand total will be locked at Saturday, Dec 05, 6:00 PM IST after the 4 `v2` AutoScientist runs launch.)*
+*(Final Week 2 grand total locks Saturday Dec 05, 6:00 PM IST after the 4 `v2` AutoScientist runs launch. Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
 ---
 
----
-
-## Upcoming Planned Queue (Wait For 4 `v2` Green `Success` Pills — `2,400` Target)
+## Upcoming Planned Queue (Wait For 4 `v2` Green `Success` Pills — `2,400–2,800` Target)
 
 | # | Status | Target Job / Model | Dataset (`44,500` Augmented) | Planned Allocation | Notes |
 |---:|:---:|---|---|---:|---|
 | 1 | `[x]` Running | `AutoScientist` | `india_college_admission_qa` | **900** | Launched 15:18 IST (`4,901 -> 4,001`) |
-| 2 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.5 122B A10B`) | `kcet_counseling_qa` | 600 | Primary SeatSathi cloud brain (`0` GPU cost) |
-| 3 | `[ ]` Wait for `v2` | `AutoScientist` (`Gemma 4 31B Instruct`) | `seatsathi_counseling_logs` | 600 | SeatSathi `toolService.ts` + OCR |
-| 4 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.6 27B`) | `joosaa_counseling_qa` | 600 | JoSAA / CSAB reasoning |
-| 5 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.5 4B`) | `india_engineering_medical_counseling_qa` | 600 | Low-latency Hinglish/Kannada voice (`-> 1,601` left for Week 3) |
+| 2 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.5 122B A10B`) | `kcet_counseling_qa` | 600–700 | Primary SeatSathi cloud brain (`0` GPU cost) |
+| 3 | `[ ]` Wait for `v2` | `AutoScientist` (`Gemma 4 31B Instruct`) | `seatsathi_counseling_logs` | 600–700 | SeatSathi `toolService.ts` + OCR |
+| 4 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.6 27B`) | `joosaa_counseling_qa` | 600–700 | JoSAA / CSAB reasoning |
+| 5 | `[ ]` Wait for `v2` | `AutoScientist` (`Qwen3.5 4B`) | `india_engineering_medical_counseling_qa` | 600–700 | Low-latency Hinglish/Kannada voice (`-> 1,705–2,105` left for Week 3) |
 
 ---
 
 ## Week 3 Ledger (Dec 06 – Dec 12, 2026 | Ends Saturday Dec 12, 6:00 PM IST)
 | Date / Time (IST) | Event / Dataset | Added (+) | Used (-) | Balance After | Evidence |
 |---|---|---:|---:|---:|---|
-| — | Reserved opening budget for `IndicCounsel-Bench` & final runs | — | — | **~1,601** (est.) | Pending Week 2 close |
+| — | Reserved opening budget for `IndicCounsel-Bench` & final runs | — | — | **~1,705–2,105** (est.) | Pending Week 2 close |
 
 > # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): `0 CREDITS` (PENDING WEEK 3 START)
