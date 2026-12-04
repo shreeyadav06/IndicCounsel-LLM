@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 04, 2026 — 22:33 IST)
+## Live Wallet Snapshot (As of Dec 04, 2026 — 22:59 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
-| **Week 2 Cumulative Usage (Main Metric)** | **~10,317** | **`9,817` exact** + `~500` est. launched across Batches 1–7 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$5,752.00** | Observed at `22:29 IST (10:29 PM 04-Dec-26)` (`Payment details`) |
-| **Current Available Balance** | **2,005** | `2,705 - 700` after `22:33 IST` old-augmented AutoScientist (`1x H100`) launch |
+| **Week 2 Cumulative Usage (Main Metric)** | **~11,217** | **`10,717` exact** + `~500` est. launched across Batches 1–8 |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$5,752.00** | Last observed at `22:29 IST (10:29 PM 04-Dec-26)` (`Payment details`) |
+| **Current Available Balance** | **1,105** | `2,005 - 900` after `22:59 IST` `v2_jee_josaa_master_500.jsonl` AutoScientist launch |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -19,7 +19,8 @@
 | **Batch 5 — Dec 04 Night (22:25 IST)** | **900** | `AutoScientist` (`Gemma 4 31B Instruct`) on `v2_agentic_multimodal_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 6 — Dec 04 Night (22:28 IST)** | **900** | `AutoScientist` (`8x H100`) on `v2_kcet_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
-| **Planned Remaining Week 2 Allocation** | **1,200** | 2x `AutoScientist` (`600` each) at 5 AM Saturday -> reserves **~805** for Week 3 |
+| **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
+| **Planned Remaining Week 2 Allocation** | **600–900** | Final `v2` (`india_engineering_medical` / `Qwen3.5 4B`) -> reserves **205–505** for Week 3 |
 
 ---
 
@@ -63,22 +64,23 @@
 | Dec 04, 22:25 | `AutoScientist` (`Gemma 4 31B`) on `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows; `400+500+0` GPU) | — | **900** | **3,605** | `media_1796403333996_337beb6c.jpg` |
 | Dec 04, 22:28 | `AutoScientist` (`8x H100`) on `v2_kcet_master_500.jsonl` (`53,405` rows; `400+500+0` GPU) | — | **900** | **2,705** | `media_1796403511445_87950b9c.jpg` |
 | Dec 04, 22:33 | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) | — | **700** | **2,005** | `media_1796403820485_8a5ff5cd.jpg` (`10:33 PM 04-Dec-26`) |
+| Dec 04, 22:59 | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) | — | **900** | **1,105** | `media_1796405401815_509be361.jpg` (`10:59 PM 04-Dec-26`) |
 
-> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~10,317 CREDITS` LAUNCHED** (`$5,752.00` SETTLED ON METER @ `22:29 IST`) | BALANCE: **`2,005 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~11,217 CREDITS` LAUNCHED** (`$5,752.00` SETTLED ON METER @ `22:29 IST`) | BALANCE: **`1,105 CREDITS`**
 
-*(Final Week 2 grand total locks Saturday Dec 05, 6:00 PM IST after the remaining 2 `v2` AutoScientist runs launch at 5 AM. Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
+*(Final Week 2 grand total locks Saturday Dec 05, 6:00 PM IST after the last `v2` AutoScientist run (`india_engineering_medical_counseling_qa`) launches. Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
 ---
 
-## Upcoming Planned Queue (Remaining 2 `v2` Datasets — `1,200–1,800` Target)
+## Upcoming Planned Queue (1 Remaining `v2` Dataset — `600–900` Target)
 
 | # | Status | Target Job / Model | Dataset | Planned Allocation | Notes |
 |---:|:---:|---|---|---:|---|
 | 1 | `[x]` Running | `AutoScientist` | `india_college_admission_qa` | **900** | Launched 15:18 IST (`4,901 -> 4,001`) |
 | 2 | `[x]` Running | `AutoScientist` (`Gemma 4 31B Instruct`) | `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows) | **900** | Launched 22:25 IST (`4,505 -> 3,605`) |
 | 3 | `[x]` Running | `AutoScientist` (`8x H100`) | `v2_kcet_master_500.jsonl` (`53,405` rows) | **900** | Launched 22:28 IST (`3,605 -> 2,705`) |
-| 4 | `[ ]` Morning (5 AM) | `AutoScientist` (`Qwen3.6 27B`) | `joosaa_counseling_qa` | 600–900 | JoSAA / CSAB reasoning |
-| 5 | `[ ]` Morning (5 AM) | `AutoScientist` (`Qwen3.5 4B`) | `india_engineering_medical_counseling_qa` | 600–900 | Low-latency Hinglish/Kannada voice (`-> 905–1,505` left for Week 3) |
+| 4 | `[x]` Running | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) | `v2_jee_josaa_master_500.jsonl` | **900** | Launched 22:59 IST (`2,005 -> 1,105`) |
+| 5 | `[ ]` Wait/Morning | `AutoScientist` (`Qwen3.5 4B`) | `india_engineering_medical_counseling_qa` | 600–900 | Low-latency Hinglish/Kannada voice (`-> 205–505` left for Week 3) |
 
 ---
 
