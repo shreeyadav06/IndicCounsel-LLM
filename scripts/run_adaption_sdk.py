@@ -36,7 +36,13 @@ def get_adaption_client():
     return Adaption(api_key=os.environ["ADAPTION_API_KEY"])
 
 
-def build_action_plan(action: str, dataset_id: str | None, file_path: str | None) -> dict:
+def build_action_plan(
+    action: str,
+    dataset_id: str | None,
+    file_path: str | None,
+    model_id: str | None = None,
+    reasoning_col: str | None = None,
+) -> dict:
     """Construct verified Adaption SDK payload for each Week 3 track."""
     if action == "adapt-sft":
         return {
@@ -60,20 +66,27 @@ def build_action_plan(action: str, dataset_id: str | None, file_path: str | None
                 },
             },
         }
+    if action == "list-models":
+        return {"sdk_call": "client.autoscientist.list_models", "dataset_id": None, "kwargs": {}}
     if action == "autoscientist-sft":
-        return {
-            "sdk_call": "client.autoscientist.create",
+        kw = {
             "dataset_id": dataset_id,
-            "kwargs": {
-                "dataset_id": dataset_id,
-                "training_method": "instruction",
-                "training_type": "full",
-                "augmentation_domain_rows": 12000,
-                "augmentation_general_rows": 10000,
-                "max_iterations": 4,
-                "target_win_rate": 0.9,
-            },
+            "training_method": "instruction",
+            "training_type": "full",
+            "augmentation_domain_rows": 12000,
+            "augmentation_general_rows": 10000,
+            "max_iterations": 4,
+            "target_win_rate": 0.9,
         }
+        if model_id:
+            kw["model"] = model_id
+        if reasoning_col:
+            kw["column_mapping"] = {
+                "prompt": "enhanced_prompt",
+                "completion": "enhanced_completion",
+                "reasoning_trace": reasoning_col,
+            }
+        return {"sdk_call": "client.autoscientist.create", "dataset_id": dataset_id, "kwargs": kw}
     if action == "autoscientist-dpo":
         return {
             "sdk_call": "client.autoscientist.create",
@@ -106,8 +119,22 @@ def build_action_plan(action: str, dataset_id: str | None, file_path: str | None
     raise ValueError(f"Unsupported action: {action}")
 
 
-def run_action(action: str, dataset_id: str | None, file_path: str | None, execute: bool, estimate_only: bool):
-    plan = build_action_plan(action, dataset_id, file_path)
+def run_action(
+    action: str,
+    dataset_id: str | None,
+    file_path: str | None,
+    execute: bool,
+    estimate_only: bool,
+    model_id: str | None = None,
+    reasoning_col: str | None = None,
+):
+    plan = build_action_plan(action, dataset_id, file_path, model_id=model_id, reasoning_col=reasoning_col)
+    if action == "list-models":
+        client = get_adaption_client()
+        resp = client.autoscientist.list_models()
+        for m in resp.models:
+            print(f"{m.id} | size={m.model_size} | methods={m.methods} | train_with_reasoning={m.train_with_reasoning}")
+        return
     if not execute and not estimate_only:
         print(json.dumps({"mode": "dry-run", "plan": plan}, indent=2))
         return
@@ -134,13 +161,27 @@ def run_action(action: str, dataset_id: str | None, file_path: str | None, execu
 
 def main():
     parser = argparse.ArgumentParser(description="Safe Adaption Labs SDK runner (Week 3 SFT, DPO & Voice).")
-    parser.add_argument("--action", required=True, choices=("adapt-sft", "autoscientist-sft", "autoscientist-dpo", "localize-voice"))
+    parser.add_argument(
+        "--action",
+        required=True,
+        choices=("list-models", "adapt-sft", "autoscientist-sft", "autoscientist-dpo", "localize-voice"),
+    )
     parser.add_argument("--dataset-id", default=None)
     parser.add_argument("--file", default=None)
+    parser.add_argument("--model", default=None, help="Optional model ID from list-models.")
+    parser.add_argument("--reasoning-trace-col", default=None, help="Map reasoning_trace column when model supports train_with_reasoning.")
     parser.add_argument("--estimate", action="store_true", help="Call API with estimate=True (no charge).")
     parser.add_argument("--execute", action="store_true", help="Actually submit billable run on Adaption.")
     args = parser.parse_args()
-    run_action(args.action, args.dataset_id, args.file, args.execute, args.estimate)
+    run_action(
+        args.action,
+        args.dataset_id,
+        args.file,
+        args.execute,
+        args.estimate,
+        model_id=args.model,
+        reasoning_col=args.reasoning_trace_col,
+    )
 
 
 if __name__ == "__main__":
