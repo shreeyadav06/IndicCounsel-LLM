@@ -69,3 +69,7 @@ Available toggles:
 ### Screen 10: `summary` Step (Cost & Launch)
 - **`Improve Data Quality` (No Expansion, `1,500` rows):** Costs only **`15 Credits`** (`0.01 credit/row`) — ultra-cheap way to turn `Grade C` raw seeds into `Grade A` `Enhanced` rows with `Reasoning traces`, `Hallucination mitigation`, and `Extensive` Blueprint before AutoScientist!
 - Click **`Launch ->`**.
+
+### Screen 5B: `mapping` Step for `Preference pairs` (`v3_dpo_12k_seat_sathi.jsonl`)
+- Adaption auto-maps `Prompt` = `prompt`, `Context` = `None` (`I don't have context`), `Completion` = `chosen` (while preserving your `rejected`, `category`, and `language` columns in the dataset).
+- Click **`Continue ->`** to proceed to `evaluate`.
