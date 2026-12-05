@@ -10,7 +10,7 @@
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$9,969.00** | Observed at **`16:46 IST (4:46 PM 05-Dec-26)`** (`$9,954 + $15` SFT adapt settled, `media_1796469389292_0de15ae7.jpg`) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$10,189.00** | Observed at **`17:28 IST (5:28 PM 05-Dec-26)`** (`$9,969 + $220` `v3` SFT AutoScientist settled, `media_1796471941944_e65ab192.png`) |
 | **Current Available Balance** | **2,028** | `2,248 - 220` (`v3` SFT AutoScientist `d7264e8f` `12K+10K` launched `16:46 IST`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
@@ -76,8 +76,9 @@
 | Dec 05, 15:51 | `+2` friend referrals arrived (`+250` each -> `+500`) | **+500** | — | **1,998** | `media_1796466162752_c7f90c45.png` (`3:51 PM 05-Dec-26`) |
 | Dec 05, 16:46 | `+1` friend referral (`+250`) + `$9,969.00` settled (`+$15` `v3` SFT adapt) | **+250** | — | **2,248** | `media_1796469389292_0de15ae7.jpg` (`4:46 PM 05-Dec-26`) |
 | Dec 05, 16:46 | `AutoScientist` SFT (`google/gemma-4-31B-it`, `Full`, `12K+10K`) on `v3_indic_counsel_sft_1500` (`d7264e8f`) | — | **220** | **2,028** | `media_1796469409158_aecce8f0.jpg` + SDK `d7264e8f-99f2-4b6c-a3ac-d467e488cce2` |
+| Dec 05, 17:28 | Billing meter crossed **`$10,189.00`** (`+$220.00` `d7264e8f` settled) | — | — | **2,028** | `media_1796471941944_e65ab192.png` (`5:28 PM 05-Dec-26`) |
 
-> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~12,472+ CREDITS` LAUNCHED** (`$9,969.00` SETTLED ON METER @ `16:46 IST`) | BALANCE: **`2,028 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~12,472+ CREDITS` LAUNCHED** (`$10,189.00` SETTLED ON METER @ `17:28 IST`) | BALANCE: **`2,028 CREDITS`**
 
 *(All 4 `v2` AutoScientist jobs are now in flight before Saturday Dec 05, 6:00 PM IST! Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
