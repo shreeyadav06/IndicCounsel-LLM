@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 05, 2026 — 13:01 IST)
+## Live Wallet Snapshot (As of Dec 05, 2026 — 23:00 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
 | **Adaption Billing Meter (`Dec 1–31`)** | **$10,189.00** | Observed at **`17:28 IST (5:28 PM 05-Dec-26)`** (`$9,969 + $220` `v3` SFT AutoScientist settled, `media_1796471941944_e65ab192.png`) |
-| **Current Available Balance** | **2,028** | `2,248 - 220` (`v3` SFT AutoScientist `d7264e8f` `12K+10K` launched `16:46 IST`) |
+| **Current Available Balance** | **5,778** | `2,028 + 3,750` (friend referral signups observed at `23:00 IST`, `media_1796491855774_2fd3b5e6.png`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **1,633** | Held cleanly for Week 3 (`Dec 06–12`: `IndicCounsel-Bench` & final runs) |
+| **Reserved Week 3 + Finale Buffer** | **5,778** | Held cleanly for Week 3 (`Dec 06–12`: `v3` DPO, `v3_voice_9lang_3000`, `IndicCounsel-Bench` & final runs) |
 
 ---
 
