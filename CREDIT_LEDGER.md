@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 05, 2026 — 12:19 IST)
+## Live Wallet Snapshot (As of Dec 05, 2026 — 13:01 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$9,115.00** | Observed at **`12:19 PM, 05-Dec-26`** (`Payment details`, `media_1796453398675_f431ed75.png`) |
-| **Current Available Balance** | **1,572** | `2,472 - 900` after `11:15 AM` `v2_neet_comedk` (`Qwen/Qwen3.6-27B`) launch |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$9,954.00** | Observed at **`13:01 IST (1:01 PM 05-Dec-26)`** (`Payment details`, `media_1796455895292_140fa891.png`) |
+| **Current Available Balance** | **1,633** | `1,572 + 61` credit settlement adjustment (`13:01 IST`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **1,572** | Held cleanly for Week 3 (`Dec 06–12`: `IndicCounsel-Bench` & final runs) |
+| **Reserved Week 3 + Finale Buffer** | **1,633** | Held cleanly for Week 3 (`Dec 06–12`: `IndicCounsel-Bench` & final runs) |
 
 ---
 
@@ -70,8 +70,9 @@
 | Dec 05, by 11:13 | Friend referrals + balance adjustment overnight (`1,355 -> 2,472`) | **+1,117** | — | **2,472** | `media_1796453323765_80092a21.jpg` (`11:13 AM 05-Dec-26`) |
 | Dec 05, 11:15 | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT, 3 epochs) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) | — | **900** | **1,572** | `media_1796453313899_0f71060e.png` + `media_1796453318744_957df447.png` |
 | Dec 05, 11:17–12:19 | Official billing meter settled up to `$9,115.00` (`1,572` balance confirmed) | — | — | **1,572** | `media_1796453309431_0450ae15.jpg` + `media_1796453398675_f431ed75.png` |
+| Dec 05, 13:01 | Billing meter climbed `+$839.00` to **`$9,954.00`** + `+61` settlement adjustment | **+61** | — | **1,633** | `media_1796455895292_140fa891.png` (`1:01 PM 05-Dec-26`) |
 
-> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~12,117 CREDITS` LAUNCHED** (`$9,115.00` SETTLED ON METER @ `12:19 PM`) | BALANCE: **`1,572 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~12,117 CREDITS` LAUNCHED** (`$9,954.00` SETTLED ON METER @ `13:01 IST`) | BALANCE: **`1,633 CREDITS`**
 
 *(All 4 `v2` AutoScientist jobs are now in flight before Saturday Dec 05, 6:00 PM IST! Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
@@ -92,6 +93,6 @@
 ## Week 3 Ledger (Dec 06 – Dec 12, 2026 | Ends Saturday Dec 12, 6:00 PM IST)
 | Date / Time (IST) | Event / Dataset | Added (+) | Used (-) | Balance After | Evidence |
 |---|---|---:|---:|---:|---|
-| — | Reserved opening budget for `IndicCounsel-Bench` & final runs | — | — | **1,572** | Ready for Week 3 start |
+| — | Reserved opening budget for `IndicCounsel-Bench` & final runs | — | — | **1,633** | Ready for Week 3 start |
 
 > # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): `0 CREDITS` (PENDING WEEK 3 START)
