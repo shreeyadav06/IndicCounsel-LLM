@@ -107,7 +107,8 @@ Thumbs.db
 .agent
 AGENTS.md
 WEEKLY_PROGRESS_CHECKLIST.md
-AI_Brain/
+AI_Brain/*
+!AI_Brain/adaption_ui_workflow.md
 
 # Large cloud-downloaded augmented exports & release datasets
 *augmented*.jsonl
