@@ -65,3 +65,7 @@ Available toggles:
 - **Length:** Click **`Extensive`** (exceeds raw `193.0 words` baseline with deep reasoning).
 - **Hallucination mitigation:** Toggle **ON**.
 - Click **`Continue ->`** to reach **`summary`** (credit estimate & launch).
+
+### Screen 10: `summary` Step (Cost & Launch)
+- **`Improve Data Quality` (No Expansion, `1,500` rows):** Costs only **`15 Credits`** (`0.01 credit/row`) — ultra-cheap way to turn `Grade C` raw seeds into `Grade A` `Enhanced` rows with `Reasoning traces`, `Hallucination mitigation`, and `Extensive` Blueprint before AutoScientist!
+- Click **`Launch ->`**.
