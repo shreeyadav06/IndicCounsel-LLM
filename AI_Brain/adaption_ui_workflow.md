@@ -49,3 +49,9 @@ Adaption asks: *"Do you want to add brand guidelines or global constraints?"*
 ### Screen 6: `evaluate` Step (Baseline Diagnosis)
 - Shows `Domain` (`Academic-education 100%`), `Language`, `Tone` (`Analytical/Informative/Helpful`), avg prompt/completion length, and baseline **Quality Grade** (`C`, `7/10`, `15.6%` percentile on raw `v3_indic_counsel_sft_1500.jsonl`).
 - Click **`Continue ->`** to apply quality **`recipes`** (`Reasoning traces`, `Prompt rephrase`, `Hallucination mitigation`, etc.) and raise grade before training.
+
+### Screen 7: `recipes` Step ("Let's start adapting")
+Available toggles:
+- Left: `Prompt Rephrase`, `Prompt Deduplication` (default ON), `Prompt Metadata Injection`, `House Special` (default ON)
+- Right: `Reasoning traces`, `Hallucination mitigation`, `Checklist verification`, `Code verification` (Coming soon)
+- **Recommended for `v3` SFT:** Keep `Prompt Deduplication` + `House Special` **ON**, and turn **ON** `Prompt Rephrase`, `Reasoning traces`, `Hallucination mitigation` (plus `Checklist verification` / `Prompt Metadata Injection` if clickable). Click **`Continue ->`** to `blueprint`.
