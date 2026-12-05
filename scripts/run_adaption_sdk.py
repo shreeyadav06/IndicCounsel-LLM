@@ -8,6 +8,11 @@ import argparse
 import json
 import os
 import sys
+import urllib.request
+
+API_BASE = "https://api.prod.adaptionlabs.ai/api/v1"
+TARGET_V3_SFT_ID = "42947cec-7e40-4b0d-bc2c-ff3a79bd9049"
+TARGET_V3_DPO_ID = "d42c50d1-032f-44ec-aa99-412838dde77e"
 
 SEATSATHI_BLUEPRINT = (
     "You are SeatSathi (IndicCounsel-LLM), an evidence-based AI counselor for Indian college admissions "
@@ -25,15 +30,38 @@ INDIA_LOCALE_PAIRS = [
 ]
 
 
+def _resolve_api_key() -> str:
+    key = os.environ.get("ADAPTION_API_KEY", "").strip()
+    if not key and os.path.exists(".env"):
+        with open(".env", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("ADAPTION_API_KEY="):
+                    key = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+    if not key:
+        raise RuntimeError("Missing ADAPTION_API_KEY in environment or gitignored .env.")
+    return key
+
+
+def _rest_json(path: str, method: str = "GET", payload: dict | None = None) -> dict:
+    headers = {"Authorization": f"Bearer {_resolve_api_key()}"}
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(f"{API_BASE}{path}", data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
 def get_adaption_client():
     """Lazily import official Adaption SDK and initialize from ADAPTION_API_KEY."""
-    if not os.environ.get("ADAPTION_API_KEY"):
-        raise RuntimeError("Missing ADAPTION_API_KEY environment variable. Export it before --execute.")
+    key = _resolve_api_key()
     try:
         from adaption import Adaption
     except ImportError as exc:
         raise RuntimeError("Install Adaption SDK first: pip install adaption") from exc
-    return Adaption(api_key=os.environ["ADAPTION_API_KEY"])
+    return Adaption(api_key=key)
 
 
 def build_action_plan(
@@ -66,8 +94,8 @@ def build_action_plan(
                 },
             },
         }
-    if action == "list-models":
-        return {"sdk_call": "client.autoscientist.list_models", "dataset_id": None, "kwargs": {}}
+    if action in ("list-models", "status"):
+        return {"sdk_call": f"rest.{action}", "dataset_id": None, "kwargs": {}}
     if action == "autoscientist-sft":
         kw = {
             "dataset_id": dataset_id,
@@ -130,10 +158,15 @@ def run_action(
 ):
     plan = build_action_plan(action, dataset_id, file_path, model_id=model_id, reasoning_col=reasoning_col)
     if action == "list-models":
-        client = get_adaption_client()
-        resp = client.autoscientist.list_models()
-        for m in resp.models:
-            print(f"{m.id} | size={m.model_size} | methods={m.methods} | train_with_reasoning={m.train_with_reasoning}")
+        for m in _rest_json("/autoscientist/models")["models"]:
+            print(f"{m['id']} | size={m.get('model_size')} | methods={m.get('methods')} | train_with_reasoning={m.get('train_with_reasoning')}")
+        return
+    if action == "status":
+        for ds_id in (TARGET_V3_SFT_ID, TARGET_V3_DPO_ID):
+            d = _rest_json(f"/datasets/{ds_id}")
+            print(f"DATASET {ds_id[:8]} | {d.get('name')} | status={d.get('status')} | rows={d.get('row_count')} | eval={d.get('evaluation_summary')}")
+        for r in _rest_json("/autoscientist")["runs"]:
+            print(f"RUN {r['id'][:8]} | {r['status']:9s} | {r['model']:28s} | it={r['iterations_completed']}/{r['max_iterations']} | win={r['best_win_rate']}")
         return
     if not execute and not estimate_only:
         print(json.dumps({"mode": "dry-run", "plan": plan}, indent=2))
@@ -164,7 +197,7 @@ def main():
     parser.add_argument(
         "--action",
         required=True,
-        choices=("list-models", "adapt-sft", "autoscientist-sft", "autoscientist-dpo", "localize-voice"),
+        choices=("status", "list-models", "adapt-sft", "autoscientist-sft", "autoscientist-dpo", "localize-voice"),
     )
     parser.add_argument("--dataset-id", default=None)
     parser.add_argument("--file", default=None)
