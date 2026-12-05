@@ -55,3 +55,7 @@ Available toggles:
 - Left: `Prompt Rephrase`, `Prompt Deduplication` (default ON), `Prompt Metadata Injection`, `House Special` (default ON)
 - Right: `Reasoning traces`, `Hallucination mitigation`, `Checklist verification`, `Code verification` (Coming soon)
 - **Recommended for `v3` SFT:** Keep `Prompt Deduplication` + `House Special` **ON**, and turn **ON** `Prompt Rephrase`, `Reasoning traces`, `Hallucination mitigation` (plus `Checklist verification` / `Prompt Metadata Injection` if clickable). Click **`Continue ->`** to `blueprint`.
+
+### Screen 8: `blueprint` Step ("Custom settings")
+- Paste the SeatSathi system preamble + attach `blueprint/counseling_policies.json` (via `+`) if desired, explicitly specifying **Extensive multi-step analytical length**, **Zero-Hallucination Cutoff Policy**, **Quota Segregation**, **KEA/JoSAA/NEET Bylaws**, **Tool Call Integrity**, and **Indic Legal Term Preservation**.
+- Click **`Generate ->`** to let Adaption compile the custom Blueprint rules, then proceed to **`summary`**.
