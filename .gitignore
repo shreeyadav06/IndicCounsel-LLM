@@ -109,5 +109,7 @@ AGENTS.md
 WEEKLY_PROGRESS_CHECKLIST.md
 AI_Brain/
 
-# Large cloud-downloaded augmented exports
+# Large cloud-downloaded augmented exports & release datasets
 *augmented*.jsonl
+data/release/
+*dpo_12k*.jsonl

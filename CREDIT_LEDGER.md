@@ -78,14 +78,14 @@
 
 ---
 
-## Week 2 AutoScientist Run Queue (All 5 Completed / In-Flight)
+## Week 2 AutoScientist Run Queue (Latest Dashboard Status)
 
 | # | Status | Target Job / Model | Dataset | Allocation | Notes |
 |---:|:---:|---|---|---:|---|
-| 1 | `[x]` Running | `AutoScientist` | `india_college_admission_qa` | **900** | Launched Dec 04, 15:18 IST (`4,901 -> 4,001`) |
-| 2 | `[x]` Running | `AutoScientist` (`Gemma 4 31B Instruct`) | `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows) | **900** | Launched Dec 04, 22:25 IST (`4,505 -> 3,605`) |
-| 3 | `[x]` Running | `AutoScientist` (`8x H100`) | `v2_kcet_master_500.jsonl` (`53,405` rows) | **900** | Launched Dec 04, 22:28 IST (`3,605 -> 2,705`) |
-| 4 | `[x]` Running | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) | `v2_jee_josaa_master_500.jsonl` | **900** | Launched Dec 04, 22:59 IST (`2,005 -> 1,105`) |
+| 1 | `[x]` Success (**+50.3%**) | `AutoScientist` | `india_college_admission_qa` | **900** | Launched Dec 04, 15:18 IST (`4,901 -> 4,001`) |
+| 2 | `[x]` 67% Running | `AutoScientist` (`Gemma 4 31B Instruct`) | `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows) | **900** | Launched Dec 04, 22:25 IST (`4,505 -> 3,605`) |
+| 3 | `[x]` 67% Running | `AutoScientist` (`8x H100`) | `v2_kcet_master_500.jsonl` (`53,405` rows) | **900** | Launched Dec 04, 22:28 IST (`3,605 -> 2,705`) |
+| 4 | `[x]` Success (**+44.2%**) | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) | `v2_jee_josaa_master_500.jsonl` | **900** | Launched Dec 04, 22:59 IST (`2,005 -> 1,105`) |
 | 5 | `[x]` Running | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) | `v2_neet_comedk_master_500.jsonl` | **900** | Launched Dec 05, 11:15 IST (`2,472 -> 1,572`) |
 
 ---
