@@ -73,3 +73,4 @@ Available toggles:
 ### Screen 5B: `mapping` Step for `Preference pairs` (`v3_dpo_12k_seat_sathi.jsonl`)
 - Adaption auto-maps `Prompt` = `prompt`, `Context` = `None` (`I don't have context`), `Completion` = `chosen` (while preserving your `rejected`, `category`, and `language` columns in the dataset).
 - Click **`Continue ->`** to proceed to `evaluate`.
+- **`Improve Data Quality -> Preference pairs` (`12,000` rows):** Costs **`120 Credits`** (`0.01 credit/row`).
