@@ -59,3 +59,9 @@ Available toggles:
 ### Screen 8: `blueprint` Step ("Custom settings")
 - Paste the SeatSathi system preamble + attach `blueprint/counseling_policies.json` (via `+`) if desired, explicitly specifying **Extensive multi-step analytical length**, **Zero-Hallucination Cutoff Policy**, **Quota Segregation**, **KEA/JoSAA/NEET Bylaws**, **Tool Call Integrity**, and **Indic Legal Term Preservation**.
 - Click **`Generate ->`** to let Adaption compile the custom Blueprint rules, then proceed to **`summary`**.
+
+### Screen 9: `blueprint` (`/control-brand` Controls)
+- Generated Blueprint appears under **Your Blueprint**.
+- **Length:** Click **`Extensive`** (exceeds raw `193.0 words` baseline with deep reasoning).
+- **Hallucination mitigation:** Toggle **ON**.
+- Click **`Continue ->`** to reach **`summary`** (credit estimate & launch).
