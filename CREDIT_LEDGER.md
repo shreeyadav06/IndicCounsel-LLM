@@ -10,8 +10,8 @@
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$9,954.00** | Observed at **`13:01 IST (1:01 PM 05-Dec-26)`** (`Payment details`, `media_1796455895292_140fa891.png`) |
-| **Current Available Balance** | **1,998** | `1,498 + 500` (`+2` friend referrals @ `15:51 IST`) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$9,969.00** | Observed at **`16:46 IST (4:46 PM 05-Dec-26)`** (`$9,954 + $15` SFT adapt settled, `media_1796469389292_0de15ae7.jpg`) |
+| **Current Available Balance** | **2,248** | `1,998 + 250` (+1 friend referral @ `16:46 IST`; `v3` SFT AutoScientist `d7264e8f` just launched) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -74,8 +74,10 @@
 | Dec 05, 14:55 | `Improve Data Quality` (`v3_indic_counsel_sft_1500`, `1,500` rows, `Extensive` + `Blueprint`) | — | **15** | **1,618** | `media_1796462665971_6a213ae1.png` + `29 min` est. |
 | Dec 05, 15:05 | `Improve Data Quality -> Preference pairs` (`v3_dpo_12k_seat_sathi`, `12,000` rows) | — | **120** | **1,498** | `media_1796463343966_b4ceaec5.png` (`3:05 PM 05-Dec-26`) |
 | Dec 05, 15:51 | `+2` friend referrals arrived (`+250` each -> `+500`) | **+500** | — | **1,998** | `media_1796466162752_c7f90c45.png` (`3:51 PM 05-Dec-26`) |
+| Dec 05, 16:46 | `+1` friend referral (`+250`) + `$9,969.00` settled (`+$15` `v3` SFT adapt) | **+250** | — | **2,248** | `media_1796469389292_0de15ae7.jpg` (`4:46 PM 05-Dec-26`) |
+| Dec 05, 16:46 | `AutoScientist` SFT (`google/gemma-4-31B-it`, `Full`, `12K+10K`) on `v3_indic_counsel_sft_1500` (`d7264e8f`) | — | *pending settle* | **2,248** | SDK launch `d7264e8f-99f2-4b6c-a3ac-d467e488cce2` (`running`) |
 
-> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~12,252 CREDITS` LAUNCHED** (`$9,954.00` SETTLED ON METER @ `13:01 IST`) | BALANCE: **`1,998 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 2 (ENDS SATURDAY DEC 05, 6:00 PM IST): **`~12,252+ CREDITS` LAUNCHED** (`$9,969.00` SETTLED ON METER @ `16:46 IST`) | BALANCE: **`2,248 CREDITS`**
 
 *(All 4 `v2` AutoScientist jobs are now in flight before Saturday Dec 05, 6:00 PM IST! Click **`See breakdown`** on `Payment details` if reconciling settled vs running jobs.)*
 
