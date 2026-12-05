@@ -1,0 +1,147 @@
+"""Official Adaption Python SDK orchestrator for Week 3 SFT, DPO Alignment, and Voice Localization.
+
+Reads ADAPTION_API_KEY from environment variables only (never store keys in code).
+Default mode validates parameters and prints API payload/credit estimate (--execute to submit).
+"""
+
+import argparse
+import json
+import os
+import sys
+
+SEATSATHI_BLUEPRINT = (
+    "You are SeatSathi (IndicCounsel-LLM), an evidence-based AI counselor for Indian college admissions "
+    "(KCET, COMEDK, JEE JoSAA/CSAB, NEET UG/MCC). Enforce these rules:\n"
+    "1. Provide extensive, structured step-by-step analytical reasoning (200+ words).\n"
+    "2. Zero-Hallucination Cutoff Policy: cite official Year/Round data or emit a <tool_call>.\n"
+    "3. Segregate quotas strictly (GM, 2AG, 2AK, 2AR, 3BG, SCG, STG, SNQ, KKR/HKR Article 371J).\n"
+    "4. Preserve KEA Choice 1-4 (Choice 2 holds & upgrades; Choice 3 surrenders seat), JoSAA Float/Slide/Freeze, and MCC Round 3 debarment.\n"
+    "5. Match user language across 9 Indian languages while keeping official legal terms verbatim."
+)
+
+INDIA_LOCALE_PAIRS = [
+    {"country": "IN", "language": code}
+    for code in ("kn", "hi", "ta", "te", "mr", "bn", "ml", "gu")
+]
+
+
+def get_adaption_client():
+    """Lazily import official Adaption SDK and initialize from ADAPTION_API_KEY."""
+    if not os.environ.get("ADAPTION_API_KEY"):
+        raise RuntimeError("Missing ADAPTION_API_KEY environment variable. Export it before --execute.")
+    try:
+        from adaption import Adaption
+    except ImportError as exc:
+        raise RuntimeError("Install Adaption SDK first: pip install adaption") from exc
+    return Adaption(api_key=os.environ["ADAPTION_API_KEY"])
+
+
+def build_action_plan(action: str, dataset_id: str | None, file_path: str | None) -> dict:
+    """Construct verified Adaption SDK payload for each Week 3 track."""
+    if action == "adapt-sft":
+        return {
+            "sdk_call": "client.datasets.adapt",
+            "file_path": file_path or "data/forge/v3_indic_counsel_sft_1500.jsonl",
+            "dataset_id": dataset_id,
+            "kwargs": {
+                "column_mapping": {"prompt": "instruction", "completion": "response"},
+                "training_type": "instruction_dataset",
+                "recipe_specification": {
+                    "recipes": {
+                        "reasoning_traces": True,
+                        "prompt_rephrase": True,
+                        "deduplication": True,
+                    }
+                },
+                "brand_controls": {
+                    "length": "extensive",
+                    "hallucination_mitigation": True,
+                    "blueprint": SEATSATHI_BLUEPRINT,
+                },
+            },
+        }
+    if action == "autoscientist-sft":
+        return {
+            "sdk_call": "client.autoscientist.create",
+            "dataset_id": dataset_id,
+            "kwargs": {
+                "dataset_id": dataset_id,
+                "training_method": "instruction",
+                "training_type": "full",
+                "augmentation_domain_rows": 12000,
+                "augmentation_general_rows": 10000,
+                "max_iterations": 4,
+                "target_win_rate": 0.9,
+            },
+        }
+    if action == "autoscientist-dpo":
+        return {
+            "sdk_call": "client.autoscientist.create",
+            "dataset_id": dataset_id,
+            "kwargs": {
+                "dataset_id": dataset_id,
+                "training_method": "alignment",
+                "column_mapping": {"prompt": "prompt", "chosen": "chosen", "rejected": "rejected"},
+                "max_iterations": 4,
+                "target_win_rate": 0.9,
+            },
+        }
+    if action == "localize-voice":
+        return {
+            "sdk_call": "client.datasets.adapt",
+            "file_path": file_path or "data/forge/v3_voice_9lang_3000.jsonl",
+            "dataset_id": dataset_id,
+            "kwargs": {
+                "column_mapping": {"prompt": "instruction", "completion": "response"},
+                "training_type": "instruction_dataset",
+                "localize": {"pairs": INDIA_LOCALE_PAIRS, "sample_rate": 1.0},
+                "expand": {"similar_rows": 5000, "domain_rows": 5000, "general_rows": 0},
+                "brand_controls": {
+                    "length": "extensive",
+                    "hallucination_mitigation": True,
+                    "blueprint": SEATSATHI_BLUEPRINT,
+                },
+            },
+        }
+    raise ValueError(f"Unsupported action: {action}")
+
+
+def run_action(action: str, dataset_id: str | None, file_path: str | None, execute: bool, estimate_only: bool):
+    plan = build_action_plan(action, dataset_id, file_path)
+    if not execute and not estimate_only:
+        print(json.dumps({"mode": "dry-run", "plan": plan}, indent=2))
+        return
+
+    client = get_adaption_client()
+    ds_id = plan["dataset_id"]
+    if not ds_id:
+        up_file = plan.get("file_path")
+        if not up_file or not os.path.exists(up_file):
+            raise FileNotFoundError(f"Provide --dataset-id or existing --file (checked {up_file})")
+        ds = client.datasets.upload_file(up_file)
+        ds_id = ds.dataset_id
+        print(f"Uploaded {up_file} -> dataset_id={ds_id}")
+
+    if plan["sdk_call"] == "client.datasets.adapt":
+        res = client.datasets.adapt(ds_id, estimate=estimate_only or not execute, **plan["kwargs"])
+        print("datasets.adapt result:", res)
+    else:
+        kw = dict(plan["kwargs"])
+        kw["dataset_id"] = ds_id
+        res = client.autoscientist.create(**kw)
+        print("autoscientist.create result:", res.id, getattr(res, "status", ""))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Safe Adaption Labs SDK runner (Week 3 SFT, DPO & Voice).")
+    parser.add_argument("--action", required=True, choices=("adapt-sft", "autoscientist-sft", "autoscientist-dpo", "localize-voice"))
+    parser.add_argument("--dataset-id", default=None)
+    parser.add_argument("--file", default=None)
+    parser.add_argument("--estimate", action="store_true", help="Call API with estimate=True (no charge).")
+    parser.add_argument("--execute", action="store_true", help="Actually submit billable run on Adaption.")
+    args = parser.parse_args()
+    run_action(args.action, args.dataset_id, args.file, args.execute, args.estimate)
+
+
+if __name__ == "__main__":
+    main()

@@ -8,8 +8,10 @@ sys.path.insert(0, os.path.abspath("."))
 from blueprint.policy_linter import BlueprintPolicyLinter
 from scripts.eval_indic_bench import evaluate, score_item
 from scripts.extract_seatsathi_corpus import OFF_TOPIC_RE
+from scripts.run_adaption_sdk import INDIA_LOCALE_PAIRS, build_action_plan
 
 V3_SFT = "data/forge/v3_indic_counsel_sft_1500.jsonl"
+V3_VOICE = "data/forge/v3_voice_9lang_3000.jsonl"
 V3_DPO = "data/forge/v3_dpo_12k_seat_sathi.jsonl"
 BENCH = "benchmarks/indic_counsel_bench_250.jsonl"
 CLEAN_CORPUS = "data/release/seatsathi_kcet_clean_multilingual.jsonl"
@@ -118,12 +120,39 @@ def test_clean_release_corpus(linter: BlueprintPolicyLinter):
     print(f"PASS {CLEAN_CORPUS}: {total:,} clean rows | 7 script groups | 100.0% Blueprint pass")
 
 
+def test_voice_scale_and_sdk(linter: BlueprintPolicyLinter, seen_other: set[str]):
+    assert os.path.exists(V3_VOICE), f"Missing {V3_VOICE}"
+    with open(V3_VOICE, "r", encoding="utf-8") as f:
+        rows = [json.loads(l) for l in f if l.strip()]
+
+    assert len(rows) == 3000, f"Expected 3000 voice rows, got {len(rows)}"
+    v_prompts = {" ".join(r["instruction"].strip().lower().split()) for r in rows}
+    assert len(v_prompts) == 3000, f"Duplicate prompts in {V3_VOICE}"
+    assert len(v_prompts & seen_other) == 0, "Prompt leakage into voice dataset!"
+
+    langs = {r["language"] for r in rows}
+    assert len(langs) == 9, f"Expected 9 languages in {V3_VOICE}, got {langs}"
+    audit = linter.audit_batch(V3_VOICE)
+    assert audit["compliance_percentage"] == 100.0, f"Voice Blueprint violations: {audit['sample_violations']}"
+
+    sft_plan = build_action_plan("autoscientist-sft", "ds1", None)
+    assert sft_plan["kwargs"]["augmentation_domain_rows"] == 12000
+    assert sft_plan["kwargs"]["augmentation_general_rows"] == 10000
+    dpo_plan = build_action_plan("autoscientist-dpo", "ds2", None)
+    assert dpo_plan["kwargs"]["training_method"] == "alignment"
+    loc_plan = build_action_plan("localize-voice", "ds3", None)
+    assert loc_plan["kwargs"]["expand"]["general_rows"] == 0
+    assert len(loc_plan["kwargs"]["localize"]["pairs"]) == len(INDIA_LOCALE_PAIRS)
+    print(f"PASS {V3_VOICE}: 3,000 unique rows | 9 langs | 0 overlap | 100.0% Blueprint + SDK plan guardrails pass")
+
+
 def main():
     linter = BlueprintPolicyLinter()
     sft_prompts = test_v3_sft(linter)
     dpo_prompts = test_v3_dpo(linter)
     test_benchmark_and_eval(linter, sft_prompts | dpo_prompts)
     test_clean_release_corpus(linter)
+    test_voice_scale_and_sdk(linter, sft_prompts | dpo_prompts)
     print("ALL V3 DATASETS, CLEAN CORPUS & BENCHMARK CHECKS PASSED.")
 
 

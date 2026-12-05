@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import urllib.request
 
 sys.path.insert(0, os.path.abspath("."))
 from blueprint.policy_linter import BlueprintPolicyLinter
@@ -124,15 +125,55 @@ def evaluate(bench_path: str, preds_path: str | None = None, verify_ground_truth
     }
 
 
+def query_openai_endpoint(bench_path: str, endpoint: str, model: str, api_key_env: str, out_preds: str, limit: int | None = None):
+    api_key = os.environ.get(api_key_env, "")
+    with open(bench_path, "r", encoding="utf-8") as f:
+        items = [json.loads(l) for l in f if l.strip()]
+    if limit is not None:
+        items = items[:limit]
+
+    headers = {"Content-Type": "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    url = endpoint.rstrip("/")
+    if not url.endswith("/chat/completions"):
+        url = f"{url}/chat/completions"
+
+    os.makedirs(os.path.dirname(out_preds) or ".", exist_ok=True)
+    with open(out_preds, "w", encoding="utf-8") as fout:
+        for item in items:
+            body = json.dumps({
+                "model": model,
+                "messages": [{"role": "user", "content": item["prompt"]}],
+                "temperature": 0.1,
+                "max_tokens": 1024,
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            text = data["choices"][0]["message"]["content"]
+            fout.write(json.dumps({"id": item["id"], "response": text}, ensure_ascii=False) + "\n")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Score predictions against IndicCounsel-Bench-250.")
+    parser = argparse.ArgumentParser(description="Score predictions or live endpoint against IndicCounsel-Bench-250.")
     parser.add_argument("--bench", default=DEFAULT_BENCH)
     parser.add_argument("--predictions", default=None)
+    parser.add_argument("--endpoint", default=None, help="OpenAI-compatible /v1 base URL or /chat/completions URL")
+    parser.add_argument("--model", default="indic-counsel-llm")
+    parser.add_argument("--api-key-env", default="ADAPTION_API_KEY")
+    parser.add_argument("--save-preds", default="data/forge/bench_predictions.jsonl")
+    parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--verify-ground-truth", action="store_true")
     args = parser.parse_args()
 
+    if args.endpoint:
+        query_openai_endpoint(args.bench, args.endpoint, args.model, args.api_key_env, args.save_preds, args.limit)
+        args.predictions = args.save_preds
+
     if not args.verify_ground_truth and not args.predictions:
-        parser.error("Provide --predictions <file.jsonl> or --verify-ground-truth")
+        parser.error("Provide --predictions <file.jsonl>, --endpoint <url>, or --verify-ground-truth")
 
     report = evaluate(args.bench, args.predictions, args.verify_ground_truth)
     print(json.dumps(report, indent=2, ensure_ascii=False))

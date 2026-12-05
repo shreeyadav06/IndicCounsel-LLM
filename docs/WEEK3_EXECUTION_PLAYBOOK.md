@@ -49,3 +49,11 @@
 1. Run `python scripts/eval_indic_bench.py --predictions <model_preds.jsonl>` comparing base vs fine-tuned `IndicCounsel-LLM` (`SFT` + `DPO`).
 2. Publish open-weights models + `seatsathi_kcet_clean_multilingual.jsonl` + `v3_indic_counsel_sft_1500.jsonl` + `v3_dpo_12k_seat_sathi.jsonl` + `IndicCounsel-Bench-250` on **Hugging Face & Kaggle**.
 3. Wire inference + `toolsDeclaration` (`find_matching_colleges`, `get_college_recommendations`, `get_specific_college_cutoff`, `get_college_info`, `extract_pdf_data`) into **SeatSathi**.
+
+---
+
+## 4. Turnkey Week 3 Automation & Release Assets
+- **9-Language Track B Voice/OCR Seed (`3,000` rows, `4.99 MB`):** [data/forge/v3_voice_9lang_3000.jsonl](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/data/forge/v3_voice_9lang_3000.jsonl) via [scripts/build_v3_multilingual_scale.py](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/scripts/build_v3_multilingual_scale.py) — ready for `Expand` (`Same Task` + `Same Domain` only, `0` General Diversity) + `Localize` across `kn, hi, ta, te, mr, bn, ml, gu`.
+- **Official Adaption SDK CLI (`--estimate` / `--execute`):** [scripts/run_adaption_sdk.py](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/scripts/run_adaption_sdk.py) enforces `12K Same + 10K Other`, `Full SFT`, `Alignment (DPO)`, and `general_rows=0` localization guardrails via `ADAPTION_API_KEY`.
+- **Live Endpoint Benchmark Scorer:** [scripts/eval_indic_bench.py](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/scripts/eval_indic_bench.py) now supports `--endpoint <url> --model <id> --save-preds <path>` on all `250` items.
+- **Hugging Face & Kaggle Cards:** [docs/MODEL_AND_DATASET_CARDS.md](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/docs/MODEL_AND_DATASET_CARDS.md) ready for `shreeyadav06/indic-counsel-llm` and `shreeyadav06/indic-counsel-data`.
