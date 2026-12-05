@@ -99,15 +99,14 @@ def build_action_plan(
     if action == "autoscientist-sft":
         kw = {
             "dataset_id": dataset_id,
+            "model": model_id or "google/gemma-4-31B-it",
             "training_method": "instruction",
-            "training_type": "full",
+            "hyperparams": {"training_type": "full"},
             "augmentation_domain_rows": 12000,
             "augmentation_general_rows": 10000,
             "max_iterations": 4,
             "target_win_rate": 0.9,
         }
-        if model_id:
-            kw["model"] = model_id
         if reasoning_col:
             kw["column_mapping"] = {
                 "prompt": "enhanced_prompt",
@@ -116,17 +115,15 @@ def build_action_plan(
             }
         return {"sdk_call": "client.autoscientist.create", "dataset_id": dataset_id, "kwargs": kw}
     if action == "autoscientist-dpo":
-        return {
-            "sdk_call": "client.autoscientist.create",
+        kw = {
             "dataset_id": dataset_id,
-            "kwargs": {
-                "dataset_id": dataset_id,
-                "training_method": "alignment",
-                "column_mapping": {"prompt": "prompt", "chosen": "chosen", "rejected": "rejected"},
-                "max_iterations": 4,
-                "target_win_rate": 0.9,
-            },
+            "model": model_id or "google/gemma-4-31B-it",
+            "training_method": "alignment",
+            "column_mapping": {"prompt": "prompt", "chosen": "chosen", "rejected": "rejected"},
+            "max_iterations": 4,
+            "target_win_rate": 0.9,
         }
+        return {"sdk_call": "client.autoscientist.create", "dataset_id": dataset_id, "kwargs": kw}
     if action == "localize-voice":
         return {
             "sdk_call": "client.datasets.adapt",
