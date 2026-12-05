@@ -21,7 +21,7 @@ BENCH_OUT = "benchmarks/indic_counsel_bench_250.jsonl"
 
 def _load_existing_prompts() -> set[str]:
     prompts = set()
-    for p in ("data/forge/v3_leaderboard_elite_1500.jsonl", "data/forge/v3_dpo_12k_seat_sathi.jsonl"):
+    for p in ("data/forge/v3_indic_counsel_sft_1500.jsonl", "data/forge/v3_dpo_12k_seat_sathi.jsonl"):
         if not os.path.exists(p):
             continue
         with open(p, "r", encoding="utf-8") as f:

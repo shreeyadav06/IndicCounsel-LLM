@@ -9,7 +9,7 @@ from blueprint.policy_linter import BlueprintPolicyLinter
 from scripts.eval_indic_bench import evaluate, score_item
 from scripts.extract_seatsathi_corpus import OFF_TOPIC_RE
 
-V3_SFT = "data/forge/v3_leaderboard_elite_1500.jsonl"
+V3_SFT = "data/forge/v3_indic_counsel_sft_1500.jsonl"
 V3_DPO = "data/forge/v3_dpo_12k_seat_sathi.jsonl"
 BENCH = "benchmarks/indic_counsel_bench_250.jsonl"
 CLEAN_CORPUS = "data/release/seatsathi_kcet_clean_multilingual.jsonl"

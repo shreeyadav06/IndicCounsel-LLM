@@ -19,7 +19,7 @@ from scripts.build_master_v2_seeds import (
     predict_kcet,
 )
 
-SFT_OUT = "data/forge/v3_leaderboard_elite_1500.jsonl"
+SFT_OUT = "data/forge/v3_indic_counsel_sft_1500.jsonl"
 DPO_OUT = "data/forge/v3_dpo_12k_seat_sathi.jsonl"
 
 SEATSATHI_OPENINGS = [
