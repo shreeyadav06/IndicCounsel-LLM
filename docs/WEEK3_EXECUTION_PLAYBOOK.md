@@ -60,7 +60,8 @@
 
 ---
 
-## 5. Model Weight Publishing Note (Zero-Disk-Bloat HF Streaming)
-- **Observed Archive Size:** `d7264e8f` (`31B` Full SFT `.tgz`) is **`105.7 GB`** (`113.5 GB`), exceeding local `C:` free space (`68.3 GB`).
-- **Datasets (`0` local download):** Use Adaption `datasets.publish(dataset_id, target="huggingface"|"kaggle")` after connecting HF/Kaggle keys in `Profile & Settings -> API keys`.
-- **Weights (`~5 GB` peak disk, `$0` cost):** Upgrade `stream_model_to_hf` in `scripts/publish_hf_and_kaggle.py` to stream `tarfile.open(..., mode="r|gz")` one shard at a time -> `HfApi.upload_file(...)` -> delete shard immediately. Runs free on **Google Colab** (`~80 GB` free disk) without filling local `C:`.
+## 5. Model Weight & Dataset Publishing Note (Direct Cloud-to-HF/Kaggle)
+- **Fastest Path — Direct UI Push (`0` Local Download):**
+  - **Models (`105.7 GB` weights + tokenizer + config):** Open the dataset -> **`AutoScientist`** tab -> **Hugging Face (`Add key` with Write token)** and **Kaggle (`Connect`)** to push full trained weights cloud-to-cloud, unlocking `WarmStart` DPO on top of `d7264e8f` (`74.0%`).
+  - **Datasets (`23,376+` rows):** Open the dataset -> **`Share`** tab (or SDK `datasets.publish(dataset_id, target="huggingface"|"kaggle")`) -> **Hugging Face / Kaggle**.
+- **Fallback (CLI Streaming, `~5 GB` peak disk):** If exporting manually, stream `tarfile.open(..., mode="r|gz")` one shard at a time via `scripts/publish_hf_and_kaggle.py` so local `C:` (`68.3 GB` free) never fills up.
