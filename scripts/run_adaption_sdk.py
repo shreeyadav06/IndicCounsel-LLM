@@ -119,7 +119,9 @@ def build_action_plan(
             "dataset_id": dataset_id,
             "model": model_id or "google/gemma-4-31B-it",
             "training_method": "alignment",
-            "column_mapping": {"prompt": "prompt", "chosen": "chosen", "rejected": "rejected"},
+            "hyperparams": {"training_type": "full"},
+            "augmentation_domain_rows": 12000,
+            "augmentation_general_rows": 10000,
             "max_iterations": 4,
             "target_win_rate": 0.9,
         }
