@@ -57,3 +57,10 @@
 - **Official Adaption SDK CLI (`--estimate` / `--execute`):** [scripts/run_adaption_sdk.py](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/scripts/run_adaption_sdk.py) enforces `12K Same + 10K Other`, `Full SFT`, `Alignment (DPO)`, and `general_rows=0` localization guardrails via `ADAPTION_API_KEY`.
 - **Live Endpoint Benchmark Scorer:** [scripts/eval_indic_bench.py](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/scripts/eval_indic_bench.py) now supports `--endpoint <url> --model <id> --save-preds <path>` on all `250` items.
 - **Hugging Face & Kaggle Cards:** [docs/MODEL_AND_DATASET_CARDS.md](file:///c:/Users/shree/OneDrive/Desktop/New%20folder%20%282%29/Adaptive%20Intelligence%20Challenge/docs/MODEL_AND_DATASET_CARDS.md) ready for `shreeyadav06/indic-counsel-llm` and `shreeyadav06/indic-counsel-data`.
+
+---
+
+## 5. Model Weight Publishing Note (Zero-Disk-Bloat HF Streaming)
+- **Observed Archive Size:** `d7264e8f` (`31B` Full SFT `.tgz`) is **`105.7 GB`** (`113.5 GB`), exceeding local `C:` free space (`68.3 GB`).
+- **Datasets (`0` local download):** Use Adaption `datasets.publish(dataset_id, target="huggingface"|"kaggle")` after connecting HF/Kaggle keys in `Profile & Settings -> API keys`.
+- **Weights (`~5 GB` peak disk, `$0` cost):** Upgrade `stream_model_to_hf` in `scripts/publish_hf_and_kaggle.py` to stream `tarfile.open(..., mode="r|gz")` one shard at a time -> `HfApi.upload_file(...)` -> delete shard immediately. Runs free on **Google Colab** (`~80 GB` free disk) without filling local `C:`.
