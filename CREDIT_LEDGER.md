@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 05, 2026 — 23:00 IST)
+## Live Wallet Snapshot (As of Dec 06, 2026 — 09:17 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$10,189.00** | Observed at **`17:28 IST (5:28 PM 05-Dec-26)`** (`$9,969 + $220` `v3` SFT AutoScientist settled, `media_1796471941944_e65ab192.png`) |
-| **Current Available Balance** | **5,778** | `2,028 + 3,750` (friend referral signups observed at `23:00 IST`, `media_1796491855774_2fd3b5e6.png`) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$10,309.00** | Observed at **`09:17 IST (9:17 AM 06-Dec-26)`** (`$10,189 + $120` `d42c50d1` settled, `media_1796528888153_f7510505.png`) |
+| **Current Available Balance** | **5,188** | `5,778 - 220` (`8c41e1cd` DPO) `- 370` (`31c96c53` `v3_voice_9lang_3000`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **5,778** | Held cleanly for Week 3 (`Dec 06–12`: `v3` DPO, `v3_voice_9lang_3000`, `IndicCounsel-Bench` & final runs) |
+| **Reserved Week 3 + Finale Buffer** | **5,188** | Held cleanly for Week 3 (`Dec 06–12`: `v3` Voice SFT, `IndicCounsel-Bench`, warm-start DPO & finale) |
 
 ---
 
@@ -89,16 +89,20 @@
 | # | Status | Target Job / Model | Dataset | Allocation | Notes |
 |---:|:---:|---|---|---:|---|
 | 1 | `[x]` Success (**+50.3%**) | `AutoScientist` | `india_college_admission_qa` | **900** | Launched Dec 04, 15:18 IST (`4,901 -> 4,001`) |
-| 2 | `[x]` 67% Running | `AutoScientist` (`Gemma 4 31B Instruct`) | `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows) | **900** | Launched Dec 04, 22:25 IST (`4,505 -> 3,605`) |
-| 3 | `[x]` 67% Running | `AutoScientist` (`8x H100`) | `v2_kcet_master_500.jsonl` (`53,405` rows) | **900** | Launched Dec 04, 22:28 IST (`3,605 -> 2,705`) |
-| 4 | `[x]` Success (**+44.2%**) | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) | `v2_jee_josaa_master_500.jsonl` | **900** | Launched Dec 04, 22:59 IST (`2,005 -> 1,105`) |
-| 5 | `[x]` Running | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) | `v2_neet_comedk_master_500.jsonl` | **900** | Launched Dec 05, 11:15 IST (`2,472 -> 1,572`) |
+| 2 | `[x]` Success (**59.4%**) | `AutoScientist` (`Gemma 4 31B Instruct`) | `v2_agentic_multimodal_master_500.jsonl` (`60,951` rows) | **900** | Launched Dec 04, 22:25 IST (`c3056f22`, `3/3` iters) |
+| 3 | `[x]` Success (**41.3%**) | `AutoScientist` (`Qwen/Qwen3.5-122B-A10B`) | `v2_kcet_master_500.jsonl` (`53,405` rows) | **900** | Launched Dec 04, 22:28 IST (`52818171`, `3/3` iters) |
+| 4 | `[x]` Success (**44.2%**) | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) | `v2_jee_josaa_master_500.jsonl` | **900** | Launched Dec 04, 22:59 IST (`4b05368d`, `3/3` iters) |
+| 5 | `[x]` Success (**45.2%**) | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) | `v2_neet_comedk_master_500.jsonl` | **900** | Launched Dec 05, 11:15 IST (`f1d07bbe`, `3/3` iters) |
+| 6 | `[x]` Success (**74.0%**) | `AutoScientist` (`google/gemma-4-31B-it`, `Full`) | `v3_indic_counsel_sft_1500` (`42947cec`) | **220** | Launched Dec 05, 16:46 IST (`d7264e8f`, `4/4` iters) |
 
 ---
 
 ## Week 3 Ledger (Dec 06 – Dec 12, 2026 | Ends Saturday Dec 12, 6:00 PM IST)
 | Date / Time (IST) | Event / Dataset | Added (+) | Used (-) | Balance After | Evidence |
 |---|---|---:|---:|---:|---|
-| — | Reserved opening budget for `IndicCounsel-Bench` & final runs | — | — | **1,633** | Ready for Week 3 start |
+| Dec 05, 23:00 | Friend referral signups (`+3,750`) | **+3,750** | — | **5,778** | `media_1796491855774_2fd3b5e6.png` |
+| Dec 06, 09:09 | Billing meter settled **`$10,309.00`** (`+$120.00` `d42c50d1` settled) | — | — | **5,778** | `media_1796528374566_049ed528.png` |
+| Dec 06, 09:12 | `AutoScientist` DPO (`8c41e1cd`, `google/gemma-4-31B-it`, `Full`, `alignment`, `12K+10K`) on `v3_dpo_12k_seat_sathi` | — | **220** | **5,558** | SDK `8c41e1cd-6391-45c0-9550-3ce32481a923` |
+| Dec 06, 09:16 | `datasets.adapt` (`31c96c53`, `v3_voice_9lang_3000`, `9` Indic langs + `10K` expand, `Blueprint`) | — | **370** | **5,188** | `media_1796528888153_f7510505.png` + SDK `31c96c53` |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): `0 CREDITS` (PENDING WEEK 3 START)
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`590 CREDITS` LAUNCHED** (`$10,309.00` SETTLED ON METER @ `09:17 IST`) | BALANCE: **`5,188 CREDITS`**
