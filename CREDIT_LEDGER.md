@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 06, 2026 — 18:41 IST)
+## Live Wallet Snapshot (As of Dec 07, 2026 — 09:43 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$10,409.01** | Observed at **`09:59 IST (9:59 AM 06-Dec-26)`** (`$10,309 + $100.01` settled, `media_1796531421479_c19e7677.png`) |
-| **Current Available Balance** | **4,917.994** | `4,967.994 - 50` (`a2b552c2` `v4_elite_5000_sft` `adapt-sft`, `73 min` est.) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$11,168.01** | Observed at **`09:43 IST (9:43 AM 07-Dec-26)`** (`$11,118.01 + $50.00` settled, `media_1796616842284_520b6616.png`) |
+| **Current Available Balance** | **4,648.994** | `4,918.994 - 270` (`e9d5bae6` `v4` `AutoScientist` `Full SFT`, `15K+12K`, `5` iters) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **4,967.994** | Held cleanly for Week 3 (`Dec 06–12`: `v3` Voice SFT, `IndicCounsel-Bench`, warm-start DPO & finale) |
+| **Reserved Week 3 + Finale Buffer** | **4,648.994** | Held cleanly for Week 3 (`Dec 06–12`: `WarmStart` DPO, `IndicCounsel-Bench` & finale) |
 
 ---
 
@@ -106,6 +106,7 @@
 | Dec 06, 09:16 | `datasets.adapt` (`31c96c53`, `v3_voice_9lang_3000`, `9` Indic langs + `10K` expand, `Blueprint`) | — | **370** | **5,188** | `media_1796528888153_f7510505.png` + SDK `31c96c53` |
 | Dec 06, 09:28 | `IndicCounsel-Bench-250` 25-item baseline (`gemma-4-31b-it` -> `0/25 = 0.0%`) | — | **0.006** | **5,187.994** | `scripts/eval_indic_bench.py` |
 | Dec 06, 09:30 | `AutoScientist` Reasoning SFT (`812b165a`, `google/gemma-4-31B-it`, `Full`, `12K+10K`) on `v3_reasoning_sft_2500_raw` (`33be04b6`) | — | **220** | **4,967.994** | `media_1796531421479_c19e7677.png` + SDK `812b165a` |
-| Dec 06, 18:41 | `datasets.adapt` (`a2b552c2`, `v4_elite_5000_sft`, `5,000` English/Hinglish rows, `reasoning_traces + extensive + Blueprint`) | — | **50** | **4,917.994** | SDK `a2b552c2-02aa-42f9-9311-a8025001860f` (`73 min` est.) |
+| Dec 06, 18:41 | `datasets.adapt` (`a2b552c2`, `v4_elite_5000_sft`, `5,000` English/Hinglish rows, `reasoning_traces + extensive + Blueprint`) | — | **49** | **4,918.994** | `media_1796564974186_c29fa754.png` + SDK `a2b552c2` (`succeeded`, `+2.9%`) |
+| Dec 07, 09:43 | `AutoScientist` `Full SFT` (`e9d5bae6`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `v4_elite_5000_sft` (`a2b552c2`) | — | **270** | **4,648.994** | `media_1796616842284_520b6616.png` + SDK `e9d5bae6` |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`860.006 CREDITS` LAUNCHED** (`$10,409.01` SETTLED ON METER @ `09:59 IST`) | BALANCE: **`~4,917.994 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`1,129.006 CREDITS` LAUNCHED** (`$11,168.01` SETTLED ON METER @ `09:43 IST`) | BALANCE: **`4,648.994 CREDITS`**
