@@ -94,26 +94,30 @@ def stream_model_to_hf(run_id: str, hf_model_repo: str, force_local: bool = Fals
 
     with tempfile.TemporaryDirectory() as tmp:
         with urllib.request.urlopen(req, timeout=300) as resp:
-            with tarfile.open(fileobj=resp, mode="r|gz") as tar:
-                for member in tar:
-                    if not member.isfile():
-                        continue
-                    src = tar.extractfile(member)
-                    if src is None:
-                        continue
-                    rel_parts = Path(member.name.lstrip("./")).parts
-                    rel_path = "/".join(rel_parts[1:]) if len(rel_parts) > 1 else rel_parts[0]
-                    tmp_file = Path(tmp) / Path(rel_path).name
-                    with open(tmp_file, "wb") as out:
-                        shutil.copyfileobj(src, out, length=8 * 1024 * 1024)
-                    api.upload_file(
-                        path_or_fileobj=str(tmp_file),
-                        path_in_repo=rel_path,
-                        repo_id=hf_model_repo,
-                        repo_type="model",
-                    )
-                    tmp_file.unlink(missing_ok=True)
-                    print(f"Streamed -> hf://{hf_model_repo}/{rel_path}")
+            import zstandard as zstd
+
+            dctx = zstd.ZstdDecompressor()
+            with dctx.stream_reader(resp) as reader:
+                with tarfile.open(fileobj=reader, mode="r|*") as tar:
+                    for member in tar:
+                        if not member.isfile():
+                            continue
+                        src = tar.extractfile(member)
+                        if src is None:
+                            continue
+                        rel_parts = Path(member.name.lstrip("./")).parts
+                        rel_path = "/".join(rel_parts[1:]) if len(rel_parts) > 1 else rel_parts[0]
+                        tmp_file = Path(tmp) / Path(rel_path).name
+                        with open(tmp_file, "wb") as out:
+                            shutil.copyfileobj(src, out, length=8 * 1024 * 1024)
+                        api.upload_file(
+                            path_or_fileobj=str(tmp_file),
+                            path_in_repo=rel_path,
+                            repo_id=hf_model_repo,
+                            repo_type="model",
+                        )
+                        tmp_file.unlink(missing_ok=True)
+                        print(f"Streamed -> hf://{hf_model_repo}/{rel_path}")
     print(f"Published model weights {run_id} -> https://huggingface.co/{hf_model_repo}")
 
 
