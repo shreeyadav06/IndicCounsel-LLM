@@ -74,37 +74,47 @@ def push_hf_datasets(hf_repo: str) -> None:
 
 
 def stream_model_to_hf(run_id: str, hf_model_repo: str, force_local: bool = False) -> None:
-    """Download Adaption AutoScientist .tgz weights and upload extracted folder to Hugging Face."""
-    from adaption import Adaption
+    """Stream Adaption AutoScientist .tgz weights shard-by-shard (~5 GB peak disk) to Hugging Face."""
+    import urllib.request
     from huggingface_hub import HfApi
 
     free_gb = shutil.disk_usage(".").free / (1024**3)
-    if free_gb < 130 and not force_local:
-        raise RuntimeError(
-            f"Only {free_gb:.1f} GB free locally; Adaption 31B Full SFT .tgz is ~105.7 GB. "
-            "Run on a cloud VM/Colab/RunPod with >=150 GB scratch disk or pass --force-local."
-        )
+    if free_gb < 10 and not force_local:
+        raise RuntimeError(f"Only {free_gb:.1f} GB free; need >=10 GB scratch for single-shard streaming.")
 
+    adaption_key = os.getenv("ADAPTION_API_KEY")
     token = os.getenv("HF_TOKEN")
-    if not token:
-        raise RuntimeError("Missing HF_TOKEN in environment or .env")
+    if not adaption_key or not token:
+        raise RuntimeError("Missing ADAPTION_API_KEY or HF_TOKEN in environment / .env")
 
-    client = Adaption()
     api = HfApi(token=token)
     api.create_repo(repo_id=hf_model_repo, repo_type="model", exist_ok=True)
+    url = f"https://api.prod.adaptionlabs.ai/api/v1/autoscientist/{run_id}/download"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {adaption_key}"})
 
     with tempfile.TemporaryDirectory() as tmp:
-        tgz_path = Path(tmp) / f"{run_id}.tgz"
-        out_dir = Path(tmp) / "weights"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        with client.autoscientist.with_streaming_response.download(run_id) as resp:
-            with open(tgz_path, "wb") as f:
-                for chunk in resp.iter_bytes(chunk_size=8 * 1024 * 1024):
-                    f.write(chunk)
-        with tarfile.open(tgz_path, "r:gz") as tar:
-            tar.extractall(out_dir)
-        api.upload_folder(folder_path=str(out_dir), repo_id=hf_model_repo, repo_type="model")
-        print(f"Published model weights {run_id} -> https://huggingface.co/{hf_model_repo}")
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            with tarfile.open(fileobj=resp, mode="r|gz") as tar:
+                for member in tar:
+                    if not member.isfile():
+                        continue
+                    src = tar.extractfile(member)
+                    if src is None:
+                        continue
+                    rel_parts = Path(member.name.lstrip("./")).parts
+                    rel_path = "/".join(rel_parts[1:]) if len(rel_parts) > 1 else rel_parts[0]
+                    tmp_file = Path(tmp) / Path(rel_path).name
+                    with open(tmp_file, "wb") as out:
+                        shutil.copyfileobj(src, out, length=8 * 1024 * 1024)
+                    api.upload_file(
+                        path_or_fileobj=str(tmp_file),
+                        path_in_repo=rel_path,
+                        repo_id=hf_model_repo,
+                        repo_type="model",
+                    )
+                    tmp_file.unlink(missing_ok=True)
+                    print(f"Streamed -> hf://{hf_model_repo}/{rel_path}")
+    print(f"Published model weights {run_id} -> https://huggingface.co/{hf_model_repo}")
 
 
 def main():
