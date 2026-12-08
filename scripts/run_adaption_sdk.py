@@ -70,12 +70,17 @@ def build_action_plan(
     file_path: str | None,
     model_id: str | None = None,
     reasoning_col: str | None = None,
+    hallucination_mitigation: bool = False,
+    warm_start_hf: str | None = None,
+    voucher: str | None = None,
+    max_iterations: int = 5,
+    invent_rows: int = 10000,
 ) -> dict:
     """Construct verified Adaption SDK payload for each Week 3 track."""
     if action == "adapt-sft":
         return {
             "sdk_call": "client.datasets.adapt",
-            "file_path": file_path or "data/forge/v3_indic_counsel_sft_1500.jsonl",
+            "file_path": file_path or "data/forge/v5_apex_1500_sft.jsonl",
             "dataset_id": dataset_id,
             "kwargs": {
                 "column_mapping": {"prompt": "instruction", "completion": "response"},
@@ -89,9 +94,26 @@ def build_action_plan(
                 },
                 "brand_controls": {
                     "length": "extensive",
-                    "hallucination_mitigation": True,
+                    "hallucination_mitigation": hallucination_mitigation,
                     "blueprint": SEATSATHI_BLUEPRINT,
                 },
+            },
+        }
+    if action == "invent-admissions":
+        return {
+            "sdk_call": "client.datasets.invent",
+            "dataset_id": None,
+            "kwargs": {
+                "name": f"indic_counsel_invent_{invent_rows}",
+                "training_type": "instruction_dataset",
+                "domains": ["academic_education"],
+                "subdomains": ["academic_education.college_admissions"],
+                "rows": invent_rows,
+                "dataset_prompt": (
+                    "Indian engineering and medical college admissions counseling (KCET, COMEDK, JEE JoSAA/CSAB, NEET UG/MCC): "
+                    "exact rank-to-cutoff analysis, category reservations (GM, 2AG, 2AK, 2AR, 3BG, SCG, STG, SNQ, Article 371J), "
+                    "KEA Choice 1-4 rules, JoSAA Float/Slide/Freeze, and MCC Round 3 debarment."
+                ),
             },
         }
     if action in ("list-models", "status"):
@@ -104,9 +126,13 @@ def build_action_plan(
             "hyperparams": {"training_type": "full"},
             "augmentation_domain_rows": 12000,
             "augmentation_general_rows": 10000,
-            "max_iterations": 4,
-            "target_win_rate": 0.9,
+            "max_iterations": max_iterations,
+            "target_win_rate": 0.95,
         }
+        if warm_start_hf:
+            kw["warm_start"] = {"hf_repo": warm_start_hf}
+        if voucher:
+            kw["voucher"] = voucher
         if reasoning_col:
             kw["column_mapping"] = {
                 "prompt": "enhanced_prompt",
@@ -122,9 +148,13 @@ def build_action_plan(
             "hyperparams": {"training_type": "full"},
             "augmentation_domain_rows": 12000,
             "augmentation_general_rows": 10000,
-            "max_iterations": 4,
-            "target_win_rate": 0.9,
+            "max_iterations": max_iterations,
+            "target_win_rate": 0.95,
         }
+        if warm_start_hf:
+            kw["warm_start"] = {"hf_repo": warm_start_hf}
+        if voucher:
+            kw["voucher"] = voucher
         return {"sdk_call": "client.autoscientist.create", "dataset_id": dataset_id, "kwargs": kw}
     if action == "localize-voice":
         return {
@@ -154,8 +184,24 @@ def run_action(
     estimate_only: bool,
     model_id: str | None = None,
     reasoning_col: str | None = None,
+    hallucination_mitigation: bool = False,
+    warm_start_hf: str | None = None,
+    voucher: str | None = None,
+    max_iterations: int = 5,
+    invent_rows: int = 10000,
 ):
-    plan = build_action_plan(action, dataset_id, file_path, model_id=model_id, reasoning_col=reasoning_col)
+    plan = build_action_plan(
+        action,
+        dataset_id,
+        file_path,
+        model_id=model_id,
+        reasoning_col=reasoning_col,
+        hallucination_mitigation=hallucination_mitigation,
+        warm_start_hf=warm_start_hf,
+        voucher=voucher,
+        max_iterations=max_iterations,
+        invent_rows=invent_rows,
+    )
     if action == "list-models":
         for m in _rest_json("/autoscientist/models")["models"]:
             print(f"{m['id']} | size={m.get('model_size')} | methods={m.get('methods')} | train_with_reasoning={m.get('train_with_reasoning')}")
@@ -172,6 +218,11 @@ def run_action(
         return
 
     client = get_adaption_client()
+    if plan["sdk_call"] == "client.datasets.invent":
+        res = client.datasets.invent(estimate=estimate_only or not execute, **plan["kwargs"])
+        print("datasets.invent result:", res)
+        return
+
     ds_id = plan["dataset_id"]
     if not ds_id:
         up_file = plan.get("file_path")
@@ -196,12 +247,25 @@ def main():
     parser.add_argument(
         "--action",
         required=True,
-        choices=("status", "list-models", "adapt-sft", "autoscientist-sft", "autoscientist-dpo", "localize-voice"),
+        choices=(
+            "status",
+            "list-models",
+            "adapt-sft",
+            "autoscientist-sft",
+            "autoscientist-dpo",
+            "localize-voice",
+            "invent-admissions",
+        ),
     )
     parser.add_argument("--dataset-id", default=None)
     parser.add_argument("--file", default=None)
     parser.add_argument("--model", default=None, help="Optional model ID from list-models.")
     parser.add_argument("--reasoning-trace-col", default=None, help="Map reasoning_trace column when model supports train_with_reasoning.")
+    parser.add_argument("--web-grounding", action="store_true", help="Enable hallucination_mitigation web search (off by default for offline cutoffs).")
+    parser.add_argument("--warm-start-hf", default=None, help="Hugging Face repo (owner/repo) for WarmStart DPO/SFT.")
+    parser.add_argument("--voucher", default=None, help="Optional organizer discount voucher code.")
+    parser.add_argument("--max-iterations", type=int, default=5)
+    parser.add_argument("--rows", type=int, default=10000, help="Row count for invent-admissions.")
     parser.add_argument("--estimate", action="store_true", help="Call API with estimate=True (no charge).")
     parser.add_argument("--execute", action="store_true", help="Actually submit billable run on Adaption.")
     args = parser.parse_args()
@@ -213,6 +277,11 @@ def main():
         args.estimate,
         model_id=args.model,
         reasoning_col=args.reasoning_trace_col,
+        hallucination_mitigation=args.web_grounding,
+        warm_start_hf=args.warm_start_hf,
+        voucher=args.voucher,
+        max_iterations=args.max_iterations,
+        invent_rows=args.rows,
     )
 
 
