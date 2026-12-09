@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 09, 2026 — 12:05 IST)
+## Live Wallet Snapshot (As of Dec 09, 2026 — 13:29 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$12,222.01** | Observed at **`11:36 IST (11:36 AM 09-Dec-26)`** (`$11,452.01 + $770.00` settled, `media_1796796415772_ee0f50ec.png`) |
-| **Current Available Balance** | **~3,374.994** | `3,864.994` (`11:36 AM`) `- ~270` (`ee615f0e` `invent_5000` SFT) `- ~220` (`a2f2c626` `WarmStart` DPO) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$12,492.01** | Observed at **`13:29 IST (1:29 PM 09-Dec-26)`** (`$12,222.01 + $270.00` `ee615f0e` settled, `media_1796803212142_6ab59e8e.png`) |
+| **Current Available Balance** | **3,594.994** | `3,864.994 - 270` (`ee615f0e` settled; `a2f2c626` `$0` failed; `76d3e70b` UI retry active) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **~3,374.994** | Held cleanly for `Qwen` multi-model scale, `IndicCounsel-Bench` & Dec 10–17 finale |
+| **Reserved Week 3 + Finale Buffer** | **3,594.994** | Held cleanly for `Qwen` multi-model scale, `IndicCounsel-Bench` & Dec 10–17 finale |
 
 ---
 
@@ -112,7 +112,8 @@
 | Dec 08, 20:13 | `datasets.invent` (`fd0aef5b`, `indic_counsel_invent_5000`, `academic_education.college_admissions`, `5,000` rows) | — | **500** | **4,134.994** | SDK `fd0aef5b-c292-434f-b5a9-cd24fa8aa59d` |
 | Dec 08, 22:12 | `AutoScientist` `LoRA` (`aa57627d`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `v5_apex_1500_sft` (`9ca9f4d5`) | — | **270** | **3,864.994** | `media_1796749975541_9fb91244.png` + SDK `aa57627d` (`71.04%`, pushed to HF) |
 | Dec 09, 11:36 | Billing meter settled **`$12,222.01`** (`+$770.00`: `fd0aef5b` `500` + `aa57627d` `270`) | — | — | **3,864.994** | `media_1796796415772_ee0f50ec.png` |
-| Dec 09, 12:00 | `AutoScientist` `Full SFT` (`ee615f0e`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `indic_counsel_invent_5000` (`score 8.4`) | — | **~270** | **~3,594.994** | SDK `ee615f0e-703e-4c5d-b9a6-e1c677e3624f` |
-| Dec 09, 12:05 | `AutoScientist` `WarmStart` DPO (`a2f2c626`, `alignment`, `12K+10K`, `5` iters) from `shreeyadav06/IndicCounsel-Gemma4-31B-LoRA` | — | **~220** | **~3,374.994** | SDK `a2f2c626-722d-4e2a-b49a-95772eb6391b` |
+| Dec 09, 12:00 | `AutoScientist` `Full SFT` (`ee615f0e`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `indic_counsel_invent_5000` (`score 8.4`) | — | **270** | **3,594.994** | `media_1796798140492_5d0cbf8e.png` + `$12,492.01` settled |
+| Dec 09, 12:05 | `AutoScientist` `WarmStart` DPO (`a2f2c626`) failed during HF checkpoint setup (`$0` billed) | — | **0** | **3,594.994** | SDK `a2f2c626` (`failed`, unbilled) |
+| Dec 09, 13:29 | Billing meter settled **`$12,492.01`** (`+$270.00` `ee615f0e`); UI Retry `76d3e70b` (`v3_dpo_12k`, `3` iters) active | — | **0** | **3,594.994** | `media_1796803212142_6ab59e8e.png` + SDK `76d3e70b` |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`~2,403.006 CREDITS` LAUNCHED** (`$12,222.01` SETTLED ON METER @ `11:36 IST`) | BALANCE: **`~3,374.994 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`2,183.006 CREDITS` LAUNCHED** (`$12,492.01` SETTLED ON METER @ `13:29 IST`) | BALANCE: **`3,594.994 CREDITS`**
