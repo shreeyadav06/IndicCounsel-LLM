@@ -94,7 +94,9 @@ def stream_model_to_hf(run_id: str, hf_model_repo: str, force_local: bool = Fals
 
     with tempfile.TemporaryDirectory() as tmp:
         with urllib.request.urlopen(req, timeout=300) as resp:
-            import zstandard as zstd
+            import importlib
+
+            zstd = importlib.import_module("zstandard")
 
             dctx = zstd.ZstdDecompressor()
             with dctx.stream_reader(resp) as reader:
