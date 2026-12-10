@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 10, 2026 — 22:38 IST)
+## Live Wallet Snapshot (As of Dec 10, 2026 — 23:38 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$13,442.01** | Observed at **`22:38 IST (10:38 PM 10-Dec-26)`** (`$12,492.01 + $950.00` settled, `media_1796922544575_f9825da5.png`) |
-| **Current Available Balance** | **1,399.994** | `1,669.994 - 270` (`5526dc8c` `indic_counsel_invent_testing_5000` AutoScientist, `15K+12K`) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$14,172.01** | Observed at **`23:38 IST (11:38 PM 10-Dec-26)`** (`$13,442.01 + $730.00` settled, `media_1796926111364_7579b22e.jpg`) |
+| **Current Available Balance** | **6,149.994** | `1,399.994 + 4,750` (friend referral signups observed at `23:38 IST`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **1,669.994** | Held for `ab1db46c` 2-stage DPO Alignment (`~350`), `2ab300b6` SFT & Dec 12 finale |
+| **Reserved Week 3 + Finale Buffer** | **6,149.994** | Ready for `ab1db46c` 2-stage DPO Alignment, `2ab300b6` STEM SFT, & Dec 12 finale |
 
 ---
 
@@ -123,5 +123,6 @@
 | Dec 10, 22:24 | `datasets.adapt` (`ab1db46c`, native `preference_pairs` + `11K` expand = `12.5K` DPO pairs) | — | **125** | **2,169.994** | SDK `ab1db46c` (`167` min est.) |
 | Dec 10, 22:24 | `datasets.invent` (`2ab300b6`, `indic_counsel_invent_stem_5000`, `5,000` STEM + Higher Ed rows) | — | **500** | **1,669.994** | `media_1796922269396_844cb7a8.png` + `$13,442.01` meter |
 | Dec 10, 22:37 | `AutoScientist` (`5526dc8c`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `0dfff4fc` (`score 8.45`) | — | **270** | **1,399.994** | `media_1796922544575_f9825da5.png` + SDK `5526dc8c` |
+| Dec 10, 23:38 | Friend referral signups (`+4,750`) + meter settled **`$14,172.01`** (`+$730.00`) | **+4,750** | — | **6,149.994** | `media_1796926111364_7579b22e.jpg` |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`4,378.006 CREDITS` LAUNCHED** (`$13,442.01` SETTLED ON METER @ `22:38 IST`) | BALANCE: **`1,399.994 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`4,378.006 CREDITS` LAUNCHED** (`$14,172.01` SETTLED ON METER @ `23:38 IST`) | BALANCE: **`6,149.994 CREDITS`**
