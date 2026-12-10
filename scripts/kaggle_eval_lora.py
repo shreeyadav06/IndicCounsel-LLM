@@ -85,6 +85,7 @@ def main():
         quantization_config=bnb,
         device_map="auto",
         torch_dtype=torch.bfloat16,
+        use_kernels=False,
     )
     model = PeftModel.from_pretrained(base, args.adapter)
     model.eval()
