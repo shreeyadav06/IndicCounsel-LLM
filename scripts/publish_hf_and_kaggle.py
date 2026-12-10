@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 
 DATASET_FILES = [
     ("v3_indic_counsel_sft_1500.jsonl", "data/forge/v3_indic_counsel_sft_1500.jsonl"),
+    ("v5_apex_1500_sft.jsonl", "data/forge/v5_apex_1500_sft.jsonl"),
     ("v3_voice_9lang_3000.jsonl", "data/forge/v3_voice_9lang_3000.jsonl"),
     ("v3_reasoning_sft_2500.jsonl", "data/forge/v3_reasoning_sft_2500.jsonl"),
     ("v3_dpo_12k_seat_sathi.jsonl", "data/forge/v3_dpo_12k_seat_sathi.jsonl"),
@@ -123,6 +124,22 @@ def stream_model_to_hf(run_id: str, hf_model_repo: str, force_local: bool = Fals
     print(f"Published model weights {run_id} -> https://huggingface.co/{hf_model_repo}")
 
 
+def push_hf_model_card(hf_model_repo: str) -> None:
+    """Upload updated MODEL_AND_DATASET_CARDS.md as README.md to an existing HF model repo."""
+    from huggingface_hub import HfApi
+
+    token = os.getenv("HF_TOKEN")
+    if not token:
+        raise RuntimeError("Missing HF_TOKEN in environment or .env")
+    readme_src = Path("docs/MODEL_AND_DATASET_CARDS.md")
+    if not readme_src.exists():
+        raise FileNotFoundError("Missing docs/MODEL_AND_DATASET_CARDS.md")
+    api = HfApi(token=token)
+    api.create_repo(repo_id=hf_model_repo, repo_type="model", exist_ok=True)
+    api.upload_file(path_or_fileobj=str(readme_src), path_in_repo="README.md", repo_id=hf_model_repo, repo_type="model")
+    print(f"Updated model card -> https://huggingface.co/{hf_model_repo}")
+
+
 def main():
     load_dotenv(".env")
     p = argparse.ArgumentParser(description="Publish IndicCounsel datasets, benchmark, and models to HF & Kaggle.")
@@ -131,6 +148,7 @@ def main():
     p.add_argument("--kaggle-slug", default="shreeyadav06/indiccounsel-data")
     p.add_argument("--run-id", default="d7264e8f-99f2-4b6c-a3ac-d467e488cce2")
     p.add_argument("--push-hf-datasets", action="store_true")
+    p.add_argument("--push-model-card", action="store_true")
     p.add_argument("--build-kaggle-bundle", action="store_true")
     p.add_argument("--stream-model-to-hf", action="store_true")
     p.add_argument("--force-local", action="store_true")
@@ -144,6 +162,8 @@ def main():
         print(f"Kaggle bundle ready -> {out} (run: kaggle datasets create -p {out})")
     if args.push_hf_datasets:
         push_hf_datasets(args.hf_dataset_repo)
+    if args.push_model_card:
+        push_hf_model_card(args.hf_model_repo)
     if args.stream_model_to_hf:
         stream_model_to_hf(args.run_id, args.hf_model_repo, force_local=args.force_local)
 

@@ -65,3 +65,12 @@
   - **Models (`105.7 GB` weights + tokenizer + config):** Open the dataset -> **`AutoScientist`** tab -> **Hugging Face (`Add key` with Write token)** and **Kaggle (`Connect`)** to push full trained weights cloud-to-cloud, unlocking `WarmStart` DPO on top of `d7264e8f` (`74.0%`).
   - **Datasets (`23,376+` rows):** Open the dataset -> **`Share`** tab (or SDK `datasets.publish(dataset_id, target="huggingface"|"kaggle")`) -> **Hugging Face / Kaggle**.
 - **Fallback (CLI Streaming, `~5 GB` peak disk):** If exporting manually, stream `tarfile.open(..., mode="r|gz")` one shard at a time via `scripts/publish_hf_and_kaggle.py` so local `C:` (`68.3 GB` free) never fills up.
+
+---
+
+## 6. Pending Hugging Face Export Queue (Active / Completed Cloud Runs)
+Publish these directly from Adaption (`Share -> Hugging Face -> Export` for datasets, or `publish_hf_and_kaggle.py` for LoRA weights) once running jobs finish:
+1. **`fd0aef5b-c292-434f-b5a9-cd24fa8aa59d`** (`indic_counsel_invent_5000`, `5,000` rows, `score 8.4`, `succeeded`) -> Export to `shreeyadav06/IndicCounsel-Data` (`Share` tab).
+2. **`0dfff4fc-8d3d-4eb3-bce2-b57c7efb8bea`** (`indic_counsel_invent_testing_5000`, `5,000` rows, `running`) -> Export once `succeeded`.
+3. **`505e8781-3f92-4936-84dd-38ffa4c49060`** (`WarmStart` DPO `alignment` from `IndicCounsel-Gemma4-31B-LoRA`, `running`) -> Stream/publish aligned adapter & update HF card when done.
+4. **`b09b86e4-3917-4cc5-8203-53816624a8b9`** (`v5_apex_1500_sft` `Full SFT`, `20K+15K`, `5` iters, `running`) -> Record final AutoScientist score & publish if Adaption UI weight push unlocks.
