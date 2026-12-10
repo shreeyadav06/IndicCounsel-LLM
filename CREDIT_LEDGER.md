@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 10, 2026 — 20:09 IST)
+## Live Wallet Snapshot (As of Dec 10, 2026 — 22:34 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$12,492.01** | Observed at **`20:09 IST (8:09 PM 10-Dec-26)`** (`$850+` active pending settlement, `media_1796913546994_e3acc6c3.jpg`) |
-| **Current Available Balance** | **2,744.994** | `3,594.994 - 500` (`0dfff4fc` Invent) `- 350` (`b09b86e4` `v5` `Full SFT` `20K+15K`) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$13,442.01** | Observed at **`22:34 IST (10:34 PM 10-Dec-26)`** (`$12,492.01 + $950.00` settled, `media_1796922269396_844cb7a8.png`) |
+| **Current Available Balance** | **1,669.994** | `2,744.994 - 450` (`bca95526` `13K`+`35K`) `- 125` (`ab1db46c` DPO prep) `- 500` (`2ab300b6` STEM Invent) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -21,7 +21,7 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **2,744.994** | Held for `WarmStart` DPO (`505e8781`), `Invent` SFT, `IndicCounsel-Bench` & Dec 10–17 finale |
+| **Reserved Week 3 + Finale Buffer** | **1,669.994** | Held for `ab1db46c` 2-stage DPO Alignment (`~350`), `2ab300b6` SFT & Dec 12 finale |
 
 ---
 
@@ -115,8 +115,12 @@
 | Dec 09, 12:00 | `AutoScientist` `Full SFT` (`ee615f0e`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `indic_counsel_invent_5000` (`score 8.4`) | — | **270** | **3,594.994** | `media_1796798140492_5d0cbf8e.png` + `$12,492.01` settled |
 | Dec 09, 12:05 | `AutoScientist` `WarmStart` DPO (`a2f2c626`) failed during HF checkpoint setup (`$0` billed) | — | **0** | **3,594.994** | SDK `a2f2c626` (`failed`, unbilled) |
 | Dec 09, 13:29 | Billing meter settled **`$12,492.01`** (`+$270.00` `ee615f0e`); UI Retry `76d3e70b` (`Nemotron-120B`, `28.07%`) | — | **0** | **3,594.994** | `media_1796803212142_6ab59e8e.png` + SDK `76d3e70b` |
-| Dec 10, 19:53 | `AutoScientist` `WarmStart` DPO (`505e8781`, `alignment`, `12K+10K`, `5` iters) from `shreeyadav06/IndicCounsel-Gemma4-31B-LoRA` | — | **pending** | **3,594.994** | SDK `505e8781-3f92-4936-84dd-38ffa4c49060` |
-| Dec 10, 19:53 | `datasets.invent` (`0dfff4fc`, `indic_counsel_invent_testing_5000`, `5,000` rows) | — | **500** | **3,094.994** | SDK `0dfff4fc-8d3d-4eb3-bce2-b57c7efb8bea` |
+| Dec 10, 19:53 | `AutoScientist` `WarmStart` DPO (`505e8781` & `72103b37`) failed at `0.0` iters (`$0` billed, Gemma-4 LoRA infra bug) | — | **0** | **3,594.994** | Email confirmed by Andrija (`adaptionlabs.ai`) |
+| Dec 10, 19:53 | `datasets.invent` (`0dfff4fc`, `indic_counsel_invent_testing_5000`, `5,000` rows) | — | **500** | **3,094.994** | SDK `0dfff4fc` (`succeeded`, `score 8.4`) |
 | Dec 10, 19:56 | `AutoScientist` `Full SFT` (`b09b86e4`, `google/gemma-4-31B-it`, `20K+15K`, `5` iters) on `v5_apex_1500_sft` (`9ca9f4d5`) | — | **350** | **2,744.994** | `media_1796913546994_e3acc6c3.jpg` + SDK `b09b86e4` |
+| Dec 10, 22:22 | `datasets.combine` (`18a8a27a`, `indic_counsel_apex_combined_13k`: `v3` + `v5` + both `Invent`, `13,000` rows) | — | **0** | **2,744.994** | SDK `18a8a27a` (`succeeded`) |
+| Dec 10, 22:23 | `AutoScientist` (`bca95526`, `google/gemma-4-31B-it`, `20K+15K` = `48K` eff., `5` iters) on `18a8a27a` | — | **450** | **2,294.994** | SDK `bca95526` + `$1,075` delta (`media_1796922269396_844cb7a8.png`) |
+| Dec 10, 22:24 | `datasets.adapt` (`ab1db46c`, native `preference_pairs` + `11K` expand = `12.5K` DPO pairs) | — | **125** | **2,169.994** | SDK `ab1db46c` (`167` min est.) |
+| Dec 10, 22:24 | `datasets.invent` (`2ab300b6`, `indic_counsel_invent_stem_5000`, `5,000` STEM + Higher Ed rows) | — | **500** | **1,669.994** | `media_1796922269396_844cb7a8.png` + `$13,442.01` meter |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`3,033.006 CREDITS` LAUNCHED** (`$12,492.01` SETTLED ON METER @ `20:09 IST`) | BALANCE: **`2,744.994 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`4,108.006 CREDITS` LAUNCHED** (`$13,442.01` SETTLED ON METER @ `22:34 IST`) | BALANCE: **`1,669.994 CREDITS`**

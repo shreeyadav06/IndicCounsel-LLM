@@ -71,6 +71,8 @@
 ## 6. Pending Hugging Face Export Queue (Active / Completed Cloud Runs)
 Publish these directly from Adaption (`Share -> Hugging Face -> Export` for datasets, or `publish_hf_and_kaggle.py` for LoRA weights) once running jobs finish:
 1. **`fd0aef5b-c292-434f-b5a9-cd24fa8aa59d`** (`indic_counsel_invent_5000`, `5,000` rows, `score 8.4`, `succeeded`) -> Export to `shreeyadav06/IndicCounsel-Data` (`Share` tab).
-2. **`0dfff4fc-8d3d-4eb3-bce2-b57c7efb8bea`** (`indic_counsel_invent_testing_5000`, `5,000` rows, `running`) -> Export once `succeeded`.
-3. **`505e8781-3f92-4936-84dd-38ffa4c49060`** (`WarmStart` DPO `alignment` from `IndicCounsel-Gemma4-31B-LoRA`, `running`) -> Stream/publish aligned adapter & update HF card when done.
-4. **`b09b86e4-3917-4cc5-8203-53816624a8b9`** (`v5_apex_1500_sft` `Full SFT`, `20K+15K`, `5` iters, `running`) -> Record final AutoScientist score & publish if Adaption UI weight push unlocks.
+2. **`0dfff4fc-8d3d-4eb3-bce2-b57c7efb8bea`** (`indic_counsel_invent_testing_5000`, `5,000` rows, `score 8.4`, `succeeded`) -> Export via `Share` tab.
+3. **`18a8a27a-960a-4f6f-90bb-8bc86876b26d`** (`indic_counsel_apex_combined_13k`, `13,000` rows, `succeeded`) -> Export & AutoScientist (`bca95526`, `48K` eff., `5` iters).
+4. **`ab1db46c-ccbb-4990-ab21-533cff66211a`** (`v5_apex_1500_for_dpo`, `12.5K` native `preference_pairs`, `running`) -> Launch 2-stage SFT->DPO `alignment` once finished, then export.
+5. **`2ab300b6-4e18-4473-a37f-a00cba9035c0`** (`indic_counsel_invent_stem_5000`, `5,000` STEM rows, `running`) -> Export once `succeeded`.
+6. **`b09b86e4-3917-4cc5-8203-53816624a8b9`** (`v5_apex_1500_sft` `Full SFT`, `20K+15K`, `5` iters, `65.09%` `it=1/5`) -> Track final score & export when unlocked.
