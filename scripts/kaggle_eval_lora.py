@@ -80,12 +80,14 @@ def main():
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_compute_dtype=torch.bfloat16,
+        llm_int8_enable_fp32_cpu_offload=True,
     )
     processor = AutoProcessor.from_pretrained(args.base_model)
     base = AutoModelForImageTextToText.from_pretrained(
         args.base_model,
         quantization_config=bnb,
         device_map="auto",
+        max_memory={0: "14GiB", 1: "14GiB", "cpu": "24GiB"},
         torch_dtype=torch.bfloat16,
         use_kernels=False,
     )
