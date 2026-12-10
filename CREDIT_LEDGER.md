@@ -5,13 +5,13 @@
 
 ---
 
-## Live Wallet Snapshot (As of Dec 10, 2026 — 22:34 IST)
+## Live Wallet Snapshot (As of Dec 10, 2026 — 22:38 IST)
 
 | Metric | Amount | Exact Breakdown |
 |---|---:|---|
 | **Week 2 Cumulative Usage (Main Metric)** | **~12,117** | **`11,617` exact** + `~500` est. launched across Batches 1–9 |
-| **Adaption Billing Meter (`Dec 1–31`)** | **$13,442.01** | Observed at **`22:34 IST (10:34 PM 10-Dec-26)`** (`$12,492.01 + $950.00` settled, `media_1796922269396_844cb7a8.png`) |
-| **Current Available Balance** | **1,669.994** | `2,744.994 - 450` (`bca95526` `13K`+`35K`) `- 125` (`ab1db46c` DPO prep) `- 500` (`2ab300b6` STEM Invent) |
+| **Adaption Billing Meter (`Dec 1–31`)** | **$13,442.01** | Observed at **`22:38 IST (10:38 PM 10-Dec-26)`** (`$12,492.01 + $950.00` settled, `media_1796922544575_f9825da5.png`) |
+| **Current Available Balance** | **1,399.994** | `1,669.994 - 270` (`5526dc8c` `indic_counsel_invent_testing_5000` AutoScientist, `15K+12K`) |
 | **Batch 1 — Dec 03 Evening (By 22:15 IST)** | **2,477** | `108` (AutoScientist Gemma 4) + `1,090` (`indic_counsel_seed`) + `1,279` (`indic_counseling_knowledge_base`) |
 | **Batch 2 — Dec 04 Midnight (00:25–00:50 IST)** | **~2,095** | `508` + `487` + `~500` (user stated) + `600` (AutoScientist) |
 | **Batch 3 — Dec 04 Afternoon (14:45–15:02 IST)** | **2,345** | Exact delta (`7,246 - 4,901`) across 4 `v2` SeatSathi `Expand` runs |
@@ -122,5 +122,6 @@
 | Dec 10, 22:23 | `AutoScientist` (`bca95526`, `google/gemma-4-31B-it`, `20K+15K` = `48K` eff., `5` iters) on `18a8a27a` | — | **450** | **2,294.994** | SDK `bca95526` + `$1,075` delta (`media_1796922269396_844cb7a8.png`) |
 | Dec 10, 22:24 | `datasets.adapt` (`ab1db46c`, native `preference_pairs` + `11K` expand = `12.5K` DPO pairs) | — | **125** | **2,169.994** | SDK `ab1db46c` (`167` min est.) |
 | Dec 10, 22:24 | `datasets.invent` (`2ab300b6`, `indic_counsel_invent_stem_5000`, `5,000` STEM + Higher Ed rows) | — | **500** | **1,669.994** | `media_1796922269396_844cb7a8.png` + `$13,442.01` meter |
+| Dec 10, 22:37 | `AutoScientist` (`5526dc8c`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `0dfff4fc` (`score 8.45`) | — | **270** | **1,399.994** | `media_1796922544575_f9825da5.png` + SDK `5526dc8c` |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`4,108.006 CREDITS` LAUNCHED** (`$13,442.01` SETTLED ON METER @ `22:34 IST`) | BALANCE: **`1,669.994 CREDITS`**
+> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`4,378.006 CREDITS` LAUNCHED** (`$13,442.01` SETTLED ON METER @ `22:38 IST`) | BALANCE: **`1,399.994 CREDITS`**
