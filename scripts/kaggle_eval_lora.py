@@ -65,9 +65,14 @@ def main():
     p.add_argument("--out", default="indic_bench_lora_preds.jsonl")
     args = p.parse_args()
 
-    import torch
-    from peft import PeftModel
-    from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
+    import importlib
+
+    torch = importlib.import_module("torch")
+    PeftModel = importlib.import_module("peft").PeftModel
+    trf = importlib.import_module("transformers")
+    AutoModelForImageTextToText = trf.AutoModelForImageTextToText
+    AutoProcessor = trf.AutoProcessor
+    BitsAndBytesConfig = trf.BitsAndBytesConfig
 
     bnb = BitsAndBytesConfig(
         load_in_4bit=True,
