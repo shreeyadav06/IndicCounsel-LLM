@@ -68,7 +68,9 @@ def main():
     import importlib
 
     torch = importlib.import_module("torch")
-    PeftModel = importlib.import_module("peft").PeftModel
+    peft_mod = importlib.import_module("peft")
+    PeftConfig = peft_mod.PeftConfig
+    PeftModel = peft_mod.PeftModel
     trf = importlib.import_module("transformers")
     AutoModelForImageTextToText = trf.AutoModelForImageTextToText
     AutoProcessor = trf.AutoProcessor
@@ -87,7 +89,12 @@ def main():
         torch_dtype=torch.bfloat16,
         use_kernels=False,
     )
-    model = PeftModel.from_pretrained(base, args.adapter)
+    cfg = PeftConfig.from_pretrained(args.adapter)
+    cfg.target_modules = [
+        n for n, _ in base.named_modules()
+        if "language_model.layers." in n and n.rsplit(".", 1)[-1] in ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+    ]
+    model = PeftModel.from_pretrained(base, args.adapter, config=cfg)
     model.eval()
 
     items = load_bench(args.dataset_repo, limit=args.limit)
