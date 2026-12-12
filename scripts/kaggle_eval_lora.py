@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 
-def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = None) -> list[dict]:
+def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = None, skip_rag: bool = True) -> list[dict]:
     """Load IndicCounsel-Bench-250 from local file or Hugging Face dataset repo."""
     if local_path and os.path.exists(local_path):
         path = local_path
@@ -22,7 +22,24 @@ def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = 
         )
     with open(path, "r", encoding="utf-8") as f:
         items = [json.loads(l) for l in f if l.strip()]
-    return items[:limit] if limit else items
+    if skip_rag:
+        items = [x for x in items if x.get("category") != "exact_cutoff_lookup"]
+    if limit and limit < len(items):
+        buckets: dict[str, list[dict]] = {}
+        for x in items:
+            buckets.setdefault(x.get("category", "other"), []).append(x)
+        sampled, idx = [], 0
+        while len(sampled) < limit:
+            added = False
+            for k in sorted(buckets):
+                if idx < len(buckets[k]) and len(sampled) < limit:
+                    sampled.append(buckets[k][idx])
+                    added = True
+            if not added:
+                break
+            idx += 1
+        return sampled
+    return items
 
 
 def quick_score(item: dict, response: str) -> tuple[bool, list[str]]:
@@ -61,8 +78,9 @@ def main():
     p.add_argument("--base-model", default="google/gemma-4-31B-it")
     p.add_argument("--adapter", default="shreeyadav06/IndicCounsel-Gemma4-31B-LoRA")
     p.add_argument("--dataset-repo", default="shreeyadav06/IndicCounsel-Data")
-    p.add_argument("--limit", type=int, default=50, help="Use 50 for fast ~15m check or 250 for full bench.")
-    p.add_argument("--out", default="indic_bench_lora_preds.jsonl")
+    p.add_argument("--limit", type=int, default=40, help="Balanced sample across non-RAG categories.")
+    p.add_argument("--include-rag", action="store_true", help="Include exact_cutoff_lookup items.")
+    p.add_argument("--out", default="/kaggle/working/indic_bench_lora_preds.jsonl")
     args = p.parse_args()
 
     import importlib
@@ -99,7 +117,7 @@ def main():
     model = PeftModel.from_pretrained(base, args.adapter, config=cfg)
     model.eval()
 
-    items = load_bench(args.dataset_repo, limit=args.limit)
+    items = load_bench(args.dataset_repo, limit=args.limit, skip_rag=not args.include_rag)
     passed = 0
     by_cat: dict[str, list[bool]] = {}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
@@ -107,17 +125,24 @@ def main():
     with open(args.out, "w", encoding="utf-8") as fout:
         for i, item in enumerate(items, 1):
             msgs = [{"role": "user", "content": [{"type": "text", "text": item["prompt"]}]}]
-            inputs = processor.apply_chat_template(
-                msgs, tokenize=True, return_dict=True, return_tensors="pt", add_generation_prompt=True
-            ).to(model.device)
+            try:
+                inputs = processor.apply_chat_template(
+                    msgs, tokenize=True, return_dict=True, return_tensors="pt", add_generation_prompt=True, enable_thinking=False
+                ).to(model.device)
+            except TypeError:
+                inputs = processor.apply_chat_template(
+                    msgs, tokenize=True, return_dict=True, return_tensors="pt", add_generation_prompt=True
+                ).to(model.device)
             with torch.inference_mode():
-                out_ids = model.generate(**inputs, max_new_tokens=512, do_sample=False)
+                out_ids = model.generate(**inputs, max_new_tokens=768, do_sample=False)
             gen = out_ids[0][inputs["input_ids"].shape[1]:]
             text = processor.decode(gen, skip_special_tokens=True)
             ok, reasons = quick_score(item, text)
             passed += int(ok)
             by_cat.setdefault(item["category"], []).append(ok)
-            fout.write(json.dumps({"id": item["id"], "passed": ok, "reasons": reasons, "response": text}, ensure_ascii=False) + "\n")
+            fout.write(json.dumps({"id": item["id"], "category": item["category"], "passed": ok, "reasons": reasons, "response": text}, ensure_ascii=False) + "\n")
+            if i == 1:
+                print(f"SAMPLE_1 [{item['category']}] ok={ok} reasons={reasons} text={text[:250]!r}")
             if i % 10 == 0 or i == len(items):
                 print(f"[{i}/{len(items)}] running pass={passed}/{i} ({passed/i*100:.1f}%)")
 
