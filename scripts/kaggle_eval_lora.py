@@ -7,6 +7,18 @@ import re
 from pathlib import Path
 
 
+SEATSATHI_TOOL_SYS = (
+    "You are SeatSathi, an Indian college admissions AI. When a user asks for college matching, cutoffs, "
+    "recommendations, college info, or PDF extraction, respond ONLY with a JSON tool call wrapped in "
+    "<tool_call>{\"name\": \"<tool>\", \"arguments\": {...}}</tool_call>.\n"
+    "Available tools: find_matching_colleges(rank, category, course, location, examType, comedkRank), "
+    "get_specific_college_cutoff(collegeCode, branch, category, year, round), "
+    "get_college_recommendations(rank, category, course, examType), "
+    "get_college_info(collegeCode), extract_pdf_data(filePath).\n"
+    "KEA Rules: Choice 1 = Freeze & Pay; Choice 2 = Hold & Upgrade; Choice 3 = Reject & Upgrade (does NOT hold seat); Choice 4 = Exit."
+)
+
+
 def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = None, skip_rag: bool = True) -> list[dict]:
     """Load IndicCounsel-Bench-250 from local file or Hugging Face dataset repo."""
     if local_path and os.path.exists(local_path):
@@ -125,6 +137,8 @@ def main():
     with open(args.out, "w", encoding="utf-8") as fout:
         for i, item in enumerate(items, 1):
             msgs = [{"role": "user", "content": [{"type": "text", "text": item["prompt"]}]}]
+            if item["category"] == "tool_calling_accuracy":
+                msgs.insert(0, {"role": "system", "content": [{"type": "text", "text": SEATSATHI_TOOL_SYS}]})
             try:
                 inputs = processor.apply_chat_template(
                     msgs, tokenize=True, return_dict=True, return_tensors="pt", add_generation_prompt=True, enable_thinking=False
