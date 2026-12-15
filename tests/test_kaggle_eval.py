@@ -84,9 +84,21 @@ def test_parse_args_flags():
     assert ns.base_only is True and ns.include_rag is True and ns.limit == 20 and ns.rag_cutoffs.endswith("canonical_cutoffs.json")
 
 
+def test_hf_cards_clarity():
+    sft_notice = "docs/HF_SFT_NOTICE_CARD.md"
+    assert os.path.exists(sft_notice), f"Missing {sft_notice}"
+    sft_text = open(sft_notice, encoding="utf-8").read()
+    assert "shreeyadav06/IndicCounsel-Gemma4-31B-LoRA" in sft_text
+    assert "not hosted" in sft_text.lower() or "config/tokenizer metadata only" in sft_text.lower()
+
+    cards_text = open("docs/MODEL_AND_DATASET_CARDS.md", encoding="utf-8").read()
+    assert "30/40" in cards_text and "use_kernels=False" in cards_text and "language_model.layers" in cards_text
+
+
 if __name__ == "__main__":
     test_quick_score_rejects_bad_tool_args_and_accepts_exact_json()
     test_quick_score_strict_quant_multilingual_and_refusal()
     test_rag_cutoff_lookup_and_system_prompt_formatting()
     test_parse_args_flags()
+    test_hf_cards_clarity()
     print("ALL_KAGGLE_EVAL_TESTS_PASS")

@@ -124,20 +124,37 @@ def stream_model_to_hf(run_id: str, hf_model_repo: str, force_local: bool = Fals
     print(f"Published model weights {run_id} -> https://huggingface.co/{hf_model_repo}")
 
 
-def push_hf_model_card(hf_model_repo: str) -> None:
-    """Upload updated MODEL_AND_DATASET_CARDS.md as README.md to an existing HF model repo."""
+def push_hf_model_card(hf_model_repo: str, card_path: str = "docs/MODEL_AND_DATASET_CARDS.md") -> None:
+    """Upload specified markdown card as README.md to an existing HF model repo."""
     from huggingface_hub import HfApi
 
     token = os.getenv("HF_TOKEN")
     if not token:
         raise RuntimeError("Missing HF_TOKEN in environment or .env")
-    readme_src = Path("docs/MODEL_AND_DATASET_CARDS.md")
+    readme_src = Path(card_path)
     if not readme_src.exists():
-        raise FileNotFoundError("Missing docs/MODEL_AND_DATASET_CARDS.md")
+        raise FileNotFoundError(f"Missing card file: {card_path}")
     api = HfApi(token=token)
     api.create_repo(repo_id=hf_model_repo, repo_type="model", exist_ok=True)
     api.upload_file(path_or_fileobj=str(readme_src), path_in_repo="README.md", repo_id=hf_model_repo, repo_type="model")
-    print(f"Updated model card -> https://huggingface.co/{hf_model_repo}")
+    print(f"Updated model card ({card_path}) -> https://huggingface.co/{hf_model_repo}")
+
+
+def sync_all_hf_cards(hf_dataset_repo: str = "shreeyadav06/IndicCounsel-Data") -> None:
+    """Sync README cards across LoRA, SFT (notice), and Data HF repos."""
+    from huggingface_hub import HfApi
+
+    token = os.getenv("HF_TOKEN")
+    if not token:
+        raise RuntimeError("Missing HF_TOKEN in environment or .env")
+    api = HfApi(token=token)
+    cards = Path("docs/MODEL_AND_DATASET_CARDS.md")
+    if not cards.exists():
+        raise FileNotFoundError("Missing docs/MODEL_AND_DATASET_CARDS.md")
+    api.upload_file(path_or_fileobj=str(cards), path_in_repo="README.md", repo_id=hf_dataset_repo, repo_type="dataset")
+    print(f"Updated dataset card -> https://huggingface.co/datasets/{hf_dataset_repo}")
+    push_hf_model_card("shreeyadav06/IndicCounsel-Gemma4-31B-LoRA", "docs/MODEL_AND_DATASET_CARDS.md")
+    push_hf_model_card("shreeyadav06/IndicCounsel-Gemma4-31B-SFT", "docs/HF_SFT_NOTICE_CARD.md")
 
 
 def main():
@@ -145,10 +162,12 @@ def main():
     p = argparse.ArgumentParser(description="Publish IndicCounsel datasets, benchmark, and models to HF & Kaggle.")
     p.add_argument("--hf-dataset-repo", default="shreeyadav06/IndicCounsel-Data")
     p.add_argument("--hf-model-repo", default="shreeyadav06/IndicCounsel-Gemma4-31B-SFT")
+    p.add_argument("--card-path", default="docs/MODEL_AND_DATASET_CARDS.md")
     p.add_argument("--kaggle-slug", default="shreeyadav06/indiccounsel-data")
     p.add_argument("--run-id", default="d7264e8f-99f2-4b6c-a3ac-d467e488cce2")
     p.add_argument("--push-hf-datasets", action="store_true")
     p.add_argument("--push-model-card", action="store_true")
+    p.add_argument("--sync-all-cards", action="store_true")
     p.add_argument("--build-kaggle-bundle", action="store_true")
     p.add_argument("--stream-model-to-hf", action="store_true")
     p.add_argument("--force-local", action="store_true")
@@ -163,7 +182,9 @@ def main():
     if args.push_hf_datasets:
         push_hf_datasets(args.hf_dataset_repo)
     if args.push_model_card:
-        push_hf_model_card(args.hf_model_repo)
+        push_hf_model_card(args.hf_model_repo, args.card_path)
+    if args.sync_all_cards:
+        sync_all_hf_cards(args.hf_dataset_repo)
     if args.stream_model_to_hf:
         stream_model_to_hf(args.run_id, args.hf_model_repo, force_local=args.force_local)
 
