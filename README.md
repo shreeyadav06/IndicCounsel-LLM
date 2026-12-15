@@ -4,6 +4,7 @@ Submission for the **Adaptive Intelligence Challenge** (Adaption Labs & HackCult
 
 [![Hugging Face LoRA](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-IndicCounsel--Gemma4--31B--LoRA-yellow)](https://huggingface.co/shreeyadav06/IndicCounsel-Gemma4-31B-LoRA)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Datasets-IndicCounsel--Data-blue)](https://huggingface.co/datasets/shreeyadav06/IndicCounsel-Data)
+[![Kaggle Dataset](https://img.shields.io/badge/Kaggle-IndicCounsel--Data-20BEFF)](https://www.kaggle.com/datasets/shreehehe/indiccounsel-data-and-indiccounsel-bench-250)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
 ---

@@ -29,7 +29,8 @@ Every year, millions of Indian students and families face chaotic KCET, COMEDK, 
 | **Runnable LoRA Weights (HF)** | `https://huggingface.co/shreeyadav06/IndicCounsel-Gemma4-31B-LoRA` | Complete `adapter_model.safetensors` + tokenizer (`71.04%` AutoScientist LoRA) |
 | **Open Datasets & Bench (HF)** | `https://huggingface.co/datasets/shreeyadav06/IndicCounsel-Data` | 7 JSONL files (`v3/v5` SFT, `12k` DPO, `3k` 9-lang voice, `26.3k` clean corpus, `250`-item bench) |
 | **SFT Metadata Archive (HF)** | `https://huggingface.co/shreeyadav06/IndicCounsel-Gemma4-31B-SFT` | Config/tokenizer metadata archive for `d7264e8f` (`73.96%` SFT; points to runnable LoRA) |
-| **Kaggle Evaluation Notebook** | `https://www.kaggle.com/code/shreehehe/indiccounsel-bench-250-gemma4-31b-lora-eval` | 4-bit `GPU T4 x2` evaluation runner (`IndicCounsel-Bench-250`) |
+| **Kaggle Dataset (Public)** | `https://www.kaggle.com/datasets/shreehehe/indiccounsel-data-and-indiccounsel-bench-250` | All 7 IndicCounsel JSONLs + `IndicCounsel-Bench-250` (`Apache 2.0`) |
+| **Kaggle Evaluation Notebook** | `https://www.kaggle.com/code/shreehehe/indiccounsel-bench-250-gemma4-31b-lora-eval` | Public 4-bit `GPU T4 x2` evaluation runner (`IndicCounsel-Bench-250`) |
 | **SeatSathi Live App** | `https://seat-sathi.vercel.app/` | Production Indian admissions UI (`github.com/shreeyadav06/seatsathi`) |
 | **2-Min Walkthrough Video** | `[PASTE_YOUTUBE_OR_LOOM_URL]` | Record following [docs/DEMO_SCRIPT_2MIN.md](DEMO_SCRIPT_2MIN.md) |
 | **Week 1 LinkedIn Post** | `[PASTE_WEEK1_LINKEDIN_URL]` | Optional / if posted |
