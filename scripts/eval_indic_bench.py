@@ -60,10 +60,13 @@ def score_item(item: dict, response: str, linter: BlueprintPolicyLinter) -> tupl
                 call = json.loads(m.group(1))
                 if call.get("name") != spec["expected_tool"]:
                     reasons.append(f"wrong_tool:{call.get('name')}")
-                args = call.get("arguments", {})
-                for k, v in spec["expected_args_subset"].items():
-                    if args.get(k) != v:
-                        reasons.append(f"arg_mismatch:{k}")
+                args = call.get("arguments")
+                if not isinstance(args, dict):
+                    reasons.append("invalid_tool_args_type")
+                else:
+                    for k, v in spec["expected_args_subset"].items():
+                        if args.get(k) != v:
+                            reasons.append(f"arg_mismatch:{k}")
             except json.JSONDecodeError:
                 reasons.append("invalid_tool_json")
 

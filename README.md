@@ -65,7 +65,7 @@ See full copy-paste commands in [docs/KAGGLE_FINALE_CELLS.md](docs/KAGGLE_FINALE
 ```bash
 python scripts/kaggle_eval_lora.py --limit 40 --out /kaggle/working/lora_strict_40.jsonl
 python scripts/kaggle_eval_lora.py --base-only --limit 20 --out /kaggle/working/base_strict_20.jsonl
-python scripts/kaggle_eval_lora.py --include-rag --rag-cutoffs data/forge/canonical_cutoffs.json --limit 20 --out /kaggle/working/lora_rag_20.jsonl
+python scripts/kaggle_eval_lora.py --include-rag --category exact_cutoff_lookup --rag-cutoffs data/forge/rag_cutoffs_kcet_comedk.json --limit 20 --out /kaggle/working/lora_rag_20.jsonl
 ```
 
 ### 3. Submission Dossier & Demo Walkthrough

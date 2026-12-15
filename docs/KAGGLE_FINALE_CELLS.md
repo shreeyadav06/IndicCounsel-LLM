@@ -16,12 +16,6 @@ Run this once at the top of the Kaggle notebook (keeps disk safely under `57.6 G
 import sys, subprocess
 subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "-U", "bitsandbytes>=0.46.1"])
 
-import transformers.utils.import_utils as iu
-import transformers.quantizers.quantizer_bnb_4bit as qb
-iu._bitsandbytes_available = True
-iu.is_bitsandbytes_available = lambda: True
-qb.is_bitsandbytes_available = lambda: True
-
 !git clone -q https://github.com/shreeyadav06/IndicCounsel-LLM.git /kaggle/working/IndicCounsel-LLM
 %cd /kaggle/working/IndicCounsel-LLM
 ```
@@ -51,10 +45,10 @@ Runs the base model under the **exact same system prompts and strict scorer** fo
 
 ## Run C — SeatSathi RAG Grounded Lookup (`exact_cutoff_lookup`, 20 Items, ~25 min)
 
-Injects verified records from `data/forge/canonical_cutoffs.json` to benchmark end-to-end grounded retrieval accuracy (`0/25` closed-book vs grounded SeatSathi lookup):
+Injects exact-year, exact-round verified records from `data/forge/rag_cutoffs_kcet_comedk.json` (`38,151` KCET + COMEDK entries) to benchmark grounded retrieval accuracy (`0/25` closed-book vs grounded SeatSathi lookup):
 
 ```python
-!python scripts/kaggle_eval_lora.py --include-rag --rag-cutoffs data/forge/canonical_cutoffs.json --limit 20 --out /kaggle/working/lora_rag_20.jsonl
+!python scripts/kaggle_eval_lora.py --include-rag --category exact_cutoff_lookup --rag-cutoffs data/forge/rag_cutoffs_kcet_comedk.json --limit 20 --out /kaggle/working/lora_rag_20.jsonl
 ```
 
 ---

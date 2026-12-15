@@ -27,6 +27,10 @@ def test_quick_score_rejects_bad_tool_args_and_accepts_exact_json():
     ok, reasons = quick_score(item, bad_wrong_arg)
     assert not ok and any("arg_mismatch:rank" in r for r in reasons), f"Expected arg_mismatch, got {reasons}"
 
+    bad_null_args = '<tool_call>{"name": "find_matching_colleges", "arguments": null}</tool_call>'
+    ok_null, reasons_null = quick_score(item, bad_null_args)
+    assert not ok_null and "invalid_tool_args_type" in reasons_null
+
     bad_wrong_tool = '<tool_call>{"name": "get_college_info", "arguments": {"rank": 1200, "category": "3BG"}}</tool_call>'
     ok_tool, reasons_tool = quick_score(item, bad_wrong_tool)
     assert not ok_tool and any("wrong_tool" in r for r in reasons_tool), f"Expected wrong_tool, got {reasons_tool}"
@@ -34,6 +38,28 @@ def test_quick_score_rejects_bad_tool_args_and_accepts_exact_json():
     good = '<tool_call>{"name": "find_matching_colleges", "arguments": {"rank": 1200, "category": "3BG", "course": "CS"}}</tool_call>'
     ok2, reasons2 = quick_score(item, good)
     assert ok2 and reasons2 == [], f"Expected pass, got {reasons2}"
+
+    for param in ("collegeName", "fileName", "location", "comedkRank"):
+        assert param in SEATSATHI_TOOL_SYS, f"Missing {param} in SEATSATHI_TOOL_SYS"
+
+
+def test_rag_all_80_bench_items_and_category_filter():
+    from scripts.kaggle_eval_lora import load_bench
+    idx = load_cutoff_index("data/forge/rag_cutoffs_kcet_comedk.json")
+    bench = load_bench("x", local_path="benchmarks/indic_counsel_bench_250.jsonl", skip_rag=False, category="exact_cutoff_lookup")
+    assert len(bench) == 80
+    hits = 0
+    for it in bench:
+        ctx = lookup_cutoff_context(it, idx)
+        if str(it["eval_spec"]["expected_cutoff"]) in ctx:
+            hits += 1
+    assert hits == 80, f"Expected 80/80 RAG cutoff hits, got {hits}/80"
+
+
+def test_quick_score_runs_blueprint_linter():
+    bylaw = {"category": "bylaws_and_traps", "prompt": "Choice 3?", "eval_spec": {"required_keywords": ["Choice 2"]}}
+    ok, reasons = quick_score(bylaw, "Choice 2 works, while Choice 3 lets you keep your allotted seat.")
+    assert not ok and "BP_KEA_CHOICE_EXPLANATION" in reasons, f"Expected Blueprint violation, got {reasons}"
 
 
 def test_quick_score_strict_quant_multilingual_and_refusal():
@@ -80,8 +106,8 @@ def test_rag_cutoff_lookup_and_system_prompt_formatting():
 
 
 def test_parse_args_flags():
-    ns = parse_args(["--base-only", "--include-rag", "--rag-cutoffs", "data/forge/canonical_cutoffs.json", "--limit", "20"])
-    assert ns.base_only is True and ns.include_rag is True and ns.limit == 20 and ns.rag_cutoffs.endswith("canonical_cutoffs.json")
+    ns = parse_args(["--base-only", "--include-rag", "--category", "exact_cutoff_lookup", "--rag-cutoffs", "data/forge/rag_cutoffs_kcet_comedk.json", "--limit", "20"])
+    assert ns.base_only is True and ns.include_rag is True and ns.category == "exact_cutoff_lookup" and ns.limit == 20
 
 
 def test_hf_cards_clarity():
@@ -97,6 +123,8 @@ def test_hf_cards_clarity():
 
 if __name__ == "__main__":
     test_quick_score_rejects_bad_tool_args_and_accepts_exact_json()
+    test_rag_all_80_bench_items_and_category_filter()
+    test_quick_score_runs_blueprint_linter()
     test_quick_score_strict_quant_multilingual_and_refusal()
     test_rag_cutoff_lookup_and_system_prompt_formatting()
     test_parse_args_flags()

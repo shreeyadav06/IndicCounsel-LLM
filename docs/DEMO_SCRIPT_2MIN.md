@@ -20,12 +20,12 @@
 ### `[0:55 – 1:30]` Live Product Integration & Choice 3 Protection (`35s`)
 - **On Screen:** `seat-sathi.vercel.app` (Silent Library chat + Rank Predictor / Voice preview) + brief glance at `integration/indic_counsel_worker.ts` running `node --test tests/test_worker.mjs`.
 - **Voiceover:**
-  > "SeatSathi keeps all 30,301 cutoffs client-side for instant filtering and emits structured `<tool_call>` payloads (`find_matching_colleges`, `get_specific_college_cutoff`) through an OpenAI-compatible Cloudflare Worker with automatic failover. If offline data is missing, it refuses safely instead of inventing ranks—and supports 9 Indian languages cleanly."
+  > "SeatSathi keeps our verified KCET and COMEDK cutoff dataset (38,151 allotment records across collegeData.json and comedkData.json) client-side for instant filtering and emits structured `<tool_call>` payloads (`find_matching_colleges`, `get_specific_college_cutoff`) through an OpenAI-compatible Cloudflare Worker with automatic failover. If offline data is missing, it refuses safely instead of inventing ranks—and supports 9 Indian languages cleanly."
 
 ### `[1:30 – 1:55]` Empirical Kaggle Proof & Open Weights (`25s`)
 - **On Screen:** Hugging Face tabs (`shreeyadav06/IndicCounsel-Gemma4-31B-LoRA`, `shreeyadav06/IndicCounsel-Data`) + Kaggle `GPU T4 x2` `IndicCounsel-Bench-250` output logs.
 - **Voiceover:**
-  > "All 7 datasets, our 250-item held-out benchmark, and our runnable 4-bit LoRA weights are open-source on Hugging Face and reproducible on free Kaggle dual-T4 GPUs—scoring 10/10 on bylaws, multilingual consistency, and rank math against a 0/25 offline base baseline. Check the links below to try SeatSathi or run the benchmark yourself."
+  > "All 7 datasets, our 250-item held-out benchmark, and our runnable 4-bit LoRA weights are open-source on Hugging Face and reproducible on free Kaggle dual-T4 GPUs—scoring 30/40 (75.0%) in preliminary non-RAG tests (10/10 on bylaws, multilingual consistency, and rank math) against a 0/25 closed-book base baseline. Check the links below to try SeatSathi or run the strict tool-schema and RAG benchmarks yourself."
 
 ---
 

@@ -17,20 +17,45 @@ SEATSATHI_COUNSEL_SYS = (
     "Respond in the user's language while preserving official counseling terms verbatim."
 )
 
+_LINTER_CACHE = None
+
+
+def _get_optional_linter():
+    """Lazily load BlueprintPolicyLinter when running inside the repo."""
+    global _LINTER_CACHE
+    if _LINTER_CACHE is False:
+        return None
+    if _LINTER_CACHE is not None:
+        return _LINTER_CACHE
+    try:
+        import sys
+        repo_root = str(Path(__file__).resolve().parent.parent)
+        if repo_root not in sys.path:
+            sys.path.insert(0, repo_root)
+        from blueprint.policy_linter import BlueprintPolicyLinter
+        _LINTER_CACHE = BlueprintPolicyLinter()
+    except ImportError:
+        _LINTER_CACHE = False
+        return None
+    return _LINTER_CACHE
+
+
 SEATSATHI_TOOL_SYS = (
     "You are SeatSathi, an Indian college admissions AI. When a user asks for college matching, cutoffs, "
     "recommendations, college info, or PDF extraction, respond ONLY with a JSON tool call wrapped in "
     "<tool_call>{\"name\": \"<tool>\", \"arguments\": {...}}</tool_call>.\n"
-    "Available tools: find_matching_colleges(rank, category, course, location, examType, comedkRank), "
-    "get_specific_college_cutoff(collegeCode, branch, category, year, round), "
-    "get_college_recommendations(rank, category, course, examType), "
-    "get_college_info(collegeCode), extract_pdf_data(filePath).\n"
+    "Available tools:\n"
+    "- find_matching_colleges(rank, comedkRank, category, course, location, examType)\n"
+    "- get_college_recommendations(rank, comedkRank, category, course, location, examType)\n"
+    "- get_specific_college_cutoff(collegeName, category, course, examType)\n"
+    "- get_college_info(collegeName)\n"
+    "- extract_pdf_data(fileName)\n"
     "KEA Rules: Choice 1 = Freeze & Pay; Choice 2 = Hold & Upgrade; Choice 3 = Reject & Upgrade (does NOT hold seat); Choice 4 = Exit."
 )
 
 
 def load_cutoff_index(rag_path: str | None) -> dict[tuple[str, str], list[dict]]:
-    """Load canonical_cutoffs.json indexed by (college_code, category) for grounded RAG lookup."""
+    """Load cutoff JSON (canonical_cutoffs or rag_cutoffs_kcet_comedk) indexed by (college_code, category)."""
     if not rag_path or not os.path.exists(rag_path):
         return {}
     with open(rag_path, "r", encoding="utf-8") as f:
@@ -39,29 +64,39 @@ def load_cutoff_index(rag_path: str | None) -> dict[tuple[str, str], list[dict]]
     for rec in records:
         code = str(rec.get("college_code", "")).upper().strip()
         cat = str(rec.get("category", "")).upper().strip()
-        if code:
+        if code and cat:
             index.setdefault((code, cat), []).append(rec)
-            index.setdefault((code, ""), []).append(rec)
     return index
 
 
 def lookup_cutoff_context(item: dict, cutoffs_idx: dict[tuple[str, str], list[dict]], max_rows: int = 8) -> str:
-    """Return formatted verified cutoff rows matching item eval_spec for RAG grounding."""
+    """Return exact-year, exact-round, exact-category verified cutoff rows prioritized by branch match."""
     if not cutoffs_idx:
         return ""
     spec = item.get("eval_spec", {})
     code = str(spec.get("college_code", "")).upper().strip()
     cat = str(spec.get("student_category", "")).upper().strip()
-    rows = cutoffs_idx.get((code, cat)) or cutoffs_idx.get((code, "")) or []
+    rows = cutoffs_idx.get((code, cat), [])
     year = str(spec.get("official_year", "")).strip()
     rnd = str(spec.get("official_round", "")).upper().strip()
-    if year or rnd:
-        filtered = [r for r in rows if (not year or str(r.get("year")) == year) and (not rnd or str(r.get("round", "")).upper() == rnd)]
-        rows = filtered or rows
+    if year:
+        rows = [r for r in rows if str(r.get("year", "")).strip() == year]
+    if rnd:
+        rows = [r for r in rows if str(r.get("round", "")).upper().strip() == rnd]
     if not rows:
         return ""
+    prompt_low = item.get("prompt", "").lower()
+    rows = sorted(
+        rows,
+        key=lambda r: (
+            str(r.get("branch_name", "")).lower() in prompt_low
+            or (bool(r.get("branch_code")) and str(r.get("branch_code", "")).lower() in prompt_low)
+        ),
+        reverse=True,
+    )
     lines = [
-        f"{r.get('exam')} | {r.get('college_code')} {r.get('college_name')} | {r.get('branch_code')} | "
+        f"{r.get('exam')} | {r.get('college_code')} {r.get('college_name')} | "
+        f"{r.get('branch_name') or r.get('branch_code')} | "
         f"{r.get('category')} | {r.get('year')} {r.get('round')} -> cutoff_rank={r.get('cutoff_rank')}"
         for r in rows[:max_rows]
     ]
@@ -83,10 +118,18 @@ def format_messages(item: dict, cutoffs_idx: dict[tuple[str, str], list[dict]] |
     ]
 
 
-def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = None, skip_rag: bool = True) -> list[dict]:
+def load_bench(
+    repo_id: str,
+    local_path: str | None = None,
+    limit: int | None = None,
+    skip_rag: bool = True,
+    category: str | None = None,
+) -> list[dict]:
     """Load IndicCounsel-Bench-250 from local file or Hugging Face dataset repo."""
     if local_path and os.path.exists(local_path):
         path = local_path
+    elif os.path.exists("benchmarks/indic_counsel_bench_250.jsonl"):
+        path = "benchmarks/indic_counsel_bench_250.jsonl"
     else:
         from huggingface_hub import hf_hub_download
 
@@ -98,7 +141,9 @@ def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = 
         )
     with open(path, "r", encoding="utf-8") as f:
         items = [json.loads(l) for l in f if l.strip()]
-    if skip_rag:
+    if category:
+        items = [x for x in items if x.get("category") == category]
+    elif skip_rag:
         items = [x for x in items if x.get("category") != "exact_cutoff_lookup"]
     if limit and limit < len(items):
         buckets: dict[str, list[dict]] = {}
@@ -119,8 +164,14 @@ def load_bench(repo_id: str, local_path: str | None = None, limit: int | None = 
 
 
 def quick_score(item: dict, response: str) -> tuple[bool, list[str]]:
-    """Standalone scorer matching scripts/eval_indic_bench.py strict checks."""
+    """Standalone scorer matching scripts/eval_indic_bench.py strict checks and Blueprint linter."""
     reasons = []
+    linter = _get_optional_linter()
+    if linter is not None:
+        audit = linter.audit_record({"instruction": item.get("prompt", ""), "response": response, "metadata": {}})
+        if not audit["passed"]:
+            reasons.extend([v["policy"] for v in audit["violations"]])
+
     cat = item["category"]
     spec = item["eval_spec"]
     low = response.lower()
@@ -155,10 +206,13 @@ def quick_score(item: dict, response: str) -> tuple[bool, list[str]]:
                 call = json.loads(m.group(1))
                 if call.get("name") != spec["expected_tool"]:
                     reasons.append(f"wrong_tool:{call.get('name')}")
-                args = call.get("arguments", {})
-                for k, v in spec.get("expected_args_subset", {}).items():
-                    if args.get(k) != v:
-                        reasons.append(f"arg_mismatch:{k}")
+                args = call.get("arguments")
+                if not isinstance(args, dict):
+                    reasons.append("invalid_tool_args_type")
+                else:
+                    for k, v in spec.get("expected_args_subset", {}).items():
+                        if args.get(k) != v:
+                            reasons.append(f"arg_mismatch:{k}")
             except json.JSONDecodeError:
                 reasons.append("invalid_tool_json")
     elif cat == "quant_merit_prediction":
@@ -181,8 +235,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--base-model", default="google/gemma-4-31B-it")
     p.add_argument("--adapter", default="shreeyadav06/IndicCounsel-Gemma4-31B-LoRA")
     p.add_argument("--dataset-repo", default="shreeyadav06/IndicCounsel-Data")
+    p.add_argument("--local-bench", default="benchmarks/indic_counsel_bench_250.jsonl")
     p.add_argument("--base-only", action="store_true", help="Evaluate base model without loading LoRA adapter.")
-    p.add_argument("--rag-cutoffs", default=None, help="Optional path to canonical_cutoffs.json for RAG context.")
+    p.add_argument("--rag-cutoffs", default=None, help="Optional path to rag_cutoffs_kcet_comedk.json or canonical_cutoffs.json.")
+    p.add_argument("--category", default=None, help="Filter evaluation to one specific category (e.g. exact_cutoff_lookup).")
     p.add_argument("--limit", type=int, default=40, help="Balanced sample across non-RAG categories.")
     p.add_argument("--include-rag", action="store_true", help="Include exact_cutoff_lookup items.")
     p.add_argument("--out", default="/kaggle/working/indic_bench_lora_preds.jsonl")
@@ -193,6 +249,16 @@ def main():
     args = parse_args()
 
     import importlib
+
+    try:
+        iu = importlib.import_module("transformers.utils.import_utils")
+        qb = importlib.import_module("transformers.quantizers.quantizer_bnb_4bit")
+        importlib.import_module("bitsandbytes")
+        iu._bitsandbytes_available = True
+        iu.is_bitsandbytes_available = lambda: True
+        qb.is_bitsandbytes_available = lambda: True
+    except Exception:
+        pass
 
     torch = importlib.import_module("torch")
     peft_mod = importlib.import_module("peft")
@@ -230,7 +296,13 @@ def main():
     model.eval()
 
     cutoffs_idx = load_cutoff_index(args.rag_cutoffs)
-    items = load_bench(args.dataset_repo, limit=args.limit, skip_rag=not args.include_rag)
+    items = load_bench(
+        args.dataset_repo,
+        local_path=args.local_bench,
+        limit=args.limit,
+        skip_rag=not args.include_rag,
+        category=args.category,
+    )
     passed = 0
     by_cat: dict[str, list[bool]] = {}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

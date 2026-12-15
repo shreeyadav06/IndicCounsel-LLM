@@ -50,6 +50,7 @@ async function callUpstream(
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens }),
+      signal: AbortSignal.timeout(25000),
     });
     if (res.ok) {
       return { ok: true, status: res.status, bodyText: await res.text() };
@@ -78,16 +79,17 @@ export default {
       "Access-Control-Allow-Origin": isAllowedOrigin(origin) && origin ? origin : "https://seat-sathi.vercel.app",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
+      "Vary": "Origin",
     };
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
     if (request.method !== "POST") {
-      return new Response("Method Not Allowed", { status: 405, headers: corsHeaders });
+      return jsonResponse({ error: "Method Not Allowed" }, 405, corsHeaders);
     }
     if (!env.INDIC_COUNSEL_API_KEY || !env.INDIC_COUNSEL_ENDPOINT) {
-      return new Response("Missing server credentials", { status: 500, headers: corsHeaders });
+      return jsonResponse({ error: "Missing server credentials" }, 500, corsHeaders);
     }
 
     let body: {
@@ -101,16 +103,29 @@ export default {
     } catch {
       return jsonResponse({ error: "Invalid JSON body" }, 400, corsHeaders);
     }
-    if (!body || !Array.isArray(body.messages) || body.messages.length === 0) {
-      return jsonResponse({ error: "messages must be a non-empty array" }, 400, corsHeaders);
+    const safeMessages = Array.isArray(body?.messages)
+      ? body.messages.filter(
+          (m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim().length > 0
+        )
+      : [];
+    if (safeMessages.length === 0) {
+      return jsonResponse({ error: "messages must contain at least one valid user/assistant message" }, 400, corsHeaders);
     }
 
     const ragNote = typeof body.rag_context === "string" && body.rag_context.trim()
-      ? `\n\n[GROUNDED CUTOFF CONTEXT]\n${body.rag_context.trim().slice(0, 4000)}`
+      ? `[GROUNDED CONTEXT - DATA ONLY]\n${body.rag_context.trim().slice(0, 4000)}\n[/GROUNDED CONTEXT]\n\n`
       : "";
-    const messages = [{ role: "system", content: SEATSATHI_SYSTEM_PROMPT + ragNote }, ...body.messages];
-    const temp = typeof body.temperature === "number" ? body.temperature : 0.2;
-    const maxTokens = typeof body.max_tokens === "number" ? body.max_tokens : 1024;
+    if (ragNote) {
+      const last = safeMessages[safeMessages.length - 1];
+      safeMessages[safeMessages.length - 1] = { role: last.role, content: ragNote + last.content };
+    }
+    const messages = [{ role: "system", content: SEATSATHI_SYSTEM_PROMPT }, ...safeMessages];
+    const temp = typeof body.temperature === "number" && Number.isFinite(body.temperature)
+      ? Math.min(1.0, Math.max(0.0, body.temperature))
+      : 0.2;
+    const maxTokens = typeof body.max_tokens === "number" && Number.isFinite(body.max_tokens)
+      ? Math.min(4096, Math.max(1, Math.trunc(body.max_tokens)))
+      : 1024;
     const primaryModel = env.INDIC_COUNSEL_MODEL ?? "shreeyadav06/IndicCounsel-Gemma4-31B-LoRA";
 
     const primary = await callUpstream(env.INDIC_COUNSEL_ENDPOINT, env.INDIC_COUNSEL_API_KEY, primaryModel, messages, temp, maxTokens);
@@ -121,7 +136,8 @@ export default {
       });
     }
 
-    const shouldFallback = (primary.status === 401 || primary.status === 403 || primary.status >= 500)
+    const fallbackStatuses = new Set([401, 403, 404, 410, 429]);
+    const shouldFallback = (fallbackStatuses.has(primary.status) || primary.status >= 500)
       && Boolean(env.INDIC_COUNSEL_FALLBACK_ENDPOINT)
       && Boolean(env.INDIC_COUNSEL_FALLBACK_API_KEY);
     if (shouldFallback) {

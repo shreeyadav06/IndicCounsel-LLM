@@ -162,7 +162,7 @@ def main():
     p = argparse.ArgumentParser(description="Publish IndicCounsel datasets, benchmark, and models to HF & Kaggle.")
     p.add_argument("--hf-dataset-repo", default="shreeyadav06/IndicCounsel-Data")
     p.add_argument("--hf-model-repo", default="shreeyadav06/IndicCounsel-Gemma4-31B-SFT")
-    p.add_argument("--card-path", default="docs/MODEL_AND_DATASET_CARDS.md")
+    p.add_argument("--card-path", default=None)
     p.add_argument("--kaggle-slug", default="shreeyadav06/indiccounsel-data")
     p.add_argument("--run-id", default="d7264e8f-99f2-4b6c-a3ac-d467e488cce2")
     p.add_argument("--push-hf-datasets", action="store_true")
@@ -182,7 +182,10 @@ def main():
     if args.push_hf_datasets:
         push_hf_datasets(args.hf_dataset_repo)
     if args.push_model_card:
-        push_hf_model_card(args.hf_model_repo, args.card_path)
+        resolved_card = args.card_path or (
+            "docs/HF_SFT_NOTICE_CARD.md" if args.hf_model_repo.endswith("-SFT") else "docs/MODEL_AND_DATASET_CARDS.md"
+        )
+        push_hf_model_card(args.hf_model_repo, resolved_card)
     if args.sync_all_cards:
         sync_all_hf_cards(args.hf_dataset_repo)
     if args.stream_model_to_hf:

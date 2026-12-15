@@ -21,7 +21,9 @@
 | **Batch 7 — Dec 04 Night (22:33 IST)** | **700** | `AutoScientist` (`1x H100`) on old augmented dataset (`400 Domain + 300 Diversity + 0 GPU`) |
 | **Batch 8 — Dec 04 Night (22:59 IST)** | **900** | `AutoScientist` (`Qwen3.6 35B A3B`, `2x H100`) on `v2_jee_josaa_master_500.jsonl` (`400+500+0` GPU) |
 | **Batch 9 — Dec 05 Morning (11:15 IST)** | **900** | `AutoScientist` (`Qwen/Qwen3.6-27B`, full SFT) on `v2_neet_comedk_master_500.jsonl` (`400+500+0` GPU) |
-| **Reserved Week 3 + Finale Buffer** | **6,149.994** | Ready for `ab1db46c` 2-stage DPO Alignment, `2ab300b6` STEM SFT, & Dec 12 finale |
+| **Live Snapshot (Dec 13, 2026 — 16:40 IST)** | — | — |
+| **Adaption Billing Meter (`Dec 1–13`)** | **$16,437.01** | Verified (`media_1797160239796_af4dd58a.jpg`): `$6,248.01` settled since Week 2 (`$10,189.00`) |
+| **Account Balance Before Dec 13 Lockout** | **4,649.994** | Verified (`media_1797160239796_af4dd58a.jpg`) prior to accidental Dec 13 account flag |
 
 ---
 
@@ -124,5 +126,9 @@
 | Dec 10, 22:24 | `datasets.invent` (`2ab300b6`, `indic_counsel_invent_stem_5000`, `5,000` STEM + Higher Ed rows) | — | **500** | **1,669.994** | `media_1796922269396_844cb7a8.png` + `$13,442.01` meter |
 | Dec 10, 22:37 | `AutoScientist` (`5526dc8c`, `google/gemma-4-31B-it`, `15K+12K`, `5` iters) on `0dfff4fc` (`score 8.45`) | — | **270** | **1,399.994** | `media_1796922544575_f9825da5.png` + SDK `5526dc8c` |
 | Dec 10, 23:38 | Friend referral signups (`+4,750`) + meter settled **`$14,172.01`** (`+$730.00`) | **+4,750** | — | **6,149.994** | `media_1796926111364_7579b22e.jpg` |
+| Dec 10, 23:41 | `datasets.invent` (`e821d629`, `indic_counsel_invent_apex_5000`, `5,000` rows) | — | **500** | **5,649.994** | SDK `e821d629` (`succeeded`, `score 8.8`) |
+| Dec 10–11 | `AutoScientist` (`299932d1`, `39535445` `aug`, `62.57%`) + `datasets.adapt` (`53e8805f`, **Grade A `9.0`**, `33%` percentile) | — | **650** | **4,999.994** | `media_1796928397454_1ee08177.jpg` (`5,499.994` -> `5,049.994`, `$15,587.01` meter) |
+| Dec 12, 17:15 | `b09b86e4` (`v5_apex_1500_sft` **`73.67%`**) & `5526dc8c` (`68.21%`) succeeded; launched `80964542` (`53e8805f` Grade A, `67.86%`), `70bb0e9c` (`8.9`), `e7f83ed0` (`7.0`) | — | **~400** | **4,649.994** | SDK (`media_1797160239796_af4dd58a.jpg`, `$16,437.01` meter) |
+| Dec 13, 15:08 | Launched `AutoScientist` `1c36fd42` (`google/gemma-4-31B-it`, `25K+15K`, `5` iters) on `70bb0e9c` | — | — | **4,649.994** | SDK `1c36fd42` (before Dec 13 `401`/`403` accidental account flag; escalated to `andrija@adaptionlabs.ai`) |
 
-> # TOTAL CREDITS USED — WEEK 3 (ENDS SATURDAY DEC 12, 6:00 PM IST): **`4,378.006 CREDITS` LAUNCHED** (`$14,172.01` SETTLED ON METER @ `23:38 IST`) | BALANCE: **`6,149.994 CREDITS`**
+> # TOTAL DEC 1–13 SETTLED USAGE: **`$16,437.01`** (`6,248.01` settled post-Week-2; Grade A `9.0` on `53e8805f`, `73.96%` `d7264e8f`, `73.67%` `b09b86e4`, `71.04%` `aa57627d` LoRA) | PRE-LOCK BALANCE: **`4,649.994 CREDITS`**
