@@ -119,6 +119,10 @@ data/forge/bench_*.jsonl
 # Video workspace intermediates & SDD execution ledger
 .superpowers/
 video/.reanimate/
+video/.hyperframes/
+video/.thumbnails/
+video/.transcode-cache/
+video/.waveform-cache/
 video/renders/
 video_kaggle_bundle.zip
 

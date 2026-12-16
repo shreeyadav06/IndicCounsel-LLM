@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
@@ -39,45 +40,49 @@ def capture_seatsathi_video(out_mp4: Path) -> Path:
                 record_video_dir=str(tmp_dir),
                 record_video_size={"width": 1280, "height": 720},
             )
+            t0 = time.monotonic()
             page = context.new_page()
-            page.goto(SEATSATHI_URL, wait_until="networkidle", timeout=45_000)
-            page.wait_for_timeout(2000)
+            page.goto(SEATSATHI_URL, wait_until="domcontentloaded", timeout=45_000)
+            page.locator("h1").first.wait_for(state="visible", timeout=30_000)
+            page.wait_for_timeout(1200)
+            trim_start = max(0.0, time.monotonic() - t0 - 0.3)
 
-            # Hover hero CTA / flip cards on LandingPage
+            # Hover flip cards on LandingPage
             cards = page.locator("div[class*='cursor-pointer'], button, a")
             for idx in range(min(4, cards.count())):
                 try:
                     cards.nth(idx).hover(timeout=800)
-                    page.wait_for_timeout(450)
+                    page.wait_for_timeout(500)
                 except Exception:
                     pass
 
-            _smooth_scroll(page, 620, steps=14, delay_ms=110)
+            _smooth_scroll(page, 620, steps=16, delay_ms=110)
             page.wait_for_timeout(2200)
-            _smooth_scroll(page, 1180, steps=12, delay_ms=110)
+            _smooth_scroll(page, 1180, steps=14, delay_ms=110)
             page.wait_for_timeout(2000)
-            _smooth_scroll(page, 0, steps=10, delay_ms=80)
-            page.wait_for_timeout(1200)
+            _smooth_scroll(page, 0, steps=12, delay_ms=90)
+            page.wait_for_timeout(1000)
 
-            # Visit public /rank-predictor route and exercise sample rank input
-            page.goto(f"{SEATSATHI_URL.rstrip('/')}/rank-predictor", wait_until="networkidle", timeout=45_000)
-            page.wait_for_timeout(2000)
-
-            rank_input = page.locator("input[type='number'], input[placeholder*='rank' i], input").first
+            # Navigate SPA cleanly via button click to /rank-predictor (avoids white cold-load flash)
             try:
-                if rank_input.count() > 0:
-                    rank_input.click(timeout=2000)
-                    rank_input.fill("12500", timeout=2000)
-                    page.wait_for_timeout(900)
-                    submit_btn = page.locator("button:has-text('Predict'), button:has-text('Find'), button[type='submit']").first
-                    if submit_btn.count() > 0:
-                        submit_btn.click(timeout=2000)
-                        page.wait_for_timeout(2500)
+                rp_btn = page.locator("a:has-text('Rank Predictor'), button:has-text('Rank Predictor')").first
+                if rp_btn.count() > 0:
+                    rp_btn.click(timeout=3000)
+                    page.wait_for_timeout(1800)
+                    rank_input = page.locator("input[type='number'], input[placeholder*='rank' i], input").first
+                    if rank_input.count() > 0:
+                        rank_input.click(timeout=2000)
+                        rank_input.fill("12500", timeout=2000)
+                        page.wait_for_timeout(900)
+                        submit_btn = page.locator("button:has-text('Predict'), button:has-text('Find'), button[type='submit']").first
+                        if submit_btn.count() > 0:
+                            submit_btn.click(timeout=2000)
+                            page.wait_for_timeout(2500)
             except Exception:
                 pass
 
-            _smooth_scroll(page, 450, steps=12, delay_ms=120)
-            page.wait_for_timeout(3000)
+            _smooth_scroll(page, 420, steps=12, delay_ms=120)
+            page.wait_for_timeout(4000)
 
             video = page.video
             context.close()
@@ -85,15 +90,17 @@ def capture_seatsathi_video(out_mp4: Path) -> Path:
             raw_webm = Path(video.path()) if video else next(tmp_dir.glob("*.webm"))
 
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
-        # Re-encode to CFR 30fps silent H.264 yuv420p, pad/trim smoothly to >= 22s so Track 3 never runs short
+        # Trim initial page hydration delay and re-encode CFR 30fps silent H.264 yuv420p >= 22s
         subprocess.run(
             [
                 "ffmpeg",
                 "-y",
+                "-ss",
+                f"{trim_start:.2f}",
                 "-i",
                 str(raw_webm),
                 "-vf",
-                "fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#0B0F17,tpad=stop_mode=clone:stop_duration=10",
+                "fps=30,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=#0B0F17,tpad=stop_mode=clone:stop_duration=15",
                 "-t",
                 "22",
                 "-c:v",
@@ -149,6 +156,14 @@ def capture_all(out_dir: Path | None = None) -> list[Path]:
 
 
 if __name__ == "__main__":
-    results = capture_all()
-    for p in results:
-        print(f"Captured: {p} ({p.stat().st_size // 1024} KB)")
+    import sys
+
+    if "--video-only" in sys.argv:
+        repo_root = Path(__file__).resolve().parents[2]
+        out_mp4 = repo_root / "video" / "assets" / "captures" / "seatsathi_live.mp4"
+        capture_seatsathi_video(out_mp4)
+        print(f"Captured video-only: {out_mp4} ({out_mp4.stat().st_size // 1024} KB)")
+    else:
+        results = capture_all()
+        for p in results:
+            print(f"Captured: {p} ({p.stat().st_size // 1024} KB)")
