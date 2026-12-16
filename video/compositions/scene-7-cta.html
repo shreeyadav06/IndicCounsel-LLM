@@ -1,0 +1,222 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-id="scene-7-cta"
+  data-width="1920"
+  data-height="1080"
+  data-duration="7"
+  data-composition-variables='[{"id":"duration","type":"number","label":"Duration (s)","default":7},{"id":"mode","type":"text","label":"Mode","default":"full"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Scene 7 — Counter Wall &amp; Live CTA Lockup</title>
+    <link rel="stylesheet" href="../assets/theme.css" />
+    <script src="../assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          overflow: hidden;
+          background: var(--slate);
+          color: var(--on-dark);
+          font-family: var(--sans);
+        }
+        .s7-safe {
+          width: 100%;
+          height: 100%;
+          padding: 108px 192px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .s7-counters {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+        }
+        .s7-stat {
+          background: var(--slate-elev);
+          border: 2px solid rgba(248, 250, 252, 0.16);
+          border-radius: 8px;
+          padding: 18px 22px;
+        }
+        .s7-stat-n {
+          font-family: var(--mono);
+          font-size: 46px;
+          font-weight: 700;
+          color: var(--emerald-bright);
+          font-variant-numeric: tabular-nums;
+        }
+        .s7-stat-l {
+          font-family: var(--mono);
+          font-size: 22px;
+          color: var(--on-dark-muted);
+          margin-top: 6px;
+        }
+        .s7-stage {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 36px;
+          align-items: center;
+          flex: 1;
+          margin: 20px 0;
+        }
+        .s7-cta-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+        .s7-h1 {
+          font-family: var(--serif);
+          font-size: 82px;
+          font-weight: 700;
+          line-height: 0.98;
+          color: var(--on-dark);
+        }
+        .s7-accent {
+          color: var(--emerald-bright);
+        }
+        .s7-links {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 8px;
+        }
+        .s7-url-pill {
+          background: var(--slate-elev);
+          border: 2px solid var(--emerald-bright);
+          border-radius: 8px;
+          padding: 14px 20px;
+          font-family: var(--mono);
+          font-size: 24px;
+          font-weight: 700;
+          color: var(--on-dark);
+        }
+        .s7-url-pill.secondary {
+          border-color: rgba(248, 250, 252, 0.25);
+          color: #cbd5e1;
+          font-weight: 500;
+        }
+        .s7-devices {
+          position: relative;
+          height: 440px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .s7-macbook {
+          width: 640px;
+          background: #171f2e;
+          border: 3px solid rgba(248, 250, 252, 0.3);
+          border-radius: 16px;
+          padding: 16px 16px 26px 16px;
+          box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+        }
+        .s7-macbook img {
+          width: 100%;
+          height: 360px;
+          object-fit: cover;
+          border-radius: 8px;
+          display: block;
+        }
+        .s7-iphone {
+          position: absolute;
+          right: -12px;
+          bottom: 4px;
+          width: 228px;
+          background: #06090e;
+          border: 4px solid rgba(16, 185, 129, 0.85);
+          border-radius: 26px;
+          padding: 12px;
+          box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+        }
+        .s7-iphone img {
+          width: 100%;
+          height: 310px;
+          object-fit: cover;
+          border-radius: 16px;
+          display: block;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-7-cta" data-width="1920" data-height="1080" data-duration="7">
+        <div class="s7-safe">
+          <div class="s7-counters" id="s7-wall">
+            <div class="s7-stat" id="s7-st1">
+              <div class="s7-stat-n">37</div>
+              <div class="s7-stat-l">OFFICIAL PDFS</div>
+            </div>
+            <div class="s7-stat" id="s7-st2">
+              <div class="s7-stat-n">38,151</div>
+              <div class="s7-stat-l">VERIFIED CUTOFFS</div>
+            </div>
+            <div class="s7-stat" id="s7-st3">
+              <div class="s7-stat-n">9</div>
+              <div class="s7-stat-l">INDIC LANGUAGES</div>
+            </div>
+            <div class="s7-stat" id="s7-st4">
+              <div class="s7-stat-n">100%</div>
+              <div class="s7-stat-l">OPEN APACHE 2.0</div>
+            </div>
+          </div>
+
+          <div class="s7-stage">
+            <div class="s7-cta-copy" id="s7-copy">
+              <h1 class="s7-h1">
+                IndicCounsel-LLM <span class="s7-accent">&times; SeatSathi</span>
+              </h1>
+              <div class="s7-links">
+                <div class="s7-url-pill">LIVE APP: seat-sathi.vercel.app</div>
+                <div class="s7-url-pill secondary">HF WEIGHTS: shreeyadav06/IndicCounsel-Gemma4-31B-LoRA</div>
+                <div class="s7-url-pill secondary">CODE: github.com/shreeyadav06/IndicCounsel-LLM</div>
+              </div>
+            </div>
+
+            <div class="s7-devices">
+              <div class="s7-macbook" id="s7-mac">
+                <img src="../assets/media/SeatSathi_Landing_Page.png" alt="SeatSathi Desktop App" />
+              </div>
+              <div class="s7-iphone" id="s7-phone">
+                <img src="../assets/media/tc6_voice_session.png" alt="SeatSathi Live Voice Agent" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const vars = (window.__hyperframes && window.__hyperframes.getVariables)
+            ? window.__hyperframes.getVariables()
+            : { duration: 7, mode: "full" };
+          const dur = Number(vars.duration) || 7;
+          const isBrag = String(vars.mode || "full") === "brag";
+
+          document.fonts.ready.then(() => {
+            const tl = gsap.timeline({ paused: true });
+            const root = document.getElementById("root");
+            if (root) root.setAttribute("data-duration", String(dur));
+
+            const fast = isBrag ? 0.35 : 0.5;
+            tl.fromTo("#s7-st1", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: fast, ease: "power3.out" }, 0);
+            tl.fromTo("#s7-st2", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: fast, ease: "power3.out" }, 0.12);
+            tl.fromTo("#s7-st3", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: fast, ease: "power3.out" }, 0.24);
+            tl.fromTo("#s7-st4", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: fast, ease: "power3.out" }, 0.36);
+
+            tl.fromTo("#s7-copy", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+            tl.fromTo("#s7-mac", { opacity: 0, y: 36, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.4);
+            tl.fromTo("#s7-phone", { opacity: 0, y: 48, x: 24 }, { opacity: 1, y: 0, x: 0, duration: 0.7, ease: "power3.out" }, 0.75);
+
+            tl.fromTo("#s7-phone", { opacity: 1 }, { opacity: 1, duration: 0.02 }, Math.max(0.5, dur - 0.03));
+            window.__timelines["scene-7-cta"] = tl;
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>

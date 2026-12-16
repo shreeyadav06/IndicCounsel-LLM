@@ -1,0 +1,197 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-id="scene-6-openhub"
+  data-width="1920"
+  data-height="1080"
+  data-duration="12"
+  data-composition-variables='[{"id":"duration","type":"number","label":"Duration (s)","default":12},{"id":"mode","type":"text","label":"Mode","default":"full"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Scene 6 — Open Weights, Datasets &amp; Kaggle</title>
+    <link rel="stylesheet" href="../assets/theme.css" />
+    <script src="../assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          overflow: hidden;
+          background: var(--paper);
+          color: var(--ink);
+          font-family: var(--sans);
+        }
+        .s6-safe {
+          width: 100%;
+          height: 100%;
+          padding: 108px 192px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .s6-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          border-bottom: 3px solid var(--ink);
+          padding-bottom: 18px;
+        }
+        .s6-kicker {
+          font-family: var(--mono);
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--cobalt);
+          margin-bottom: 8px;
+          display: block;
+        }
+        .s6-h1 {
+          font-family: var(--serif);
+          font-size: 70px;
+          font-weight: 700;
+          line-height: 1.02;
+        }
+        .s6-license {
+          background: var(--emerald);
+          color: #ffffff;
+          font-family: var(--mono);
+          font-size: 25px;
+          font-weight: 700;
+          padding: 12px 24px;
+        }
+        .s6-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 28px;
+          margin-top: 28px;
+          flex: 1;
+          align-items: stretch;
+        }
+        .s6-card {
+          background: #ffffff;
+          border: 2px solid var(--ink);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          box-shadow: 0 16px 36px rgba(20, 20, 19, 0.08);
+          overflow: hidden;
+        }
+        .s6-card-hdr {
+          padding: 18px 22px;
+          background: var(--slate);
+          color: var(--on-dark);
+          border-bottom: 2px solid var(--ink);
+        }
+        .s6-plat {
+          font-family: var(--mono);
+          font-size: 24px;
+          font-weight: 700;
+          color: var(--emerald-bright);
+        }
+        .s6-sub {
+          font-family: var(--sans);
+          font-size: 24px;
+          font-weight: 600;
+          margin-top: 4px;
+          color: var(--on-dark);
+        }
+        .s6-img-wrap {
+          flex: 1;
+          overflow: hidden;
+          background: #f8fafc;
+        }
+        .s6-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center;
+          display: block;
+        }
+        .s6-foot {
+          padding: 16px 22px;
+          background: var(--paper-warm);
+          border-top: 2px solid var(--ink);
+          font-family: var(--mono);
+          font-size: 22px;
+          font-weight: 700;
+          color: var(--ink);
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-6-openhub" data-width="1920" data-height="1080" data-duration="12">
+        <div class="s6-safe">
+          <div class="s6-head" id="s6-head">
+            <div>
+              <span class="s6-kicker">OPEN WEIGHTS · PUBLIC DATASETS · REPRODUCIBLE EVAL</span>
+              <h1 class="s6-h1">Open-Source Across Every Platform</h1>
+            </div>
+            <div class="s6-license" id="s6-lic">APACHE 2.0 LICENSE</div>
+          </div>
+
+          <div class="s6-grid">
+            <div class="s6-card" id="s6-c1">
+              <div class="s6-card-hdr">
+                <div class="s6-plat">HUGGING FACE HUB</div>
+                <div class="s6-sub">Gemma4-31B-LoRA + 7 Datasets</div>
+              </div>
+              <div class="s6-img-wrap">
+                <img class="s6-img" src="../assets/captures/hf_lora.png" alt="Hugging Face LoRA Repo" />
+              </div>
+              <div class="s6-foot">4-bit Safetensors · 83 Downloads</div>
+            </div>
+
+            <div class="s6-card" id="s6-c2">
+              <div class="s6-card-hdr">
+                <div class="s6-plat">KAGGLE T4 x2 BENCH</div>
+                <div class="s6-sub">250-Item Held-Out Suite</div>
+              </div>
+              <div class="s6-img-wrap">
+                <img class="s6-img" src="../assets/captures/kaggle_dataset.png" alt="Kaggle IndicCounsel Dataset" />
+              </div>
+              <div class="s6-foot">Usability 8.75 · Zero-Cost GPU Repro</div>
+            </div>
+
+            <div class="s6-card" id="s6-c3">
+              <div class="s6-card-hdr">
+                <div class="s6-plat">GITHUB REPOSITORY</div>
+                <div class="s6-sub">shreeyadav06/IndicCounsel-LLM</div>
+              </div>
+              <div class="s6-img-wrap">
+                <img class="s6-img" src="../assets/captures/github_repo.png" alt="GitHub Repository" />
+              </div>
+              <div class="s6-foot">92+ Commits · Forge + Tests + Worker</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const vars = (window.__hyperframes && window.__hyperframes.getVariables)
+            ? window.__hyperframes.getVariables()
+            : { duration: 12 };
+          const dur = Number(vars.duration) || 12;
+
+          document.fonts.ready.then(() => {
+            const tl = gsap.timeline({ paused: true });
+            const root = document.getElementById("root");
+            if (root) root.setAttribute("data-duration", String(dur));
+
+            tl.fromTo("#s6-head", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+            tl.fromTo("#s6-c1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.35);
+            tl.fromTo("#s6-c2", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.65);
+            tl.fromTo("#s6-c3", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.95);
+            tl.fromTo("#s6-lic", { scale: 0.96 }, { scale: 1, duration: 0.4, ease: "power2.out" }, Math.max(2.0, dur - 0.5));
+
+            window.__timelines["scene-6-openhub"] = tl;
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>
