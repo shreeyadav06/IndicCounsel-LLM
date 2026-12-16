@@ -122,7 +122,23 @@ def main(repo_root: Path | None = None) -> dict[str, Path]:
     bgm_src = ss_root / "brag-output" / "composition" / "assets" / "music" / "happy-beats-business-moves-vol-10-by-ende-dot-app.mp3"
     bgm_dst = audio_dir / "bgm.mp3"
     subprocess.run(
-        ["ffmpeg", "-y", "-stream_loop", "2", "-i", str(bgm_src), "-t", "102", "-c:a", "libmp3lame", "-q:a", "2", str(bgm_dst)],
+        [
+            "ffmpeg",
+            "-y",
+            "-stream_loop",
+            "2",
+            "-i",
+            str(bgm_src),
+            "-t",
+            "102",
+            "-af",
+            "volume=-17dB",
+            "-c:a",
+            "libmp3lame",
+            "-q:a",
+            "2",
+            str(bgm_dst),
+        ],
         check=True,
         capture_output=True,
     )
