@@ -14,8 +14,8 @@ from typing import Any
 
 import edge_tts
 
-VOICE = "en-IN-PrabhatNeural"
-RATE = "+6%"
+VOICE = "en-IN-NeerjaExpressiveNeural"
+RATE = "+4%"
 
 SCRIPT_95S: list[tuple[str, str, float]] = [
     (

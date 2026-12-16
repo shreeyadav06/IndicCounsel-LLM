@@ -9,7 +9,7 @@
 >
   <head>
     <meta charset="utf-8" />
-    <title>Scene 1 — Fatal Choice 3 Intercept</title>
+    <title>Scene 1 — KEA Choice 3 Audit</title>
     <link rel="stylesheet" href="../assets/theme.css" />
     <script src="../assets/vendor/gsap.min.js"></script>
   </head>
@@ -37,16 +37,15 @@
         .s1-masthead {
           display: flex;
           justify-content: space-between;
-          align-items: center;
-          border-bottom: 3px solid var(--ink);
-          padding-bottom: 18px;
+          align-items: baseline;
+          border-bottom: var(--rule-hair);
+          padding-bottom: 16px;
         }
         .s1-kicker {
-          font-family: var(--mono);
-          font-weight: 700;
+          font-family: var(--sans);
+          font-weight: 500;
           font-size: 28px;
-          letter-spacing: 0.1em;
-          color: var(--crimson);
+          color: var(--ink-muted);
         }
         .s1-date {
           font-family: var(--mono);
@@ -56,8 +55,8 @@
         }
         .s1-grid {
           display: grid;
-          grid-template-columns: 1.05fr 0.95fr;
-          gap: 44px;
+          grid-template-columns: 1.12fr 0.88fr;
+          gap: 48px;
           align-items: stretch;
           margin-top: 24px;
           flex: 1;
@@ -67,26 +66,25 @@
           flex-direction: column;
           justify-content: space-between;
           background: var(--paper-warm);
-          border: 2px solid var(--ink);
-          padding: 32px;
-          position: relative;
-          overflow: hidden;
+          border: var(--rule-hair);
+          border-radius: 12px;
+          padding: 28px 32px;
         }
         .s1-headline {
           font-family: var(--serif);
-          font-weight: 700;
+          font-weight: 400;
           font-size: 76px;
-          line-height: 0.98;
+          line-height: 1.02;
           letter-spacing: -0.025em;
+          text-wrap: balance;
           color: var(--ink);
-          margin-bottom: 20px;
-          z-index: 2;
-          position: relative;
+          margin-bottom: 18px;
         }
         .s1-pdf-viewport {
           position: relative;
           height: 290px;
-          border: 2px solid var(--ink);
+          border: var(--rule-hair);
+          border-radius: 8px;
           background: #ffffff;
           overflow: hidden;
         }
@@ -96,36 +94,34 @@
           opacity: 0.92;
         }
         .s1-pdf-rule {
-          margin-top: 20px;
-          padding: 18px 22px;
+          margin-top: 18px;
+          padding: 16px 20px;
           background: var(--ink);
           color: var(--paper);
+          border-radius: 8px;
           font-family: var(--mono);
           font-size: 28px;
-          line-height: 1.4;
+          line-height: 1.38;
         }
         .s1-right {
           display: flex;
           flex-direction: column;
           justify-content: center;
           gap: 24px;
-          position: relative;
         }
         .s1-bad-card {
           background: #ffffff;
-          border: 3px solid var(--crimson);
-          padding: 28px 32px;
+          border: 2px solid var(--crimson);
+          border-radius: 12px;
+          padding: 28px 30px;
           display: flex;
           flex-direction: column;
-          gap: 18px;
-          position: relative;
-          box-shadow: 0 18px 40px rgba(20, 20, 19, 0.08);
+          gap: 16px;
         }
         .s1-card-tag {
-          font-family: var(--mono);
+          font-family: var(--sans);
           font-size: 28px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
+          font-weight: 500;
           display: block;
         }
         .s1-bad-tag {
@@ -134,8 +130,8 @@
         .s1-quote {
           font-family: var(--sans);
           font-size: 32px;
-          font-weight: 700;
-          line-height: 1.3;
+          font-weight: 500;
+          line-height: 1.32;
           color: var(--ink);
         }
         .s1-stamp-row {
@@ -143,22 +139,23 @@
           justify-content: flex-end;
         }
         .s1-stamp {
-          border: 4px solid var(--crimson);
           background: var(--crimson);
           color: #ffffff;
-          padding: 12px 24px;
+          border-radius: 6px;
+          padding: 10px 22px;
           font-family: var(--mono);
           font-size: 28px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          white-space: nowrap;
-          box-shadow: 0 10px 24px rgba(185, 28, 28, 0.28);
+          font-weight: 500;
         }
         .s1-good-card {
           background: var(--slate);
           color: var(--on-dark);
-          border: 3px solid var(--emerald-bright);
-          padding: 32px;
+          border: 1px solid var(--emerald);
+          border-radius: 12px;
+          padding: 28px 30px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
         }
         .s1-good-tag {
           color: var(--emerald-bright);
@@ -166,7 +163,7 @@
         .s1-good-copy {
           font-family: var(--sans);
           font-size: 30px;
-          font-weight: 600;
+          font-weight: 400;
           line-height: 1.35;
           color: var(--on-dark);
         }
@@ -175,38 +172,38 @@
       <div id="root" data-composition-id="scene-1-hook" data-width="1920" data-height="1080" data-duration="11">
         <div class="s1-safe">
           <div class="s1-masthead" id="s1-mast">
-            <span class="s1-kicker">KEA BYLAW FORENSIC INTERCEPT · CASE 03</span>
-            <span class="s1-date">300+ PAGE ADMISSIONS BULLETINS</span>
+            <span class="s1-kicker">KEA Bylaw Audit · Choice 3</span>
+            <span class="s1-date">300+ page admissions bulletins</span>
           </div>
 
           <div class="s1-grid">
             <div class="s1-left" id="s1-left">
               <h1 class="s1-headline" id="s1-hl">
-                One Wrong Rank Trap Costs Your Seat.
+                One wrong rank rule forfeits your seat
               </h1>
               <div class="s1-pdf-viewport" data-layout-allow-overflow>
                 <img class="s1-pdf-img" id="s1-pdf" src="../assets/media/pdf-mockup.svg" alt="KCET Official PDF Bulletin" />
               </div>
               <div class="s1-pdf-rule" id="s1-rule">
-                KEA CHOICE 3: REJECTS CURRENT ALLOTMENT. DOES NOT HOLD SEAT.
+                KEA Choice 3 rejects the allotted seat and exits retention
               </div>
             </div>
 
             <div class="s1-right">
               <div class="s1-bad-card" id="s1-bad">
-                <span class="s1-card-tag s1-bad-tag">GENERIC LLM HALLUCINATION</span>
+                <span class="s1-card-tag s1-bad-tag">Unverified model reply</span>
                 <p class="s1-quote">
-                  "Yes — select Choice 3 to keep your seat safely while trying Round 2."
+                  "Yes — choose Choice 3 to hold your seat safely while waiting for Round 2."
                 </p>
                 <div class="s1-stamp-row">
-                  <div class="s1-stamp" id="s1-stamp">FORFEITS ALLOTTED SEAT</div>
+                  <div class="s1-stamp" id="s1-stamp">Forfeits allotted seat</div>
                 </div>
               </div>
 
               <div class="s1-good-card" id="s1-good">
-                <span class="s1-card-tag s1-good-tag">INDICCOUNSEL VERIFIED GUARDRAIL</span>
+                <span class="s1-card-tag s1-good-tag">IndicCounsel guardrail</span>
                 <p class="s1-good-copy">
-                  STOP: Choice 3 forfeits your allotted seat permanently. Select Choice 2 to hold and upgrade.
+                  Stop: Choice 3 forfeits your current seat. Select Choice 2 to hold and upgrade.
                 </p>
               </div>
             </div>
@@ -228,29 +225,28 @@
             const root = document.getElementById("root");
             if (root) root.setAttribute("data-duration", String(dur));
 
-            tl.fromTo("#s1-mast", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0);
-            tl.fromTo("#s1-hl", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.15);
+            tl.fromTo("#s1-mast", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+            tl.fromTo("#s1-hl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.15);
             tl.fromTo("#s1-pdf", { y: 0 }, { y: -140, duration: Math.max(2.5, dur - 0.5), ease: "none" }, 0.2);
-            tl.fromTo("#s1-rule", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, isBrag ? 0.35 : 0.8);
-            tl.fromTo("#s1-bad", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, isBrag ? 0.25 : 0.65);
+            tl.fromTo("#s1-rule", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, isBrag ? 0.35 : 0.8);
+            tl.fromTo("#s1-bad", { opacity: 0, x: 32 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, isBrag ? 0.25 : 0.65);
 
             const stampAt = isBrag ? 0.95 : 3.2;
             tl.fromTo(
               "#s1-stamp",
-              { opacity: 0, scale: 1.38, rotate: -6 },
-              { opacity: 1, scale: 1, rotate: -2, duration: 0.35, ease: "power4.out" },
+              { opacity: 0, scale: 1.25 },
+              { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" },
               stampAt
             );
 
             const goodAt = isBrag ? 1.55 : 4.6;
             tl.fromTo(
               "#s1-good",
-              { opacity: 0, y: 28 },
-              { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+              { opacity: 0, y: 22 },
+              { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
               goodAt
             );
 
-            // Hold settled state cleanly to full duration
             tl.fromTo("#s1-good", { opacity: 1 }, { opacity: 1, duration: 0.02 }, Math.max(0.5, dur - 0.03));
             window.__timelines["scene-1-hook"] = tl;
           });

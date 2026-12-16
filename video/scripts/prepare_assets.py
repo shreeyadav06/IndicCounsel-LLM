@@ -132,7 +132,7 @@ def main(repo_root: Path | None = None) -> dict[str, Path]:
             "-t",
             "102",
             "-af",
-            "volume=-17dB",
+            "volume=-25dB",
             "-c:a",
             "libmp3lame",
             "-q:a",

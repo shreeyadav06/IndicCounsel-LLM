@@ -1,4 +1,4 @@
-/* IndicCounsel-LLM + SeatSathi: Forensic Split Gazette Theme */
+/* IndicCounsel-LLM + SeatSathi: Unslopped Editorial Graphite & Daylight System */
 
 @font-face {
   font-family: "EB Garamond";
@@ -58,23 +58,21 @@
 }
 
 :root {
-  --paper: #faf8f3;
-  --paper-warm: #f1ede2;
-  --slate: #0b0f17;
-  --slate-elev: #131a26;
-  --ink: #141413;
-  --ink-muted: #4b5563;
-  --on-dark: #f8fafc;
-  --on-dark-muted: #94a3b8;
-  --crimson: #b91c1c;
+  --paper: #f7f7f5;
+  --paper-warm: #efefec;
+  --slate: #111110;
+  --slate-elev: #1a1a18;
+  --ink: #111110;
+  --ink-muted: #52524e;
+  --on-dark: #f7f7f5;
+  --on-dark-muted: #a1a19a;
+  --crimson: #dc2626;
   --crimson-bright: #ef4444;
-  --emerald: #059669;
-  --emerald-bright: #10b981;
+  --emerald: #16a34a;
+  --emerald-bright: #22c55e;
   --cobalt: #2563eb;
-  --saffron: #d97706;
-  --rule-paper: 2px solid #141413;
-  --rule-hair: 1px solid rgba(20, 20, 19, 0.16);
-  --rule-dark: 1px solid rgba(248, 250, 252, 0.14);
+  --rule-hair: 1px solid rgba(17, 17, 16, 0.14);
+  --rule-dark: 1px solid rgba(247, 247, 245, 0.14);
   --serif: "EB Garamond", Georgia, serif;
   --sans: "Inter", "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
   --mono: "JetBrains Mono", monospace;
@@ -96,7 +94,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 80% Title-Safe wrapper: 192px horizontal, 108px vertical */
 .title-safe {
   position: relative;
   width: 100%;
@@ -106,18 +103,10 @@ body {
 
 .serif-headline {
   font-family: var(--serif);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-
-.mono-tag {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 24px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .num-tabular {

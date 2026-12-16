@@ -37,72 +37,71 @@
           display: flex;
           justify-content: space-between;
           align-items: flex-end;
-          border-bottom: 3px solid var(--ink);
-          padding-bottom: 18px;
+          border-bottom: var(--rule-hair);
+          padding-bottom: 16px;
         }
         .s6-kicker {
-          font-family: var(--mono);
+          font-family: var(--sans);
           font-size: 28px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
+          font-weight: 500;
           color: var(--cobalt);
-          margin-bottom: 8px;
+          margin-bottom: 6px;
           display: block;
         }
         .s6-h1 {
           font-family: var(--serif);
           font-size: 68px;
-          font-weight: 700;
-          line-height: 1.02;
+          font-weight: 400;
+          line-height: 1.04;
+          letter-spacing: -0.025em;
         }
         .s6-license {
-          background: var(--emerald);
-          color: #ffffff;
+          background: var(--ink);
+          color: var(--paper);
+          border-radius: 8px;
           font-family: var(--mono);
           font-size: 30px;
-          font-weight: 700;
-          padding: 12px 24px;
+          font-weight: 500;
+          padding: 10px 22px;
         }
         .s6-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 28px;
-          margin-top: 28px;
+          margin-top: 26px;
           flex: 1;
           align-items: stretch;
         }
         .s6-card {
           background: #ffffff;
-          border: 2px solid var(--ink);
+          border: var(--rule-hair);
+          border-radius: 12px;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          box-shadow: 0 16px 36px rgba(20, 20, 19, 0.08);
           overflow: hidden;
         }
         .s6-card-hdr {
           padding: 18px 22px;
-          background: var(--slate);
-          color: var(--on-dark);
-          border-bottom: 2px solid var(--ink);
+          background: var(--paper-warm);
+          border-bottom: var(--rule-hair);
         }
         .s6-plat {
-          font-family: var(--mono);
+          font-family: var(--sans);
           font-size: 28px;
-          font-weight: 700;
-          color: var(--emerald-bright);
+          font-weight: 500;
+          color: var(--ink);
         }
         .s6-sub {
           font-family: var(--sans);
           font-size: 28px;
-          font-weight: 600;
+          color: var(--ink-muted);
           margin-top: 4px;
-          color: var(--on-dark);
         }
         .s6-img-wrap {
           flex: 1;
           overflow: hidden;
-          background: #f8fafc;
+          background: #ffffff;
         }
         .s6-img {
           width: 100%;
@@ -114,10 +113,9 @@
         .s6-foot {
           padding: 16px 22px;
           background: var(--paper-warm);
-          border-top: 2px solid var(--ink);
+          border-top: var(--rule-hair);
           font-family: var(--mono);
           font-size: 28px;
-          font-weight: 700;
           color: var(--ink);
         }
       </style>
@@ -126,44 +124,44 @@
         <div class="s6-safe">
           <div class="s6-head" id="s6-head">
             <div>
-              <span class="s6-kicker">OPEN WEIGHTS · PUBLIC DATASETS · REPRODUCIBLE EVAL</span>
-              <h1 class="s6-h1">Open-Source Across Every Platform</h1>
+              <span class="s6-kicker">Open weights, datasets &amp; benchmark</span>
+              <h1 class="s6-h1">Reproducible across Hugging Face, Kaggle &amp; GitHub</h1>
             </div>
-            <div class="s6-license" id="s6-lic">APACHE 2.0 LICENSE</div>
+            <div class="s6-license" id="s6-lic">Apache 2.0</div>
           </div>
 
           <div class="s6-grid">
             <div class="s6-card" id="s6-c1">
               <div class="s6-card-hdr">
-                <div class="s6-plat">HUGGING FACE HUB</div>
-                <div class="s6-sub">Gemma4-31B-LoRA + 7 Datasets</div>
+                <div class="s6-plat">Hugging Face</div>
+                <div class="s6-sub">Gemma4-31B-LoRA + 7 sets</div>
               </div>
               <div class="s6-img-wrap">
                 <img class="s6-img" src="../assets/captures/hf_lora.png" alt="Hugging Face LoRA Repo" />
               </div>
-              <div class="s6-foot">4-bit Safetensors · 83 Downloads</div>
+              <div class="s6-foot">4-bit weights · 83 downloads</div>
             </div>
 
             <div class="s6-card" id="s6-c2">
               <div class="s6-card-hdr">
-                <div class="s6-plat">KAGGLE T4 x2 BENCH</div>
-                <div class="s6-sub">250-Item Held-Out Suite</div>
+                <div class="s6-plat">Kaggle T4 x2</div>
+                <div class="s6-sub">250-item held-out suite</div>
               </div>
               <div class="s6-img-wrap">
                 <img class="s6-img" src="../assets/captures/kaggle_dataset.png" alt="Kaggle IndicCounsel Dataset" />
               </div>
-              <div class="s6-foot">Usability 8.75 · Zero-Cost GPU Repro</div>
+              <div class="s6-foot">Usability 8.75 · Public GPU</div>
             </div>
 
             <div class="s6-card" id="s6-c3">
               <div class="s6-card-hdr">
-                <div class="s6-plat">GITHUB REPOSITORY</div>
+                <div class="s6-plat">GitHub</div>
                 <div class="s6-sub">shreeyadav06/IndicCounsel-LLM</div>
               </div>
               <div class="s6-img-wrap">
                 <img class="s6-img" src="../assets/captures/github_repo.png" alt="GitHub Repository" />
               </div>
-              <div class="s6-foot">92+ Commits · Forge + Tests + Worker</div>
+              <div class="s6-foot">92+ commits · Forge &amp; Worker</div>
             </div>
           </div>
         </div>
@@ -182,10 +180,10 @@
             const root = document.getElementById("root");
             if (root) root.setAttribute("data-duration", String(dur));
 
-            tl.fromTo("#s6-head", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
-            tl.fromTo("#s6-c1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.35);
-            tl.fromTo("#s6-c2", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.65);
-            tl.fromTo("#s6-c3", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0.95);
+            tl.fromTo("#s6-head", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+            tl.fromTo("#s6-c1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.35);
+            tl.fromTo("#s6-c2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.65);
+            tl.fromTo("#s6-c3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.95);
             tl.fromTo("#s6-lic", { scale: 0.96 }, { scale: 1, duration: 0.4, ease: "power2.out" }, Math.max(2.0, dur - 0.5));
 
             window.__timelines["scene-6-openhub"] = tl;
