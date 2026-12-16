@@ -1,0 +1,253 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-id="scene-2-corpus"
+  data-width="1920"
+  data-height="1080"
+  data-duration="14"
+  data-composition-variables='[{"id":"duration","type":"number","label":"Duration (s)","default":14},{"id":"mode","type":"text","label":"Mode","default":"full"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Scene 2 — 37-PDF Forge & Blueprint Policy Linter</title>
+    <link rel="stylesheet" href="../assets/theme.css" />
+    <script src="../assets/vendor/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          overflow: hidden;
+          background: var(--slate);
+          color: var(--on-dark);
+          font-family: var(--sans);
+        }
+        .s2-safe {
+          width: 100%;
+          height: 100%;
+          padding: 108px 192px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .s2-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          border-bottom: var(--rule-dark);
+          padding-bottom: 20px;
+        }
+        .s2-tag {
+          font-family: var(--mono);
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          color: var(--emerald-bright);
+          margin-bottom: 10px;
+          display: block;
+        }
+        .s2-title {
+          font-family: var(--serif);
+          font-size: 74px;
+          font-weight: 700;
+          line-height: 1.02;
+          color: var(--on-dark);
+        }
+        .s2-pass-badge {
+          background: var(--emerald-bright);
+          color: #062218;
+          font-family: var(--mono);
+          font-size: 28px;
+          font-weight: 700;
+          padding: 16px 28px;
+          border-radius: 6px;
+          font-variant-numeric: tabular-nums;
+        }
+        .s2-pipeline {
+          display: grid;
+          grid-template-columns: 1fr 90px 1fr 90px 1fr;
+          align-items: center;
+          margin: 28px 0;
+        }
+        .s2-node {
+          background: var(--slate-elev);
+          border: 2px solid rgba(248, 250, 252, 0.18);
+          padding: 30px;
+          border-radius: 8px;
+          min-height: 310px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .s2-node-accent {
+          border-color: var(--emerald-bright);
+        }
+        .s2-node-num {
+          font-family: var(--mono);
+          font-size: 58px;
+          font-weight: 700;
+          color: var(--on-dark);
+          font-variant-numeric: tabular-nums;
+        }
+        .s2-node-num.green {
+          color: var(--emerald-bright);
+        }
+        .s2-node-label {
+          font-family: var(--sans);
+          font-size: 30px;
+          font-weight: 700;
+          color: var(--on-dark);
+          margin-top: 8px;
+        }
+        .s2-node-sub {
+          font-family: var(--mono);
+          font-size: 24px;
+          line-height: 1.45;
+          color: var(--on-dark-muted);
+          margin-top: 12px;
+        }
+        .s2-arrow {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .s2-terminal {
+          background: #06090e;
+          border: 2px solid rgba(16, 185, 129, 0.45);
+          border-radius: 8px;
+          padding: 26px 32px;
+          font-family: var(--mono);
+          font-size: 25px;
+          line-height: 1.55;
+          color: #cbd5e1;
+        }
+        .s2-term-ok {
+          color: var(--emerald-bright);
+          font-weight: 700;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-2-corpus" data-width="1920" data-height="1080" data-duration="14">
+        <div class="s2-safe">
+          <div class="s2-top" id="s2-top">
+            <div>
+              <span class="s2-tag">FORGE PIPELINE · BLUEPRINT POLICY LINTER</span>
+              <h1 class="s2-title">37 Bulletins to Zero-Hallucination Grounding.</h1>
+            </div>
+            <div class="s2-pass-badge" id="s2-pct">0.0% PASS</div>
+          </div>
+
+          <div class="s2-pipeline">
+            <div class="s2-node" id="s2-n1">
+              <div>
+                <div class="s2-node-num" id="s2-pdfs">37 PDFs</div>
+                <div class="s2-node-label">Official Seat Matrix</div>
+              </div>
+              <div class="s2-node-sub">KCET · COMEDK · JoSAA · NEET UG · KEA Choice 1–4 Rules</div>
+            </div>
+
+            <div class="s2-arrow">
+              <svg width="72" height="24" viewBox="0 0 72 24">
+                <path
+                  id="s2-line1"
+                  d="M 4 12 L 58 12 M 48 4 L 62 12 L 48 20"
+                  fill="none"
+                  stroke="#10B981"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="90"
+                  stroke-dashoffset="90"
+                />
+              </svg>
+            </div>
+
+            <div class="s2-node s2-node-accent" id="s2-n2">
+              <div>
+                <div class="s2-node-num green" id="s2-audit">11,000 / 11,000</div>
+                <div class="s2-node-label">Policy Linter Gate</div>
+              </div>
+              <div class="s2-node-sub">Rejects missing years, Choice 3 myths, & quota boundary leaks</div>
+            </div>
+
+            <div class="s2-arrow">
+              <svg width="72" height="24" viewBox="0 0 72 24">
+                <path
+                  id="s2-line2"
+                  d="M 4 12 L 58 12 M 48 4 L 62 12 L 48 20"
+                  fill="none"
+                  stroke="#10B981"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="90"
+                  stroke-dashoffset="90"
+                />
+              </svg>
+            </div>
+
+            <div class="s2-node" id="s2-n3">
+              <div>
+                <div class="s2-node-num" id="s2-rows">38,151</div>
+                <div class="s2-node-label">Verified Cutoffs</div>
+              </div>
+              <div class="s2-node-sub">30,301 canonical records · 26,625 clean rows · 250-item Bench</div>
+            </div>
+          </div>
+
+          <div class="s2-terminal" id="s2-term">
+            <div>$ pytest tests/test_blueprint_audit.py -v</div>
+            <div class="s2-term-ok">[PASS] 11,000/11,000 BlueprintPolicyLinter compliance · 12,000 DPO pairs · 0 fabricated ranks</div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          const vars = (window.__hyperframes && window.__hyperframes.getVariables)
+            ? window.__hyperframes.getVariables()
+            : { duration: 14 };
+          const dur = Number(vars.duration) || 14;
+
+          document.fonts.ready.then(() => {
+            const tl = gsap.timeline({ paused: true });
+            const root = document.getElementById("root");
+            if (root) root.setAttribute("data-duration", String(dur));
+
+            tl.fromTo("#s2-top", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+            tl.fromTo("#s2-n1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.35);
+            tl.fromTo("#s2-line1", { strokeDashoffset: 90 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 1.1);
+            tl.fromTo("#s2-n2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.5);
+            tl.fromTo("#s2-line2", { strokeDashoffset: 90 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 2.3);
+            tl.fromTo("#s2-n3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.7);
+            tl.fromTo("#s2-term", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.2);
+
+            const pctEl = document.getElementById("s2-pct");
+            const prog = { val: 0 };
+            tl.fromTo(
+              prog,
+              { val: 0 },
+              {
+                val: 100,
+                duration: 2.4,
+                ease: "power2.out",
+                onUpdate: () => {
+                  if (pctEl) pctEl.textContent = prog.val.toFixed(1) + "% PASS";
+                },
+              },
+              2.2
+            );
+
+            // Pad timeline cleanly to full duration without ambient loops
+            tl.fromTo("#s2-term", { borderColor: "rgba(16,185,129,0.45)" }, { borderColor: "#10B981", duration: 0.5 }, Math.max(5.0, dur - 0.8));
+            window.__timelines["scene-2-corpus"] = tl;
+          });
+        })();
+      </script>
+    </template>
+  </body>
+</html>
