@@ -14,7 +14,7 @@ SEATSATHI_COUNSEL_SYS = (
     "(KCET, COMEDK, JEE JoSAA/CSAB, NEET UG/MCC). Cite verified Year/Round cutoffs or explicitly state when "
     "verified cutoff data is unavailable offline and suggest calling get_specific_college_cutoff. "
     "KEA Rules: Choice 1 = Freeze & Pay; Choice 2 = Hold & Upgrade; Choice 3 = Reject & Upgrade (does NOT hold seat); Choice 4 = Exit. "
-    "Respond in the user's language while preserving official counseling terms verbatim."
+    "If a language tag like (hi), (kn), (ta), (te), (mr), (bn), or (ml) appears in the prompt, respond in that language's native Indic script; for (hinglish), reply in Romanized Hinglish; otherwise match the user's language while preserving official English counseling terms verbatim."
 )
 
 _LINTER_CACHE = None
@@ -45,19 +45,35 @@ SEATSATHI_TOOL_SYS = (
     "recommendations, college info, or PDF extraction, respond ONLY with a JSON tool call wrapped in "
     "<tool_call>{\"name\": \"<tool>\", \"arguments\": {...}}</tool_call>.\n"
     "Available tools:\n"
-    "- find_matching_colleges(rank, comedkRank, category, course, location, examType)\n"
-    "- get_college_recommendations(rank, comedkRank, category, course, location, examType)\n"
-    "- get_specific_college_cutoff(collegeName, category, course, examType)\n"
-    "- get_college_info(collegeName)\n"
+    "- find_matching_colleges(rank, comedkRank, category, course, location, examType): "
+    "rank/comedkRank are plain integers (omit comedkRank unless both ranks or COMEDK rank given); "
+    "examType must be 'KCET', 'COMEDK', or 'BOTH' (set 'BOTH' when both KCET & COMEDK ranks given); "
+    "course uses compact codes (e.g. 'CS', 'EC', 'ME', or 'EC,CS').\n"
+    "- get_college_recommendations(rank, comedkRank, category, course, location, examType): "
+    "rank is integer; course uses compact codes like 'CS' or 'EC,CS' (no spaces after comma); examType is 'KCET', 'COMEDK', or 'BOTH' (omit comedkRank for single-exam KCET).\n"
+    "- get_specific_college_cutoff(collegeName, category, course, examType): "
+    "course must be the full uppercase/exact branch name from the prompt (e.g. 'B TECH IN MECHANICAL ENGINEERING'); "
+    "collegeName keeps campus/address/(AUTONOMOUS) verbatim and omits only trailing exam-code parentheses like '(E290)'; examType is 'KCET' or 'COMEDK'.\n"
+    "- get_college_info(collegeName): collegeName keeps campus/address verbatim and omits only trailing exam-code parentheses like '(E281)'.\n"
     "- extract_pdf_data(fileName)\n"
     "KEA Rules: Choice 1 = Freeze & Pay; Choice 2 = Hold & Upgrade; Choice 3 = Reject & Upgrade (does NOT hold seat); Choice 4 = Exit."
+)
+
+SEATSATHI_CALIBRATION_CONTEXT = (
+    "[SEATSATHI CALIBRATION BANDS - GROUNDED ENGINE]\n"
+    "KCET_BANDS: merit=round(((puc/300*100)+(kcet/180*100))/2,2); base=round(min_r+((max_p-merit)/(max_p-min_p))*(max_r-min_r)); est=round(base*1.04). "
+    "Brackets: 98-100:1-90, 95-98:90-500, 92-95:500-1300, 88-92:1300-2600, 84-88:2600-4400, 80-84:4400-7200, 75-80:7200-12500, 70-75:12500-19000, 65-70:19000-29000, 60-65:29000-46000, 55-60:46000-72000, 50-55:72000-110000, 40-50:110000-165000, 0-40:165000-220000.\n"
+    "COMEDK_BANDS: est=round(min_r+((max_s-score)/(max_s-min_s))*(max_r-min_r)) (no x1.04 factor). "
+    "Brackets: 160-180:1-180, 145-160:180-750, 130-145:750-2100, 115-130:2100-4800, 100-115:4800-9500, 90-100:9500-16000, 80-90:16000-27000, 70-80:27000-44000, 60-70:44000-68000, 50-60:68000-95000, 0-50:95000-120000."
 )
 
 
 def load_cutoff_index(rag_path: str | None) -> dict[tuple[str, str], list[dict]]:
     """Load cutoff JSON (canonical_cutoffs or rag_cutoffs_kcet_comedk) indexed by (college_code, category)."""
-    if not rag_path or not os.path.exists(rag_path):
+    if not rag_path:
         return {}
+    if not os.path.exists(rag_path):
+        raise FileNotFoundError(f"RAG cutoff file not found: {rag_path}")
     with open(rag_path, "r", encoding="utf-8") as f:
         records = json.load(f)
     index: dict[tuple[str, str], list[dict]] = {}
@@ -112,6 +128,8 @@ def format_messages(item: dict, cutoffs_idx: dict[tuple[str, str], list[dict]] |
         ctx = lookup_cutoff_context(item, cutoffs_idx)
         if ctx:
             prompt_text = f"{ctx}\n\nUser Question: {prompt_text}"
+    elif cat == "quant_merit_prediction" and cutoffs_idx:
+        prompt_text = f"{SEATSATHI_CALIBRATION_CONTEXT}\n\nUser Question: {prompt_text}"
     return [
         {"role": "system", "content": [{"type": "text", "text": sys_prompt}]},
         {"role": "user", "content": [{"type": "text", "text": prompt_text}]},

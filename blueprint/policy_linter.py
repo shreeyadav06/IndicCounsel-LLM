@@ -3,6 +3,42 @@ import re
 import os
 import sys
 
+_CLAUSE_SPLIT_RE = re.compile(
+    r"(?<=[.!?;:\n])\s+|[\r\n]+|(?:^|\n)\s*[\*\-•]\s+|\b(?:whereas|unlike|however|while|but)\b|\bor\b(?=\s+[\"']?choice\s*[1-4])"
+)
+_RETAIN_VERBS = (
+    r"(?:keep|keeps|keeping|retain|retains|retaining|hold|holds|holding|"
+    r"preserve|preserves|preserving)"
+)
+_FORWARD_CHOICE3_RE = re.compile(rf"\bchoice\s*3\b([^.!?\n]{{0,80}}?)\b{_RETAIN_VERBS}\b[^.!?\n]{{0,40}}\bseat\b")
+_REVERSE_CHOICE3_RE = re.compile(rf"([^.!?\n]{{0,25}})\b{_RETAIN_VERBS}\b[^.!?\n]{{0,45}}\bseat\b([^.!?\n]{{0,60}}?)\bchoice\s*3\b")
+_REVERSE_SELECT_RE = re.compile(r"\b(?:use|used|using|select|selecting|choose|choosing|pick|picking|opt\s+for|opting\s+for|via|by|with)\b")
+_NEGATION_RE = re.compile(
+    r"\b(?:not|never|no|doesn't|don't|cannot|can't|won't|lose|loses|losing|"
+    r"forfeit|forfeits|forfeiting|surrender|surrenders|surrendering|reject|rejects|rejecting|"
+    r"give up|gives up|giving up|relinquish|relinquishes|relinquishing|without|instead of|drop|drops)\b"
+)
+
+
+_DIRECT_ANTI_CHOICE3_RE = re.compile(
+    r"\b(?:not|never|don't|do not|cannot|can't|avoid|skip|instead of)\s+(?:(?:use|using|select|selecting|choose|choosing|pick|picking|opt\s+for|take|taking)\s+)?choice\s*3\b"
+)
+
+
+def _violates_choice3_retain(resp: str) -> bool:
+    """Flag clauses asserting Choice 3 keeps/retains a seat without negation."""
+    cleaned = re.sub(r"[*_`]+", "", resp.lower())
+    for clause in _CLAUSE_SPLIT_RE.split(cleaned):
+        if "choice 3" not in clause or _DIRECT_ANTI_CHOICE3_RE.search(clause):
+            continue
+        fwd = _FORWARD_CHOICE3_RE.search(clause)
+        if fwd and not _NEGATION_RE.search(fwd.group(1)):
+            return True
+        rev = _REVERSE_CHOICE3_RE.search(clause)
+        if rev and not _NEGATION_RE.search(rev.group(1)) and not _NEGATION_RE.search(rev.group(2)) and not re.search(r"\bchoice\s*[124]\b", rev.group(2)) and _REVERSE_SELECT_RE.search(rev.group(2)):
+            return True
+    return False
+
 class BlueprintPolicyLinter:
     def __init__(self, policy_path="blueprint/counseling_policies.json"):
         with open(policy_path, "r", encoding="utf-8") as f:
@@ -47,7 +83,7 @@ class BlueprintPolicyLinter:
             penalty_score += p["penalty_weight"]
 
         # 3. KEA Choice logic check: Choice 3 must never be advised to retain a seat
-        if "choice 3" in resp.lower() and "keep" in resp.lower() and "seat" in resp.lower():
+        if _violates_choice3_retain(resp):
             p = self.policies["BP_KEA_CHOICE_EXPLANATION"]
             violations.append({
                 "policy": p["id"],

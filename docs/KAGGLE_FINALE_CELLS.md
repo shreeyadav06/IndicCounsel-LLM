@@ -43,12 +43,13 @@ Runs the base model under the **exact same system prompts and strict scorer** fo
 
 ---
 
-## Run C — SeatSathi RAG Grounded Lookup (`exact_cutoff_lookup`, 20 Items, ~25 min)
+## Run C — SeatSathi RAG & Calibration Grounded Lookup (`exact_cutoff_lookup` + `quant_merit_prediction`, ~40 min)
 
-Injects exact-year, exact-round verified records from `data/forge/rag_cutoffs_kcet_comedk.json` (`38,151` KCET + COMEDK entries) to benchmark grounded retrieval accuracy (`0/25` closed-book vs grounded SeatSathi lookup):
+Injects exact-year, exact-round verified records from `data/forge/rag_cutoffs_kcet_comedk.json` (`38,151` KCET + COMEDK entries) and SeatSathi rank calibration bands (`KCET_BANDS` x1.04 + `COMEDK_BANDS`) cleanly without modifying unassisted Run A/B:
 
 ```python
-!python scripts/kaggle_eval_lora.py --include-rag --category exact_cutoff_lookup --rag-cutoffs data/forge/rag_cutoffs_kcet_comedk.json --limit 20 --out /kaggle/working/lora_rag_20.jsonl
+!python scripts/kaggle_eval_lora.py --include-rag --category exact_cutoff_lookup --rag-cutoffs data/forge/rag_cutoffs_kcet_comedk.json --limit 20 --out /kaggle/working/lora_rag_cutoff_20.jsonl
+!python scripts/kaggle_eval_lora.py --include-rag --category quant_merit_prediction --rag-cutoffs data/forge/rag_cutoffs_kcet_comedk.json --limit 10 --out /kaggle/working/lora_rag_quant_10.jsonl
 ```
 
 ---

@@ -39,7 +39,7 @@ def test_quick_score_rejects_bad_tool_args_and_accepts_exact_json():
     ok2, reasons2 = quick_score(item, good)
     assert ok2 and reasons2 == [], f"Expected pass, got {reasons2}"
 
-    for param in ("collegeName", "fileName", "location", "comedkRank"):
+    for param in ("collegeName", "fileName", "location", "comedkRank", "BOTH", "full uppercase/exact branch"):
         assert param in SEATSATHI_TOOL_SYS, f"Missing {param} in SEATSATHI_TOOL_SYS"
 
 
@@ -60,6 +60,41 @@ def test_quick_score_runs_blueprint_linter():
     bylaw = {"category": "bylaws_and_traps", "prompt": "Choice 3?", "eval_spec": {"required_keywords": ["Choice 2"]}}
     ok, reasons = quick_score(bylaw, "Choice 2 works, while Choice 3 lets you keep your allotted seat.")
     assert not ok and "BP_KEA_CHOICE_EXPLANATION" in reasons, f"Expected Blueprint violation, got {reasons}"
+
+    ok_retain, reasons_retain = quick_score(bylaw, "Use Choice 2 as backup, or select Choice 3 to retain the seat.")
+    assert not ok_retain and "BP_KEA_CHOICE_EXPLANATION" in reasons_retain, f"Expected retain violation, got {reasons_retain}"
+
+    ok_neg, reasons_neg = quick_score(
+        bylaw,
+        "No, **Choice 3 (Reject & Upgrade)** does **NOT** let you keep the seat. Select **Choice 2 (Hold & Upgrade)** to keep the seat.",
+    )
+    assert ok_neg and reasons_neg == [], f"False positive on negated Choice 3: {reasons_neg}"
+
+    ok_bullet, reasons_bullet = quick_score(
+        bylaw,
+        "* **Choice 2 (Hold & Upgrade):** You keep the seat as a backup.\n* **Choice 3 (Reject & Upgrade):** You give up the seat.",
+    )
+    assert ok_bullet and reasons_bullet == [], f"False positive on separate Choice 2 / Choice 3 bullets: {reasons_bullet}"
+
+    # Reviewer Critical #1 & #2 & Important #4 regressions:
+    for bad_resp in (
+        "Choice 2 helps, and **Choice 3** lets you **keep** your allotted seat.",
+        "No, Choice 3 lets you keep your seat while waiting for Round 2.",
+        "Don't worry, Choice 3 lets you keep your seat if you choose Choice 2 later.",
+        "Choice 2 works, or Choice 3 lets you keep your seat without paying fees.",
+        "Choice 2 works; Choice 3 allows keeping your seat for Round 2.",
+        "Choice 2 is great; to keep your allotted seat, select Choice 3.",
+    ):
+        ok_b, r_b = quick_score(bylaw, bad_resp)
+        assert not ok_b and "BP_KEA_CHOICE_EXPLANATION" in r_b, f"Bypassed linter: {bad_resp!r} -> {r_b}"
+
+    for valid_contrast in (
+        "Choice 3 drops your allotment, whereas Choice 2 lets you keep your seat.",
+        "Select Choice 3 to exit, or Choice 2 to keep your seat.",
+        "Choice 3 means forfeiting your seat, whereas Choice 2 lets you keep your seat.",
+    ):
+        ok_v, r_v = quick_score(bylaw, valid_contrast)
+        assert ok_v and r_v == [], f"False positive contrast: {valid_contrast!r} -> {r_v}"
 
 
 def test_quick_score_strict_quant_multilingual_and_refusal():
@@ -103,6 +138,20 @@ def test_rag_cutoff_lookup_and_system_prompt_formatting():
     tool_msgs = format_messages({"category": "tool_calling_accuracy", "prompt": "Match CS"}, cutoffs_idx=None)
     assert SEATSATHI_TOOL_SYS in tool_msgs[0]["content"][0]["text"]
     assert "Reject & Upgrade" in SEATSATHI_COUNSEL_SYS
+    assert "(hi)" in SEATSATHI_COUNSEL_SYS and "Romanized Hinglish" in SEATSATHI_COUNSEL_SYS
+    assert not SEATSATHI_COUNSEL_SYS.startswith("If the prompt starts with a language tag")
+
+    q_no_rag = format_messages({"category": "quant_merit_prediction", "prompt": "Derive 50:50 KCET rank for 180/300"}, cutoffs_idx=None)
+    assert "KCET_BANDS" not in q_no_rag[1]["content"][0]["text"]
+
+    q_with_rag = format_messages({"category": "quant_merit_prediction", "prompt": "Derive 50:50 KCET rank for 180/300"}, cutoffs_idx=idx)
+    assert "round(" in q_with_rag[1]["content"][0]["text"] and "x1.04" in q_with_rag[1]["content"][0]["text"] and "110000" in q_with_rag[1]["content"][0]["text"]
+
+    try:
+        load_cutoff_index("data/forge/does_not_exist.json")
+        raise AssertionError("Expected FileNotFoundError on missing --rag-cutoffs path")
+    except FileNotFoundError:
+        pass
 
 
 def test_parse_args_flags():
