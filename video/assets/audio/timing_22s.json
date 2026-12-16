@@ -1,0 +1,80 @@
+{
+  "total_duration": 26.0,
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "start": 0.0,
+      "duration": 6.0,
+      "vo_src": "assets/audio/vo_22s/b1.wav",
+      "vo_duration": 5.064
+    },
+    {
+      "id": "scene-4-seatsathi",
+      "start": 6.0,
+      "duration": 6.5,
+      "vo_src": "assets/audio/vo_22s/b2.wav",
+      "vo_duration": 5.376
+    },
+    {
+      "id": "scene-5-duel",
+      "start": 12.5,
+      "duration": 8.0,
+      "vo_src": "assets/audio/vo_22s/b3.wav",
+      "vo_duration": 6.744
+    },
+    {
+      "id": "scene-7-cta",
+      "start": 20.5,
+      "duration": 5.5,
+      "vo_src": "assets/audio/vo_22s/b4.wav",
+      "vo_duration": 4.248
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.245,
+      "end": 2.611,
+      "text": "One Choice Three hallucination costs"
+    },
+    {
+      "start": 2.667,
+      "end": 4.396,
+      "text": "an Indian student their seat"
+    },
+    {
+      "start": 6.245,
+      "end": 8.789,
+      "text": "SeatSathi grounds thirty-eight thousand cutoffs"
+    },
+    {
+      "start": 8.834,
+      "end": 10.754,
+      "text": "across nine Indian languages"
+    },
+    {
+      "start": 12.745,
+      "end": 14.597,
+      "text": "Base Gemma scores zero of"
+    },
+    {
+      "start": 14.608,
+      "end": 17.84,
+      "text": "twenty-five IndicCounsel sweeps KEA bylaws"
+    },
+    {
+      "start": 17.84,
+      "end": 18.61,
+      "text": "ten of ten"
+    },
+    {
+      "start": 20.745,
+      "end": 22.564,
+      "text": "Try SeatSathi live today on"
+    },
+    {
+      "start": 22.575,
+      "end": 24.126,
+      "text": "Hugging Face and Kaggle"
+    }
+  ]
+}
