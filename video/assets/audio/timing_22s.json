@@ -1,79 +1,79 @@
 {
-  "total_duration": 22.5,
+  "total_duration": 24.0,
   "scenes": [
     {
       "id": "scene-1-hook",
       "start": 0.0,
-      "duration": 5.0,
+      "duration": 5.5,
       "vo_src": "assets/audio/vo_22s/b1.wav",
-      "vo_duration": 4.011
+      "vo_duration": 4.245
     },
     {
       "id": "scene-4-seatsathi",
-      "start": 5.0,
-      "duration": 6.5,
+      "start": 5.5,
+      "duration": 6.0,
       "vo_src": "assets/audio/vo_22s/b2.wav",
-      "vo_duration": 5.141
+      "vo_duration": 5.099
     },
     {
       "id": "scene-5-duel",
       "start": 11.5,
-      "duration": 6.5,
+      "duration": 7.5,
       "vo_src": "assets/audio/vo_22s/b3.wav",
-      "vo_duration": 5.296
+      "vo_duration": 6.213
     },
     {
       "id": "scene-7-cta",
-      "start": 18.0,
-      "duration": 4.5,
+      "start": 19.0,
+      "duration": 5.0,
       "vo_src": "assets/audio/vo_22s/b4.wav",
-      "vo_duration": 3.477
+      "vo_duration": 3.648
     }
   ],
   "captions": [
     {
       "start": 0.15,
-      "end": 2.155,
+      "end": 2.273,
       "text": "One Choice Three hallucination costs"
     },
     {
-      "start": 2.155,
-      "end": 4.161,
+      "start": 2.273,
+      "end": 4.395,
       "text": "an Indian student their seat."
     },
     {
-      "start": 5.15,
-      "end": 8.006,
+      "start": 5.65,
+      "end": 8.483,
       "text": "SeatSathi grounds thirty-eight thousand cutoffs"
     },
     {
-      "start": 8.006,
-      "end": 10.291,
+      "start": 8.483,
+      "end": 10.749,
       "text": "across nine Indian languages."
     },
     {
       "start": 11.65,
-      "end": 13.659,
+      "end": 14.086,
       "text": "Base Gemma scores zero of"
     },
     {
-      "start": 13.659,
-      "end": 16.064,
+      "start": 14.086,
+      "end": 16.846,
       "text": "twenty-five. IndicCounsel sweeps bylaws ten"
     },
     {
-      "start": 16.064,
-      "end": 16.946,
+      "start": 16.846,
+      "end": 17.863,
       "text": "of ten."
     },
     {
-      "start": 18.15,
-      "end": 20.082,
+      "start": 19.15,
+      "end": 21.177,
       "text": "Try SeatSathi live today on"
     },
     {
-      "start": 20.082,
-      "end": 21.627,
+      "start": 21.177,
+      "end": 22.798,
       "text": "Hugging Face and Kaggle."
     }
   ]

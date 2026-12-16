@@ -16,7 +16,8 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 
-KOKORO_VOICE = "am_michael"
+KOKORO_VOICE = "bm_fable"
+KOKORO_LANG = "en-gb"
 SENTENCE_PAUSE_S = 0.24
 CLAUSE_PAUSE_S = 0.11
 
@@ -148,7 +149,7 @@ def _synthesize_kokoro_clip(
     sr = 24000
 
     for clause_text, pause_s in clauses:
-        samples, sr = kokoro.create(clause_text, voice=KOKORO_VOICE, speed=speed, lang="en-us")
+        samples, sr = kokoro.create(clause_text, voice=KOKORO_VOICE, speed=speed, lang=KOKORO_LANG)
         clause_dur = len(samples) / float(sr)
         tokens = clause_text.split()
         if tokens:
@@ -282,12 +283,12 @@ def main(audio_root: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]
     m95 = _build_manifest(kokoro, SCRIPT_95S, "vo_95s", "s", audio_root, speed=1.02)
     (audio_root / "timing_95s.json").write_text(json.dumps(m95, indent=2) + "\n", encoding="utf-8")
 
-    m22 = _build_manifest(kokoro, SCRIPT_22S, "vo_22s", "b", audio_root, speed=1.10)
+    m22 = _build_manifest(kokoro, SCRIPT_22S, "vo_22s", "b", audio_root, speed=1.08)
     (audio_root / "timing_22s.json").write_text(json.dumps(m22, indent=2) + "\n", encoding="utf-8")
     return m95, m22
 
 
 if __name__ == "__main__":
     m95, m22 = main()
-    print(f"Generated Kokoro-82M (am_michael) 95s VO total={m95['total_duration']}s ({len(m95['captions'])} captions)")
-    print(f"Generated Kokoro-82M (am_michael) 22s VO total={m22['total_duration']}s ({len(m22['captions'])} captions)")
+    print(f"Generated Kokoro-82M ({KOKORO_VOICE}) 95s VO total={m95['total_duration']}s ({len(m95['captions'])} captions)")
+    print(f"Generated Kokoro-82M ({KOKORO_VOICE}) 22s VO total={m22['total_duration']}s ({len(m22['captions'])} captions)")
