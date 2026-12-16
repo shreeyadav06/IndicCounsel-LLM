@@ -115,3 +115,10 @@ AI_Brain/*
 data/release/
 *dpo_12k*.jsonl
 data/forge/bench_*.jsonl
+
+# Video workspace intermediates & SDD execution ledger
+.superpowers/
+video/.reanimate/
+video/renders/
+video_kaggle_bundle.zip
+

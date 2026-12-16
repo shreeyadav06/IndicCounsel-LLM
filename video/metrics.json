@@ -1,0 +1,40 @@
+{
+  "corpus": {
+    "pdfs": 37,
+    "canonical_cutoffs": 30301,
+    "cutoffs": 38151,
+    "clean_rows": 26625,
+    "blueprint_pass": "11000/11000",
+    "blueprint_pct": 100.0,
+    "languages": 9,
+    "kcet_colleges": 267,
+    "comedk_colleges": 161,
+    "bench_items": 250
+  },
+  "adaption": {
+    "grade_a_run": "53e8805f",
+    "grade_a_score": 9.0,
+    "sft_run": "d7264e8f",
+    "sft_win_rate": 73.96,
+    "sft_secondary_run": "b09b86e4",
+    "sft_secondary_win_rate": 73.67,
+    "lora_run": "aa57627d",
+    "lora_win_rate": 71.04,
+    "lora_completion_gain_pct": 87,
+    "dpo_pairs": 12000
+  },
+  "eval": {
+    "base_closed_book": "0/25",
+    "prelim_40_overall": "30/40",
+    "prelim_40_pct": 75.0,
+    "bylaws": "10/10",
+    "multilingual": "10/10",
+    "quant": "10/10",
+    "tool_calling_prelim": "0/10",
+    "rag_verified_status": "SeatSathi Client RAG",
+    "version_7_status": "running",
+    "version_7_strict": null,
+    "version_7_rag": null,
+    "version_7_base": null
+  }
+}

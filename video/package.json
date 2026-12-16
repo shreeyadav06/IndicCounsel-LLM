@@ -1,0 +1,11 @@
+{
+  "name": "indiccounsel-finale-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IndicCounsel-LLM + SeatSathi HyperFrames Studio video composition",
+  "scripts": {
+    "lint": "npx --yes hyperframes@0.10.46 lint",
+    "check": "npx --yes hyperframes@0.10.46 check --snapshots",
+    "preview": "npx --yes hyperframes@0.10.46 preview --background"
+  }
+}
