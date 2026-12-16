@@ -1,0 +1,36 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.9"/>
+      <stop offset="20%" stop-color="#0F172A" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#0F172A" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#050811"/>
+  <g fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', monospace" font-size="15" opacity="0.6">
+    <text x="120" y="80" fill="#94A3B8" font-size="18" font-weight="600">KARNATAKA EXAMINATIONS AUTHORITY — KCET CUTOFF RANKS</text>
+    <text x="120" y="120" fill="#64748B">COURSE CODE | COLLEGE NAME | GM | 1G | 2AG | 2BG | 3AG | 3BG | SCG | STG</text>
+    <line x1="120" y1="135" x2="1800" y2="135" stroke="#334155" stroke-width="1"/>
+
+    <!-- Dense data table simulating endless PDF -->
+    <text x="120" y="170">E001 RVCE  | Computer Science &amp; Engg | 120  | 450 | 320 | 580 | 290 | 210 | 1200| 3400</text>
+    <text x="120" y="205">E001 RVCE  | Electronics &amp; Comm     | 450  | 1200| 890 | 1400| 780 | 650 | 3400| 8900</text>
+    <text x="120" y="240">E001 RVCE  | Information Science     | 310  | 890 | 640 | 950 | 520 | 430 | 2100| 5400</text>
+    <text x="120" y="275">E002 BMSCE | Computer Science &amp; Engg | 350  | 980 | 750 | 1100| 620 | 510 | 2800| 6700</text>
+    <text x="120" y="310">E002 BMSCE | Electronics &amp; Comm     | 890  | 2100| 1600| 2400| 1400| 1200| 5600| 12000</text>
+    <text x="120" y="345">E002 BMSCE | AI &amp; Machine Learning   | 620  | 1500| 1200| 1800| 1050| 890 | 4100| 9800</text>
+    <text x="120" y="380">E003 MSRIT | Computer Science &amp; Engg | 550  | 1400| 1100| 1600| 950 | 820 | 3900| 9100</text>
+    <text x="120" y="415">E003 MSRIT | Electronics &amp; Comm     | 1200 | 2800| 2200| 3100| 1900| 1700| 6800| 14500</text>
+    <text x="120" y="450">E004 PESIT | Computer Science &amp; Engg | 400  | 1100| 850 | 1300| 710 | 600 | 3100| 7800</text>
+    <text x="120" y="485">E004 PESIT | Electronics &amp; Comm     | 950  | 2300| 1800| 2600| 1550| 1350| 6100| 13200</text>
+    <text x="120" y="520">E005 DSCE  | Computer Science &amp; Engg | 1800 | 3900| 3100| 4200| 2700| 2400| 8900| 18000</text>
+    <text x="120" y="555">E005 DSCE  | Electronics &amp; Comm     | 3200 | 6500| 5400| 7100| 4800| 4300| 14000| 26000</text>
+    <text x="120" y="590">E006 BIT   | Computer Science &amp; Engg | 2400 | 5100| 4200| 5600| 3600| 3200| 11000| 22000</text>
+    <text x="120" y="625">E007 UVCE  | Computer Science &amp; Engg | 1100 | 2600| 2100| 2900| 1750| 1550| 6400| 13800</text>
+    <text x="120" y="660">E008 NIE   | Computer Science &amp; Engg | 2900 | 6100| 5000| 6700| 4300| 3800| 13000| 25000</text>
+    <text x="120" y="695">E009 SJCE  | Computer Science &amp; Engg | 1500 | 3400| 2800| 3800| 2400| 2100| 8100| 16500</text>
+    <text x="120" y="730">... [800 PAGES OF RAW UNSEARCHABLE DATA] ...</text>
+  </g>
+  <rect width="100%" height="100%" fill="url(#fade)"/>
+</svg>
