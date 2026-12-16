@@ -42,9 +42,9 @@
         }
         .s2-tag {
           font-family: var(--mono);
-          font-size: 24px;
+          font-size: 28px;
           font-weight: 700;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.1em;
           color: var(--emerald-bright);
           margin-bottom: 10px;
           display: block;
@@ -104,8 +104,8 @@
         }
         .s2-node-sub {
           font-family: var(--mono);
-          font-size: 24px;
-          line-height: 1.45;
+          font-size: 28px;
+          line-height: 1.35;
           color: var(--on-dark-muted);
           margin-top: 12px;
         }
@@ -118,10 +118,10 @@
           background: #06090e;
           border: 2px solid rgba(16, 185, 129, 0.45);
           border-radius: 8px;
-          padding: 26px 32px;
+          padding: 24px 30px;
           font-family: var(--mono);
-          font-size: 25px;
-          line-height: 1.55;
+          font-size: 28px;
+          line-height: 1.45;
           color: #cbd5e1;
         }
         .s2-term-ok {
@@ -199,8 +199,8 @@
           </div>
 
           <div class="s2-terminal" id="s2-term">
-            <div>$ pytest tests/test_blueprint_audit.py -v</div>
-            <div class="s2-term-ok">[PASS] 11,000/11,000 BlueprintPolicyLinter compliance · 12,000 DPO pairs · 0 fabricated ranks</div>
+            <div id="s2-t1">$ pytest tests/test_blueprint_audit.py -v</div>
+            <div id="s2-t2" class="s2-term-ok">[PASS] 11,000/11,000 BlueprintPolicyLinter compliance · 12,000 DPO pairs · 0 fabricated ranks</div>
           </div>
         </div>
       </div>
@@ -225,6 +225,8 @@
             tl.fromTo("#s2-line2", { strokeDashoffset: 90 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 2.3);
             tl.fromTo("#s2-n3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.7);
             tl.fromTo("#s2-term", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.2);
+            tl.fromTo("#s2-t2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 5.4);
+            tl.fromTo("#s2-n2", { scale: 1 }, { scale: 1.03, duration: 1.2, ease: "sine.inOut", repeat: 1, yoyo: true }, 7.0);
 
             const pctEl = document.getElementById("s2-pct");
             const prog = { val: 0 };
@@ -242,8 +244,7 @@
               2.2
             );
 
-            // Pad timeline cleanly to full duration without ambient loops
-            tl.fromTo("#s2-term", { borderColor: "rgba(16,185,129,0.45)" }, { borderColor: "#10B981", duration: 0.5 }, Math.max(5.0, dur - 0.8));
+            tl.fromTo("#s2-term", { borderColor: "rgba(16,185,129,0.45)" }, { borderColor: "#10B981", duration: 1.4 }, Math.max(5.0, dur - 2.2));
             window.__timelines["scene-2-corpus"] = tl;
           });
         })();

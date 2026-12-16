@@ -1,0 +1,14 @@
+Indian admissions run on 300-page bulletins—where one wrong Choice 3 answer forfeits a student's allotted seat.
+
+We built IndicCounsel-LLM + SeatSathi to replace guessing with verified rank math and bylaw guardrails:
+• 37 official bulletins -> 30,301 canonical records + 38,151 client-side SeatSathi cutoffs
+• BlueprintPolicyLinter: 11,000 / 11,000 (100%) zero-hallucination pass rate
+• Adaption Labs AutoScientist: Grade A (9.0) data, 73.96% Full SFT, 71.04% runnable 4-bit LoRA on Gemma 4 31B
+• Live across 9 Indian languages via Cloudflare Worker <tool_call> routing
+
+Live App: https://seat-sathi.vercel.app/
+Open Weights: https://huggingface.co/shreeyadav06/IndicCounsel-Gemma4-31B-LoRA
+Dataset & 250-Bench: https://www.kaggle.com/datasets/shreehehe/indiccounsel-data-and-indiccounsel-bench-250
+Code: https://github.com/shreeyadav06/IndicCounsel-LLM
+
+#AdaptionLabs #AdaptiveIntelligenceChallenge #OpenSourceAI #Gemma4 #SeatSathi #IndicAI

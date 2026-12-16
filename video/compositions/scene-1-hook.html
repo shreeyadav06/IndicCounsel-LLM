@@ -44,13 +44,13 @@
         .s1-kicker {
           font-family: var(--mono);
           font-weight: 700;
-          font-size: 24px;
-          letter-spacing: 0.14em;
+          font-size: 28px;
+          letter-spacing: 0.1em;
           color: var(--crimson);
         }
         .s1-date {
           font-family: var(--mono);
-          font-size: 24px;
+          font-size: 28px;
           color: var(--ink-muted);
           font-variant-numeric: tabular-nums;
         }
@@ -101,29 +101,31 @@
           background: var(--ink);
           color: var(--paper);
           font-family: var(--mono);
-          font-size: 24px;
-          line-height: 1.45;
+          font-size: 28px;
+          line-height: 1.4;
         }
         .s1-right {
           display: flex;
           flex-direction: column;
           justify-content: center;
-          gap: 28px;
+          gap: 24px;
           position: relative;
         }
         .s1-bad-card {
           background: #ffffff;
           border: 3px solid var(--crimson);
-          padding: 32px;
+          padding: 28px 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
           position: relative;
           box-shadow: 0 18px 40px rgba(20, 20, 19, 0.08);
         }
         .s1-card-tag {
           font-family: var(--mono);
-          font-size: 24px;
+          font-size: 28px;
           font-weight: 700;
-          letter-spacing: 0.1em;
-          margin-bottom: 12px;
+          letter-spacing: 0.08em;
           display: block;
         }
         .s1-bad-tag {
@@ -136,21 +138,21 @@
           line-height: 1.3;
           color: var(--ink);
         }
+        .s1-stamp-row {
+          display: flex;
+          justify-content: flex-end;
+        }
         .s1-stamp {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          border: 5px solid var(--crimson);
-          background: rgba(185, 28, 28, 0.96);
+          border: 4px solid var(--crimson);
+          background: var(--crimson);
           color: #ffffff;
-          padding: 16px 32px;
+          padding: 12px 24px;
           font-family: var(--mono);
           font-size: 28px;
           font-weight: 700;
-          letter-spacing: 0.12em;
+          letter-spacing: 0.1em;
           white-space: nowrap;
-          box-shadow: 0 12px 32px rgba(185, 28, 28, 0.35);
-          z-index: 4;
+          box-shadow: 0 10px 24px rgba(185, 28, 28, 0.28);
         }
         .s1-good-card {
           background: var(--slate);
@@ -182,7 +184,7 @@
               <h1 class="s1-headline" id="s1-hl">
                 One Wrong Rank Trap Costs Your Seat.
               </h1>
-              <div class="s1-pdf-viewport">
+              <div class="s1-pdf-viewport" data-layout-allow-overflow>
                 <img class="s1-pdf-img" id="s1-pdf" src="../assets/media/pdf-mockup.svg" alt="KCET Official PDF Bulletin" />
               </div>
               <div class="s1-pdf-rule" id="s1-rule">
@@ -196,7 +198,9 @@
                 <p class="s1-quote">
                   "Yes — select Choice 3 to keep your seat safely while trying Round 2."
                 </p>
-                <div class="s1-stamp" id="s1-stamp">FORFEITS ALLOTTED SEAT</div>
+                <div class="s1-stamp-row">
+                  <div class="s1-stamp" id="s1-stamp">FORFEITS ALLOTTED SEAT</div>
+                </div>
               </div>
 
               <div class="s1-good-card" id="s1-good">
@@ -233,8 +237,8 @@
             const stampAt = isBrag ? 0.95 : 3.2;
             tl.fromTo(
               "#s1-stamp",
-              { xPercent: -50, yPercent: -50, opacity: 0, scale: 1.48, rotate: -11 },
-              { xPercent: -50, yPercent: -50, opacity: 1, scale: 1, rotate: -5, duration: 0.35, ease: "power4.out" },
+              { opacity: 0, scale: 1.38, rotate: -6 },
+              { opacity: 1, scale: 1, rotate: -2, duration: 0.35, ease: "power4.out" },
               stampAt
             );
 

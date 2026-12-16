@@ -116,11 +116,17 @@ def main(repo_root: Path | None = None) -> dict[str, Path]:
         media_dir / "pdf-mockup.svg",
     )
 
-    # 4. Audio beds & transition SFX
-    outputs["bgm.mp3"] = _copy_if_exists(
-        ss_root / "brag-output" / "composition" / "assets" / "music" / "happy-beats-business-moves-vol-10-by-ende-dot-app.mp3",
-        audio_dir / "bgm.mp3",
+    # 4. Audio beds & transition SFX (loop 60s BGM seamlessly to ~102s so 95s video never truncates)
+    import subprocess
+
+    bgm_src = ss_root / "brag-output" / "composition" / "assets" / "music" / "happy-beats-business-moves-vol-10-by-ende-dot-app.mp3"
+    bgm_dst = audio_dir / "bgm.mp3"
+    subprocess.run(
+        ["ffmpeg", "-y", "-stream_loop", "2", "-i", str(bgm_src), "-t", "102", "-c:a", "libmp3lame", "-q:a", "2", str(bgm_dst)],
+        check=True,
+        capture_output=True,
     )
+    outputs["bgm.mp3"] = bgm_dst
     outputs["sfx_whoosh.wav"] = _copy_if_exists(
         repo_root.parent / "clipping" / "assets" / "sounds" / "whoosh.wav",
         audio_dir / "sfx_whoosh.wav",
