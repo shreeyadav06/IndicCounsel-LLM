@@ -1,80 +1,80 @@
 {
-  "total_duration": 24.5,
+  "total_duration": 22.5,
   "scenes": [
     {
       "id": "scene-1-hook",
       "start": 0.0,
-      "duration": 5.5,
+      "duration": 5.0,
       "vo_src": "assets/audio/vo_22s/b1.wav",
-      "vo_duration": 4.536
+      "vo_duration": 4.011
     },
     {
       "id": "scene-4-seatsathi",
-      "start": 5.5,
-      "duration": 6.0,
+      "start": 5.0,
+      "duration": 6.5,
       "vo_src": "assets/audio/vo_22s/b2.wav",
-      "vo_duration": 5.088
+      "vo_duration": 5.141
     },
     {
       "id": "scene-5-duel",
       "start": 11.5,
-      "duration": 8.0,
+      "duration": 6.5,
       "vo_src": "assets/audio/vo_22s/b3.wav",
-      "vo_duration": 6.768
+      "vo_duration": 5.296
     },
     {
       "id": "scene-7-cta",
-      "start": 19.5,
-      "duration": 5.0,
+      "start": 18.0,
+      "duration": 4.5,
       "vo_src": "assets/audio/vo_22s/b4.wav",
-      "vo_duration": 3.792
+      "vo_duration": 3.477
     }
   ],
   "captions": [
     {
-      "start": 0.245,
-      "end": 2.343,
+      "start": 0.15,
+      "end": 2.155,
       "text": "One Choice Three hallucination costs"
     },
     {
-      "start": 2.354,
-      "end": 3.872,
-      "text": "an Indian student their seat"
+      "start": 2.155,
+      "end": 4.161,
+      "text": "an Indian student their seat."
     },
     {
-      "start": 5.745,
-      "end": 8.166,
+      "start": 5.15,
+      "end": 8.006,
       "text": "SeatSathi grounds thirty-eight thousand cutoffs"
     },
     {
-      "start": 8.178,
-      "end": 9.896,
-      "text": "across nine Indian languages"
+      "start": 8.006,
+      "end": 10.291,
+      "text": "across nine Indian languages."
     },
     {
-      "start": 11.745,
-      "end": 13.408,
+      "start": 11.65,
+      "end": 13.659,
       "text": "Base Gemma scores zero of"
     },
     {
-      "start": 13.419,
-      "end": 16.84,
-      "text": "twenty-five IndicCounsel sweeps KEA bylaws"
+      "start": 13.659,
+      "end": 16.064,
+      "text": "twenty-five. IndicCounsel sweeps bylaws ten"
     },
     {
-      "start": 16.851,
-      "end": 17.587,
-      "text": "ten of ten"
+      "start": 16.064,
+      "end": 16.946,
+      "text": "of ten."
     },
     {
-      "start": 19.745,
-      "end": 21.296,
+      "start": 18.15,
+      "end": 20.082,
       "text": "Try SeatSathi live today on"
     },
     {
-      "start": 21.307,
-      "end": 22.635,
-      "text": "Hugging Face and Kaggle"
+      "start": 20.082,
+      "end": 21.627,
+      "text": "Hugging Face and Kaggle."
     }
   ]
 }

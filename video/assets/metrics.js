@@ -41,235 +41,235 @@ window.__INDIC_METRICS = {
 };
 window.__INDIC_CAPTIONS_95S = [
   {
-    "start": 0.248,
-    "end": 2.243,
+    "start": 0.15,
+    "end": 2.488,
     "text": "Indian college admissions run across"
   },
   {
-    "start": 2.255,
-    "end": 4.01,
-    "text": "three hundred page bulletins and"
+    "start": 2.488,
+    "end": 4.826,
+    "text": "three hundred page bulletins, and"
   },
   {
-    "start": 4.022,
-    "end": 6.833,
-    "text": "strict bylaws One wrong Choice"
+    "start": 4.826,
+    "end": 7.228,
+    "text": "strict bylaws. One wrong Choice"
   },
   {
-    "start": 6.845,
-    "end": 8.828,
+    "start": 7.228,
+    "end": 9.274,
     "text": "Three answer permanently forfeits a"
   },
   {
-    "start": 8.84,
-    "end": 10.366,
-    "text": "student's allotted seat"
+    "start": 9.274,
+    "end": 10.502,
+    "text": "student's allotted seat."
   },
   {
-    "start": 12.748,
-    "end": 15.26,
+    "start": 11.65,
+    "end": 14.512,
     "text": "We forged IndicCounsel from thirty-seven"
   },
   {
-    "start": 15.272,
-    "end": 18.746,
-    "text": "official KCET COMEDK JoSAA and"
+    "start": 14.512,
+    "end": 17.374,
+    "text": "official KCET, COMEDK, JoSAA, and"
   },
   {
-    "start": 18.758,
-    "end": 22.4,
+    "start": 17.374,
+    "end": 20.213,
     "text": "NEET bulletins enforcing zero-hallucination cutoff"
   },
   {
-    "start": 22.412,
-    "end": 23.89,
-    "text": "guardrails at a one hundred"
+    "start": 20.213,
+    "end": 22.853,
+    "text": "guardrails, at a one hundred"
   },
   {
-    "start": 23.902,
-    "end": 25.537,
-    "text": "percent blueprint pass rate"
+    "start": 22.853,
+    "end": 24.965,
+    "text": "percent blueprint pass rate."
   },
   {
-    "start": 27.748,
-    "end": 29.815,
-    "text": "On Adaption Labs we scaled"
+    "start": 26.15,
+    "end": 28.521,
+    "text": "On Adaption Labs, we scaled"
   },
   {
-    "start": 29.827,
-    "end": 32.039,
+    "start": 28.521,
+    "end": 30.893,
     "text": "twelve thousand contrastive DPO pairs"
   },
   {
-    "start": 32.051,
-    "end": 33.986,
+    "start": 30.893,
+    "end": 33.232,
     "text": "and reasoning traces reaching a"
   },
   {
-    "start": 33.998,
-    "end": 35.585,
+    "start": 33.232,
+    "end": 35.248,
     "text": "Grade A nine point zero"
   },
   {
-    "start": 35.597,
-    "end": 37.76,
-    "text": "dataset and seventy-three point nine"
+    "start": 35.248,
+    "end": 37.265,
+    "text": "dataset, and seventy-three point nine"
   },
   {
-    "start": 37.772,
-    "end": 39.262,
+    "start": 37.265,
+    "end": 39.281,
     "text": "six percent win rate on"
   },
   {
-    "start": 39.274,
-    "end": 40.753,
-    "text": "Gemma Four thirty-one B"
+    "start": 39.281,
+    "end": 40.895,
+    "text": "Gemma Four thirty-one B."
   },
   {
-    "start": 42.748,
-    "end": 45.26,
-    "text": "In production on SeatSathi client-side"
+    "start": 42.15,
+    "end": 44.923,
+    "text": "In production on SeatSathi, client-side"
   },
   {
-    "start": 45.272,
-    "end": 47.496,
+    "start": 44.923,
+    "end": 47.697,
     "text": "retrieval filters thirty-eight thousand one"
   },
   {
-    "start": 47.508,
-    "end": 49.587,
+    "start": 47.697,
+    "end": 50.498,
     "text": "hundred fifty-one cutoffs locally while"
   },
   {
-    "start": 49.599,
-    "end": 51.618,
+    "start": 50.498,
+    "end": 52.863,
     "text": "a Cloudflare Worker routes structured"
   },
   {
-    "start": 51.63,
-    "end": 53.445,
+    "start": 52.863,
+    "end": 55.227,
     "text": "tool calls across nine Indian"
   },
   {
-    "start": 53.457,
-    "end": 54.154,
-    "text": "languages"
+    "start": 55.227,
+    "end": 55.7,
+    "text": "languages."
   },
   {
-    "start": 58.748,
-    "end": 60.455,
+    "start": 58.15,
+    "end": 60.197,
     "text": "Side by side against base"
   },
   {
-    "start": 60.467,
-    "end": 62.33,
-    "text": "Gemma Four which scores zero"
+    "start": 60.197,
+    "end": 62.243,
+    "text": "Gemma Four, which scores zero"
   },
   {
-    "start": 62.342,
-    "end": 64.217,
+    "start": 62.243,
+    "end": 64.29,
     "text": "out of twenty-five on closed-book"
   },
   {
-    "start": 64.229,
-    "end": 66.801,
+    "start": 64.29,
+    "end": 66.662,
     "text": "cutoffs IndicCounsel LoRA sweeps KEA"
   },
   {
-    "start": 66.813,
-    "end": 68.327,
-    "text": "bylaws ten out of ten"
+    "start": 66.662,
+    "end": 68.978,
+    "text": "bylaws ten out of ten,"
   },
   {
-    "start": 68.339,
-    "end": 70.034,
-    "text": "and grounds every rank cleanly"
+    "start": 68.978,
+    "end": 71.295,
+    "text": "and grounds every rank cleanly."
   },
   {
-    "start": 73.748,
-    "end": 75.575,
-    "text": "Every dataset our two hundred"
+    "start": 73.15,
+    "end": 75.558,
+    "text": "Every dataset, our two hundred"
   },
   {
-    "start": 75.587,
-    "end": 77.967,
-    "text": "fifty item held-out benchmark and"
+    "start": 75.558,
+    "end": 77.965,
+    "text": "fifty item held-out benchmark, and"
   },
   {
-    "start": 77.979,
-    "end": 79.565,
+    "start": 77.965,
+    "end": 80.496,
     "text": "full four-bit LoRA weights are"
   },
   {
-    "start": 79.577,
-    "end": 82.162,
+    "start": 80.496,
+    "end": 82.971,
     "text": "open-source and reproducible across Hugging"
   },
   {
-    "start": 82.174,
-    "end": 84.181,
-    "text": "Face Kaggle and GitHub"
+    "start": 82.971,
+    "end": 84.951,
+    "text": "Face, Kaggle, and GitHub."
   },
   {
-    "start": 86.248,
-    "end": 87.991,
+    "start": 86.15,
+    "end": 88.686,
     "text": "Try SeatSathi live today or"
   },
   {
-    "start": 88.003,
-    "end": 90.371,
+    "start": 88.686,
+    "end": 91.002,
     "text": "reproduce every benchmark yourself on"
   },
   {
-    "start": 90.383,
-    "end": 90.912,
-    "text": "Kaggle"
+    "start": 91.002,
+    "end": 91.465,
+    "text": "Kaggle."
   }
 ];
 window.__INDIC_CAPTIONS_22S = [
   {
-    "start": 0.245,
-    "end": 2.343,
+    "start": 0.15,
+    "end": 2.155,
     "text": "One Choice Three hallucination costs"
   },
   {
-    "start": 2.354,
-    "end": 3.872,
-    "text": "an Indian student their seat"
+    "start": 2.155,
+    "end": 4.161,
+    "text": "an Indian student their seat."
   },
   {
-    "start": 5.745,
-    "end": 8.166,
+    "start": 5.15,
+    "end": 8.006,
     "text": "SeatSathi grounds thirty-eight thousand cutoffs"
   },
   {
-    "start": 8.178,
-    "end": 9.896,
-    "text": "across nine Indian languages"
+    "start": 8.006,
+    "end": 10.291,
+    "text": "across nine Indian languages."
   },
   {
-    "start": 11.745,
-    "end": 13.408,
+    "start": 11.65,
+    "end": 13.659,
     "text": "Base Gemma scores zero of"
   },
   {
-    "start": 13.419,
-    "end": 16.84,
-    "text": "twenty-five IndicCounsel sweeps KEA bylaws"
+    "start": 13.659,
+    "end": 16.064,
+    "text": "twenty-five. IndicCounsel sweeps bylaws ten"
   },
   {
-    "start": 16.851,
-    "end": 17.587,
-    "text": "ten of ten"
+    "start": 16.064,
+    "end": 16.946,
+    "text": "of ten."
   },
   {
-    "start": 19.745,
-    "end": 21.296,
+    "start": 18.15,
+    "end": 20.082,
     "text": "Try SeatSathi live today on"
   },
   {
-    "start": 21.307,
-    "end": 22.635,
-    "text": "Hugging Face and Kaggle"
+    "start": 20.082,
+    "end": 21.627,
+    "text": "Hugging Face and Kaggle."
   }
 ];
