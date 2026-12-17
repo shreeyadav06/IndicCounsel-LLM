@@ -41,6 +41,20 @@ def test_seatsathi_live_mp4_stream_contract() -> None:
     assert vs["r_frame_rate"] == "30/1"
     assert int(vs.get("nb_frames", 0)) >= 300
 
+    # Assert frame at t=0.5s is hydrated UI, not a blank white pre-load screen
+    probe_frame = subprocess.run(
+        ["ffmpeg", "-y", "-ss", "0.5", "-i", str(mp4), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+        capture_output=True,
+        check=True,
+    )
+    import io
+
+    with Image.open(io.BytesIO(probe_frame.stdout)) as im:
+        rgb = im.convert("RGB")
+        px = list(rgb.getdata())[::100]
+        mean_luma = sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b in px) / len(px)
+        assert mean_luma < 200, f"Leading frame looks blank/white (mean_luma={mean_luma:.1f})"
+
 
 def test_open_hub_screenshots_resolution_and_integrity() -> None:
     expected = ("hf_lora.png", "hf_data.png", "kaggle_eval.png", "kaggle_dataset.png", "github_repo.png")
