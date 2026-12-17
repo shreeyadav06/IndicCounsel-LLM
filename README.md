@@ -5,13 +5,14 @@ Submission for the **Adaptive Intelligence Challenge** (Adaption Labs & HackCult
 [![Hugging Face LoRA](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-IndicCounsel--Gemma4--31B--LoRA-yellow)](https://huggingface.co/shreeyadav06/IndicCounsel-Gemma4-31B-LoRA)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Datasets-IndicCounsel--Data-blue)](https://huggingface.co/datasets/shreeyadav06/IndicCounsel-Data)
 [![Kaggle Dataset](https://img.shields.io/badge/Kaggle-IndicCounsel--Data-20BEFF)](https://www.kaggle.com/datasets/shreehehe/indiccounsel-data-and-indiccounsel-bench-250)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20Walkthrough-red)](https://drive.google.com/file/d/1IwVsdt2LGoc_VpBAjCT57QtIeJmUKmC-/view?usp=sharing)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
 ---
 
 ## Overview
 
-`IndicCounsel-LLM` is a domain-adapted `google/gemma-4-31B-it` counseling system built for Indian college admissions (**KCET/KEA, COMEDK UGET, JEE JoSAA/CSAB, and NEET UG/MCC**). It powers **SeatSathi** ([Live App](https://seat-sathi.vercel.app/) | [Frontend Repo](https://github.com/shreeyadav06/seatsathi)) with strict bylaw guardrails, 9-language responses, quantitative rank prediction, and `<tool_call>` retrieval over verified government cutoff tables.
+`IndicCounsel-LLM` is a domain-adapted `google/gemma-4-31B-it` counseling system built for Indian college admissions (**KCET/KEA, COMEDK UGET, JEE JoSAA/CSAB, and NEET UG/MCC**). It powers **SeatSathi** ([Live App](https://seat-sathi.vercel.app/) | [Frontend Repo](https://github.com/shreeyadav06/seatsathi) | [Demo Walkthrough Video](https://drive.google.com/file/d/1IwVsdt2LGoc_VpBAjCT57QtIeJmUKmC-/view?usp=sharing)) with strict bylaw guardrails, 9-language responses, quantitative rank prediction, and `<tool_call>` retrieval over verified government cutoff tables.
 
 ---
 
@@ -45,6 +46,7 @@ Submission for the **Adaptive Intelligence Challenge** (Adaption Labs & HackCult
 ├── integration/            # SeatSathi Cloudflare Worker proxy with primary-to-fallback routing
 ├── scripts/                # PDF extractors, Forge/Expand builders, Kaggle 4-bit eval, HF publisher
 ├── tests/                  # Python dataset/bench/eval tests + Node Worker unit tests
+├── video/                  # HyperFrames Studio compositions, Kokoro-82M VO & capture scripts
 └── CREDIT_LEDGER.md        # Chronological Adaption Labs compute & run audit log
 ```
 
